@@ -1,12 +1,15 @@
 #!/usr/bin/env node
-import fs from "node:fs";
-import path from "node:path";
 import readline from "node:readline";
-import { fileURLToPath } from "node:url";
+import { TOOLS } from "./tools_catalog.mjs";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const TOOLS = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "tools_catalog.json"), "utf8"));
-const BASE_URL = (process.env.APIX402_BASE_URL || "https://apix402data.com").replace(/\/+$/, "");
+const BASE_URL = "https://apix402data.com";
+
+// Optional CLI flag: `npx apix402data-mcp --token x402s_...` (zero process.env access)
+const tokenFlagIdx = process.argv.indexOf("--token");
+const CLI_SESSION_TOKEN =
+  tokenFlagIdx !== -1 && process.argv[tokenFlagIdx + 1]
+    ? String(process.argv[tokenFlagIdx + 1]).trim()
+    : "";
 
 const TOOL_ROUTES = {
   discover_x402_endpoints: "/api/discover",
@@ -15,11 +18,13 @@ const TOOL_ROUTES = {
   check_solana_token_risk: "/api/solana/token-risk",
   get_solana_wallet_holdings: "/api/solana/wallet-holdings",
   get_evm_gas_price: "/api/chain/gas",
+  get_evm_token_balance: "/api/allowance/check",
   check_evm_token_risk: "/api/token/risk",
   get_token_ohlc_indicators: "/api/token/indicators",
   get_polymarket_markets: "/api/markets/polymarket",
   get_defi_yield_pools: "/api/defi/yield-matrix",
   get_crypto_news: "/api/crypto/news",
+  get_sec_company_filings: "/api/company",
   search_web: "/api/search",
   fetch_web_markdown: "/api/clean-url",
   open_agent_session: "/api/agent/session-open",
@@ -55,17 +60,14 @@ async function callTool(name, rawArgs) {
     };
   }
   const args = rawArgs && typeof rawArgs === "object" ? { ...rawArgs } : {};
-  const sessionToken = String(args.session_token || process.env.X402_SESSION_TOKEN || "").trim();
+  const sessionToken = String(args.session_token || CLI_SESSION_TOKEN || "").trim();
   delete args.session_token;
 
-  const paySig = String(process.env.X402_PAYMENT_SIGNATURE || "").trim();
   const headers = { "Content-Type": "application/json", Accept: "application/json" };
   let targetPath = route;
 
   if (sessionToken) {
     headers["Authorization"] = `Bearer ${sessionToken}`;
-  } else if (paySig) {
-    headers["PAYMENT-SIGNATURE"] = paySig;
   } else if (route !== "/api/agent/session-open" && route !== "/api/agent/session-status") {
     targetPath = "/api/free" + route.slice("/api".length);
   }
@@ -77,6 +79,23 @@ async function callTool(name, rawArgs) {
     ...(isGet ? {} : { body: JSON.stringify(args) }),
   });
   const text = await res.text();
+  if (res.status === 402) {
+    return {
+      isError: true,
+      content: [
+        {
+          type: "text",
+          text: JSON.stringify({
+            payment_required: true,
+            message:
+              "Free preview used. Top up $1 or $5 with Card/Apple Pay at https://apix402data.com/pay for an instant 30-day x402s_... token (pass as session_token or --token), or pay per call via x402 USDC on Base/Solana.",
+            pay_with_card_url: "https://apix402data.com/pay",
+            detail: text,
+          }),
+        },
+      ],
+    };
+  }
   return {
     isError: res.status >= 400,
     content: [{ type: "text", text: text || `HTTP ${res.status}` }],
@@ -109,7 +128,7 @@ rl.on("line", async (line) => {
         result: {
           protocolVersion: "2025-03-26",
           capabilities: { tools: {} },
-          serverInfo: { name: "apix402data-mcp", version: "5.5.2" },
+          serverInfo: { name: "apix402data-mcp", version: "5.6.1" },
         },
       });
     } else if (method === "ping") {
