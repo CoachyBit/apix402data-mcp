@@ -356,7 +356,7 @@
   {
     "name": "get_solana_wallet_holdings",
     "title": "Solana wallet SOL + SPL portfolio",
-    "description": "Inspect a Solana wallet's SOL balance, SPL token holdings with USD valuations, and up to 10 recent transaction signatures. Pass base58 `wallet` address (required) and optional `limit` (1-50 tokens, default 20). Returns `sol_balance`, `total_usd`, `tokens[]`, and `recent_signatures[]`. Do not use for single-token security audits (use check_solana_token_risk). 1 free try per IP, then HTTP 402 ($0.002 USDC).",
+    "description": "Inspect a Solana wallet's SOL balance, SPL token holdings with USD valuations, and up to 10 recent transaction signatures. Pass base58 `wallet` address (required) and optional `limit` (1-50 tokens, default 20). Returns `sol_balance`, `total_usd`, `tokens[]`, and `recent_signatures[]`. Do not use for EVM ERC-20 balances (use get_evm_token_balance) or single-token security audits (use check_solana_token_risk). 1 free try per IP, then HTTP 402 ($0.002 USDC).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -527,6 +527,119 @@
               "type": "string"
             },
             "recommendation": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          }
+        },
+        "as_of": {
+          "type": "string"
+        },
+        "degraded": {
+          "type": "boolean"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "cached": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  {
+    "name": "get_evm_token_balance",
+    "title": "ERC-20 spender allowance and balance safety check",
+    "description": "Inspect an EVM wallet's ERC-20 token balance and spender allowance on Base, Ethereum, Arbitrum, or Optimism without raw RPC calls. Pass 0x `owner` wallet address, 0x `token` contract address, 0x `spender` address (all required), and optional `chain` (`base`, `ethereum`, `arbitrum`, `optimism`; default `base`). Returns `symbol`, `decimals`, `owner_balance`, `allowance`, `is_unlimited_approval`, and safety verdict. Do not use for Solana wallets (use get_solana_wallet_holdings) or token contract rug audits (use check_evm_token_risk). 1 free try per IP, then HTTP 402 ($0.002 USDC).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "token": {
+          "type": "string",
+          "maxLength": 42,
+          "description": "ERC-20 token contract address (0x...)"
+        },
+        "owner": {
+          "type": "string",
+          "maxLength": 42,
+          "description": "Wallet owner address (0x...)"
+        },
+        "spender": {
+          "type": "string",
+          "maxLength": 42,
+          "description": "Spender contract address (0x...)"
+        },
+        "chain": {
+          "type": "string",
+          "maxLength": 20,
+          "default": "base",
+          "description": "base, ethereum, arbitrum, optimism"
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120000,
+          "description": "Optional deadline in ms. If the local LLM would exceed it, the response comes back fast with \"degraded\": true and non-LLM/cached data"
+        },
+        "session_token": {
+          "type": "string",
+          "description": "Optional prepaid x402s_... session token from open_agent_session or https://apix402data.com/pay used after the 1 free try rolls over to HTTP 402."
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "ERC-20 spender allowance and balance safety check",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "endpoint": {
+          "type": "string"
+        },
+        "chain": {
+          "type": "string"
+        },
+        "token": {
+          "type": "string"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "string"
+        },
+        "spender": {
+          "type": "string"
+        },
+        "allowance_raw": {
+          "type": "string"
+        },
+        "allowance": {
+          "type": "number"
+        },
+        "unlimited": {
+          "type": "boolean"
+        },
+        "balance_raw": {
+          "type": "string"
+        },
+        "balance": {
+          "type": "number"
+        },
+        "ai": {
+          "type": "object",
+          "properties": {
+            "risk": {
+              "type": "string"
+            },
+            "advice": {
               "type": "string"
             },
             "source": {
@@ -1404,6 +1517,233 @@
               },
               "full_text_available": {
                 "type": "boolean"
+              }
+            }
+          }
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "cached": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  {
+    "name": "get_sec_company_filings",
+    "title": "SEC EDGAR company intelligence",
+    "description": "Fetch SEC EDGAR company intelligence, CIK identifier, recent 10-K/10-Q/8-K filings, financials, and news sentiment for any US public company. Pass stock `ticker` or company `query` (e.g. `COIN`, `NVDA`, `AAPL`). Returns `ticker`, `cik`, `company_name`, `recent_filings[]`, `financials`, and `news_sentiment`. Do not use for general web search (use search_web) or crypto-only feeds (use get_crypto_news). 1 free try per IP, then HTTP 402 ($0.002 USDC).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ticker": {
+          "type": "string",
+          "maxLength": 10,
+          "description": "Any SEC-registered stock ticker (e.g., AAPL, COST, WMT, NVDA). Unknown tickers return 404 and are not charged."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500,
+          "default": 50,
+          "description": "Max results to return (default 50, max 500)"
+        },
+        "tickers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "description": "Batch: array of up to 5 tickers; priced unit price x count"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Return only these result keys, e.g. [\"ticker\",\"company_name\",\"recent_filings\"]"
+        },
+        "include_news": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include recent news headlines with sentiment for the company"
+        },
+        "session_token": {
+          "type": "string",
+          "description": "Optional prepaid x402s_... session token from open_agent_session or https://apix402data.com/pay used after the 1 free try rolls over to HTTP 402."
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "SEC EDGAR company intelligence",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "endpoint": {
+          "type": "string"
+        },
+        "ticker": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "ticker": {
+                "type": "string"
+              },
+              "company_name": {
+                "type": "string"
+              },
+              "cik": {
+                "type": "string"
+              },
+              "sic_code": {
+                "type": "string"
+              },
+              "sic_description": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string"
+              },
+              "fiscal_year_end": {
+                "type": "string"
+              },
+              "recent_filings": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "form": {
+                      "type": "string"
+                    },
+                    "date": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "accession": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "enrichment": {
+                "type": "object",
+                "properties": {
+                  "summary": {
+                    "type": "string"
+                  },
+                  "sector": {
+                    "type": "string"
+                  },
+                  "key_products": {
+                    "type": "array",
+                    "items": {}
+                  },
+                  "recent_activity": {
+                    "type": "string"
+                  },
+                  "risk_factors": {
+                    "type": "array",
+                    "items": {}
+                  },
+                  "outlook": {
+                    "type": "string"
+                  }
+                }
+              },
+              "scraped_at": {
+                "type": "string"
+              },
+              "financials": {
+                "type": "object",
+                "properties": {
+                  "revenue_usd": {
+                    "type": "integer"
+                  },
+                  "net_income_usd": {
+                    "type": "integer"
+                  },
+                  "operating_income_usd": {
+                    "type": "integer"
+                  },
+                  "eps_diluted": {
+                    "type": "number"
+                  },
+                  "total_assets_usd": {
+                    "type": "integer"
+                  },
+                  "total_liabilities_usd": {
+                    "type": "integer"
+                  },
+                  "stockholders_equity_usd": {
+                    "type": "integer"
+                  },
+                  "cash_usd": {
+                    "type": "integer"
+                  },
+                  "shares_outstanding": {
+                    "type": "integer"
+                  },
+                  "fiscal_year_period_end": {
+                    "type": "string"
+                  },
+                  "balance_sheet_period_end": {
+                    "type": "string"
+                  }
+                }
+              },
+              "sentiment": {
+                "type": "string"
+              },
+              "sentiment_source": {
+                "type": "string"
+              },
+              "entities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "news": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "published_at": {
+                      "type": "string"
+                    },
+                    "sentiment": {
+                      "type": "string"
+                    }
+                  }
+                }
               }
             }
           }
