@@ -1,6 +1,6 @@
 {
   "name": "apix402data-mcp",
-  "version": "5.6.0",
+  "version": "5.6.1",
   "description": "x402Pilot — The Trust, Discovery & Execution Layer for the x402 Ecosystem (66,800+ live verified x402 APIs, Ed25519 trust attestations, 1-line wallet shield, smart discovery transport + 75 live crypto/DeFi/web MCP & HTTP 402 endpoints).",
   "main": "./bin/cli.mjs",
   "exports": {
