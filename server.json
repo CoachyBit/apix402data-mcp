@@ -3,7 +3,7 @@
   "name": "com.apix402data/x402-data-api",
   "title": "x402Pilot — Trust, Discovery Transport & 75 Live x402 Endpoints (Solana & Base)",
   "description": "The trust, discovery & execution layer for the x402 ecosystem: 66,800+ live verified x402 APIs with Ed25519 attestations, 1-line wallet shield, plus 75 live crypto, DeFi, security & web endpoints.",
-  "version": "5.6.0",
+  "version": "5.6.1",
   "websiteUrl": "https://apix402data.com",
   "remotes": [
     {
