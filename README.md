@@ -9,6 +9,7 @@
 [![Dead Registry](https://img.shields.io/badge/Graveyard-4%2C180%2B%20Blocked-ef4444?style=for-the-badge)](https://apix402data.com/dead)
 [![OpenAPI](https://img.shields.io/badge/OpenAPI-75%20Endpoints-6366f1?style=for-the-badge)](https://apix402data.com/openapi.json)
 [![Socket Badge](https://badge.socket.dev/npm/package/apix402data-mcp)](https://socket.dev/npm/package/apix402data-mcp)
+[![Glama MCP Server](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp/badge)](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](./LICENSE)
 
 **Website:** [https://apix402data.com](https://apix402data.com) &nbsp;·&nbsp; **MCP Endpoint:** `https://apix402data.com/mcp` &nbsp;·&nbsp; **JWKS:** [`/.well-known/x402pilot-jwks.json`](https://apix402data.com/.well-known/x402pilot-jwks.json) &nbsp;·&nbsp; **Support:** [support@apix402data.com](mailto:support@apix402data.com)
