@@ -7,7 +7,7 @@
 [![Website](https://img.shields.io/badge/Website-apix402data.com-0ea5e9?style=for-the-badge)](https://apix402data.com)
 [![Live Radar](https://img.shields.io/badge/Live%20Radar-97%2C450%2B%20Verified%20APIs-10b981?style=for-the-badge)](https://apix402data.com/live)
 [![Dead Registry](https://img.shields.io/badge/Graveyard-24%2C728%2B%20Blocked-ef4444?style=for-the-badge)](https://apix402data.com/dead)
-[![OpenAPI](https://img.shields.io/badge/OpenAPI-75%20Endpoints-6366f1?style=for-the-badge)](https://apix402data.com/openapi.json)
+[![OpenAPI](https://img.shields.io/badge/OpenAPI-76%20Endpoints-6366f1?style=for-the-badge)](https://apix402data.com/openapi.json)
 [![Socket Badge](https://badge.socket.dev/npm/package/apix402data-mcp)](https://socket.dev/npm/package/apix402data-mcp)
 [![Glama MCP Server](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp/badge)](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](./LICENSE)
@@ -103,7 +103,7 @@ curl -s -X POST https://apix402data.com/api/pilot/execute \
 
 ---
 
-## Complete 75-Endpoint API Catalog
+## Complete 76-Endpoint API Catalog
 
 Every paid endpoint supports **HTTP 402** (Solana SPL USDC via PayAI & Base ERC-20 USDC via Coinbase CDP with `$0` buyer gas), **Stripe MPP**, and **prepaid `x402s_` session tokens** ([apix402data.com/pay](https://apix402data.com/pay)) — plus **5 free discovery calls / 24h UTC** and **1 free preview** on paid tools via `/api/free/<path>`.
 
@@ -144,6 +144,7 @@ Every paid endpoint supports **HTTP 402** (Solana SPL USDC via PayAI & Base ERC-
 | `POST /api/chain/gas` | `$0.002` | Multi-chain gas prices & USD action costs with cheapest-chain recommendation |
 | `POST /api/chain/rpc-consensus` | `$0.002` | Cross-check block height & latency across public RPCs to detect stale nodes |
 | `POST /api/allowance/check` | `$0.002` | ERC-20 token balance & spender allowance check on-chain |
+| `POST /api/evm/wallet-holdings` | `$0.002` | Keyless EVM wallet native ETH + ERC-20 token portfolio with live USD valuations |
 | `POST /api/tokens/trending` | `$0.002` | Trending DEX pools by network with liquidity filtering |
 | `POST /api/tokens/newest` | `$0.002` | Newly launched DEX pools filtered by chain & liquidity |
 | `POST /api/onchain/prices` | `$0.003` | Batched multi-token on-chain price & spread lookup in one call |
