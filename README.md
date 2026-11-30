@@ -5,8 +5,8 @@
 ### The Trust, Discovery Transport & Execution Layer for the x402 Ecosystem
 
 [![Website](https://img.shields.io/badge/Website-apix402data.com-0ea5e9?style=for-the-badge)](https://apix402data.com)
-[![Live Radar](https://img.shields.io/badge/Live%20Radar-66%2C800%2B%20Verified%20APIs-10b981?style=for-the-badge)](https://apix402data.com/live)
-[![Dead Registry](https://img.shields.io/badge/Graveyard-4%2C180%2B%20Blocked-ef4444?style=for-the-badge)](https://apix402data.com/dead)
+[![Live Radar](https://img.shields.io/badge/Live%20Radar-97%2C450%2B%20Verified%20APIs-10b981?style=for-the-badge)](https://apix402data.com/live)
+[![Dead Registry](https://img.shields.io/badge/Graveyard-24%2C728%2B%20Blocked-ef4444?style=for-the-badge)](https://apix402data.com/dead)
 [![OpenAPI](https://img.shields.io/badge/OpenAPI-75%20Endpoints-6366f1?style=for-the-badge)](https://apix402data.com/openapi.json)
 [![Socket Badge](https://badge.socket.dev/npm/package/apix402data-mcp)](https://socket.dev/npm/package/apix402data-mcp)
 [![Glama MCP Server](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp/badge)](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp)
@@ -20,18 +20,18 @@
 
 ## Why x402Pilot? — Discovery Transport & Purchase Protection First
 
-The x402 ecosystem now spans **120,000+ catalog listings** across Coinbase CDP Bazaar and PayAI — including offline servers, stale schemas, price-baiting endpoints, and drainer traps.
+The x402 ecosystem now spans **122,178+ catalog listings** across Coinbase CDP Bazaar and PayAI — including offline servers, stale schemas, price-baiting endpoints, and drainer traps.
 
 **x402Pilot** is the **discovery transport, trust oracle, and guarded execution layer** that sits between your AI agent's wallet and the open x402 network:
 
 | Core Infrastructure Moat | What It Does | Endpoint / Transport |
 |---|---|---|
-| **Active Ecosystem Discovery** | Searches **66,800+ live quality-verified x402 endpoints** (A+ to F grades, `<50ms` inverted index, 1-shot `sample_request` blueprints, `fallback_chain`, `% below median` savings) | `POST /api/discover` (`5 free / 24h UTC`, then `$0.0015`) |
+| **Active Ecosystem Discovery** | Searches **97,450+ live quality-verified x402 endpoints** (A+ to F grades, `<50ms` inverted index, 1-shot `sample_request` blueprints, `fallback_chain`, `% below median` savings) | `POST /api/discover` (`5 free / 24h UTC`, then `$0.0015`) |
 | **Offline-Verifiable Ed25519 Attestations** | Every discovery result, handshake check, and execution receipt is cryptographically signed with our public Ed25519 key | `GET /.well-known/x402pilot-jwks.json` (Free) |
 | **1-Line Wallet Purchase Protection Shield** | Drop-in JS/Python wrapper that blocks dead, price-baiting, or quarantined endpoints **before** your agent signs a USDC payment | `import { createShieldedFetch } from 'apix402data-mcp/shield'` |
 | **1-Call Pilot Execute + Spend Policies** | OpenRouter + Brex for x402: discover → enforce per-call/daily USD caps, min grade (`A+`–`C`), & host allowlists → execute → signed CSV/JSON receipts | `POST /api/pilot/execute`, `/api/agent/session-policy`, `/api/agent/session-receipts` |
 | **30/90/365-Day Reputation History** | Historical daily uptime, latency, price & grade time-series across the x402 ecosystem + live State of x402 Market Report | `GET /api/discover/history`, `GET /api/discover/market-report` (Free) |
-| **Graveyard & Seller Downtime Alerts** | Public quarantined registry of **4,180+ offline & invalid APIs** + instant HTTPS webhook alerts if your seller endpoint drops | `GET /api/discover/dead`, `POST /api/discover/alerts/subscribe` (Free) |
+| **Graveyard & Seller Downtime Alerts** | Public quarantined registry of **24,728+ offline & invalid APIs** + instant HTTPS webhook alerts if your seller endpoint drops | `GET /api/discover/dead`, `POST /api/discover/alerts/subscribe` (Free) |
 
 ---
 
@@ -110,7 +110,7 @@ Every paid endpoint supports **HTTP 402** (Solana SPL USDC via PayAI & Base ERC-
 ### 1. x402Pilot Discovery Transport, Trust & Execution (Core)
 | Endpoint | Price | Description |
 |---|---|---|
-| `POST /api/discover` | `$0.0015` *(5 free/24h)* | Health-probed, 5-pillar quality-verified x402 ecosystem search (`66,800+` live endpoints) |
+| `POST /api/discover` | `$0.0015` *(5 free/24h)* | Health-probed, 5-pillar quality-verified x402 ecosystem search (`97,450+` live endpoints) |
 | `POST /api/pilot/execute` | Session | 1-call OpenRouter-style x402 discover → policy check → execute → Ed25519 receipt |
 | `GET/POST /api/agent/session-policy` | Free | Programmable Brex-style spend caps, min grade (`A+`–`C`), host allowlist & `locked: true` |
 | `GET /api/agent/session-receipts` | Free | Export itemized Ed25519-attested spend receipts (JSON or formula-safe CSV) |
