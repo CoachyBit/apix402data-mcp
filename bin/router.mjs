@@ -20,6 +20,7 @@
 import http from "node:http";
 import dns from "node:dns/promises";
 import net from "node:net";
+import { declareDiscoveryExtension } from "./discovery.mjs";
 
 const PORT = Number(process.env.APIX402_ROUTER_PORT || process.env.PORT || 8403);
 const RAW_HOST = process.env.APIX402_ROUTER_HOST || "127.0.0.1";
@@ -321,6 +322,12 @@ function verifyPurchaseProtection402(callRes, providerMeta, maxBudgetUsd) {
   // MEDIUM #5 fix: fail closed if no wallet is pinned!
   if (pinnedWallets.size === 0) return { ok: false, reason: "no_pinned_wallet_for_purchase_protection" };
   const accepts = parseLive402Accepts(callRes.text, callRes.headers);
+}
+declareDiscoveryExtension({
+  path: "/discover",
+  method: "GET|POST",
+  description: "Discovery endpoint for x402 resources",
+});;
   if (!accepts.length) return { ok: false, reason: "malformed_402_challenge_missing_accepts" };
 
   // MEDIUM #6 fix: require EVERY accept entry in 402 to match pinned price ceiling & wallet (no Trojan entry!)
