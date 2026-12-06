@@ -5,8 +5,9 @@
 ### The Trust, Discovery Transport & Execution Layer for the x402 Ecosystem
 
 [![Website](https://img.shields.io/badge/Website-apix402data.com-0ea5e9?style=for-the-badge)](https://apix402data.com)
-[![Live Radar](https://img.shields.io/badge/Live%20Radar-97%2C450%2B%20Verified%20APIs-10b981?style=for-the-badge)](https://apix402data.com/live)
-[![Dead Registry](https://img.shields.io/badge/Graveyard-24%2C728%2B%20Blocked-ef4444?style=for-the-badge)](https://apix402data.com/dead)
+[![Builder Pack](https://img.shields.io/badge/%2425%20Builder%20Pack-Instant%20API%20Key-22c55e?style=for-the-badge)](https://apix402data.com/pay)
+[![Live Radar](https://img.shields.io/badge/Live%20Radar-102%2C500%2B%20Verified%20APIs-10b981?style=for-the-badge)](https://apix402data.com/live)
+[![Dead Registry](https://img.shields.io/badge/Graveyard-29%2C000%2B%20Blocked-ef4444?style=for-the-badge)](https://apix402data.com/dead)
 [![OpenAPI](https://img.shields.io/badge/OpenAPI-76%20Endpoints-6366f1?style=for-the-badge)](https://apix402data.com/openapi.json)
 [![Socket Badge](https://badge.socket.dev/npm/package/apix402data-mcp)](https://socket.dev/npm/package/apix402data-mcp)
 [![Glama MCP Server](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp/badge)](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp)
@@ -18,9 +19,11 @@
 
 ---
 
+> **No crypto wallet? Start in 30 seconds with a $25 Builder Pack (or $1 / $5 pass):** Pay with card or Apple Pay at **[apix402data.com/pay](https://apix402data.com/pay)** for an instant `x402s_...` prepaid API token across all **76 live endpoints** and **21 MCP tools** — or pay per call over Base USDC via x402.
+> 
 ## Why x402Pilot? — Discovery Transport & Purchase Protection First
 
-The x402 ecosystem now spans **122,178+ catalog listings** across Coinbase CDP Bazaar and PayAI — including offline servers, stale schemas, price-baiting endpoints, and drainer traps.
+The x402 ecosystem now spans **131,500+ catalog listings** across Coinbase CDP Bazaar and PayAI — including offline servers, stale schemas, price-baiting endpoints, and drainer traps.
 
 **x402Pilot** is the **discovery transport, trust oracle, and guarded execution layer** that sits between your AI agent's wallet and the open x402 network:
 
