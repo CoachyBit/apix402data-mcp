@@ -8,7 +8,7 @@
 [![Builder Pack](https://img.shields.io/badge/%2425%20Builder%20Pack-Instant%20API%20Key-22c55e?style=for-the-badge)](https://apix402data.com/pay)
 [![Live Radar](https://img.shields.io/badge/Live%20Radar-102%2C500%2B%20Verified%20APIs-10b981?style=for-the-badge)](https://apix402data.com/live)
 [![Dead Registry](https://img.shields.io/badge/Graveyard-29%2C000%2B%20Blocked-ef4444?style=for-the-badge)](https://apix402data.com/dead)
-[![OpenAPI](https://img.shields.io/badge/OpenAPI-76%20Endpoints-6366f1?style=for-the-badge)](https://apix402data.com/openapi.json)
+[![OpenAPI](https://img.shields.io/badge/OpenAPI-77%20Endpoints-6366f1?style=for-the-badge)](https://apix402data.com/openapi.json)
 [![Socket Badge](https://badge.socket.dev/npm/package/apix402data-mcp)](https://socket.dev/npm/package/apix402data-mcp)
 [![Glama MCP Server](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp/badge)](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](./LICENSE)
@@ -19,7 +19,7 @@
 
 ---
 
-> **No crypto wallet? Start in 30 seconds with a $25 Builder Pack (or $1 / $5 pass):** Pay with card or Apple Pay at **[apix402data.com/pay](https://apix402data.com/pay)** for an instant `x402s_...` prepaid API token across all **76 live endpoints** and **21 MCP tools** — or pay per call over Base USDC via x402.
+> **No crypto wallet? Start in 30 seconds with a $25 Builder Pack (or $1 / $5 pass):** Pay with card or Apple Pay at **[apix402data.com/pay](https://apix402data.com/pay)** for an instant `x402s_...` prepaid API token across all **77 live endpoints** and **22 MCP tools** — or pay per call over Base USDC via x402.
 > 
 ## Why x402Pilot? — Discovery Transport & Purchase Protection First
 
@@ -35,6 +35,7 @@ The x402 ecosystem now spans **131,500+ catalog listings** across Coinbase CDP B
 | **1-Call Pilot Execute + Spend Policies** | OpenRouter + Brex for x402: discover → enforce per-call/daily USD caps, min grade (`A+`–`C`), & host allowlists → execute → signed CSV/JSON receipts | `POST /api/pilot/execute`, `/api/agent/session-policy`, `/api/agent/session-receipts` |
 | **30/90/365-Day Reputation History** | Historical daily uptime, latency, price & grade time-series across the x402 ecosystem + live State of x402 Market Report | `GET /api/discover/history`, `GET /api/discover/market-report` (Free) |
 | **Graveyard & Seller Downtime Alerts** | Public quarantined registry of **24,728+ offline & invalid APIs** + instant HTTPS webhook alerts if your seller endpoint drops | `GET /api/discover/dead`, `POST /api/discover/alerts/subscribe` (Free) |
+| **AI Honeypot & Rug-Pull Radar + Trending Token Feeds** | Multi-chain (Base/ETH/ARB/OP/BSC) GoPlus audit + Honeypot.is live swap simulation + DexScreener liquidity/whale telemetry + GPU AI risk tagging + trending/new token discovery + 20x batched search/company queries | `POST /api/security/rug-radar` (`$0.005`), `/api/tokens/trending`, `/api/tokens/newest` |
 
 ---
 
