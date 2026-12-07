@@ -37,6 +37,20 @@ The x402 ecosystem now spans **131,500+ catalog listings** across Coinbase CDP B
 | **Graveyard & Seller Downtime Alerts** | Public quarantined registry of **24,728+ offline & invalid APIs** + instant HTTPS webhook alerts if your seller endpoint drops | `GET /api/discover/dead`, `POST /api/discover/alerts/subscribe` (Free) |
 | **AI Honeypot & Rug-Pull Radar + Trending Token Feeds** | Multi-chain (Base/ETH/ARB/OP/BSC) GoPlus audit + Honeypot.is live swap simulation + DexScreener liquidity/whale telemetry + GPU AI risk tagging + trending/new token discovery + 20x batched search/company queries | `POST /api/security/rug-radar` (`$0.005`), `/api/tokens/trending`, `/api/tokens/newest` |
 
+## Free Trial vs. Paid Data Volume & Batch Windows
+
+| Endpoint | Free Trial (`/api/free/*`) | Paid (`x402` USDC or `$25` Builder Pack at `/pay`) |
+|---|---|---|
+| `/api/search` | 1 trial call/IP (single query) | Up to **20 batched queries** × up to **500 results/query** (default 50) |
+| `/api/company` | 1 trial call/IP (single ticker) | Up to **20 batched tickers** × up to **500 records** (default 50) |
+| `/api/news` | 1 trial call/IP | Up to **500 articles/call** (default 50) |
+| `/api/crypto/news` | 1 trial call/IP | Up to **200 articles/call** |
+| `/api/research/bundle` | 1 trial call/IP | Up to **50 search + 50 news** in 1 call |
+| `/api/tokens/trending` & `/newest` | 1 trial call/IP | Up to **20 live pools/chain** |
+| `/api/security/rug-radar` | 1 trial scan/IP (or live `/rug-radar`) | Unlimited multi-chain GoPlus + Honeypot.is + DexScreener + RTX 3080 AI audits |
+| `/api/ai/embed` | Paid only | Up to **20 batched texts/call** |
+| `/api/discover` | 5 free searches/24h UTC | Unlimited latency-ranked trust discovery across 131,500+ endpoints |
+
 ---
 
 ## Quick Start (Zero API Keys Required)
