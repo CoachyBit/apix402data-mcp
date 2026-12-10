@@ -5,51 +5,39 @@
 ### The Trust, Discovery Transport & Execution Layer for the x402 Ecosystem
 
 [![Website](https://img.shields.io/badge/Website-apix402data.com-0ea5e9?style=for-the-badge)](https://apix402data.com)
+[![Veto402](https://img.shields.io/badge/Veto402-Solana%20pay.sh%20Firewall-14F195?style=for-the-badge)](https://apix402data.com/veto402)
 [![Builder Pack](https://img.shields.io/badge/%2425%20Builder%20Pack-Instant%20API%20Key-22c55e?style=for-the-badge)](https://apix402data.com/pay)
-[![Live Radar](https://img.shields.io/badge/Live%20Radar-102%2C500%2B%20Verified%20APIs-10b981?style=for-the-badge)](https://apix402data.com/live)
-[![Dead Registry](https://img.shields.io/badge/Graveyard-29%2C000%2B%20Blocked-ef4444?style=for-the-badge)](https://apix402data.com/dead)
-[![OpenAPI](https://img.shields.io/badge/OpenAPI-77%20Endpoints-6366f1?style=for-the-badge)](https://apix402data.com/openapi.json)
+[![Live Radar](https://img.shields.io/badge/Live%20Radar-103%2C900%2B%20Verified%20APIs-10b981?style=for-the-badge)](https://apix402data.com/live)
+[![Dead Registry](https://img.shields.io/badge/Graveyard-31%2C100%2B%20Blocked-ef4444?style=for-the-badge)](https://apix402data.com/dead)
+[![OpenAPI](https://img.shields.io/badge/OpenAPI-80%20Endpoints-6366f1?style=for-the-badge)](https://apix402data.com/openapi.json)
 [![Socket Badge](https://badge.socket.dev/npm/package/apix402data-mcp)](https://socket.dev/npm/package/apix402data-mcp)
 [![Glama MCP Server](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp/badge)](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](./LICENSE)
 
-**Website:** [https://apix402data.com](https://apix402data.com) &nbsp;·&nbsp; **MCP Endpoint:** `https://apix402data.com/mcp` &nbsp;·&nbsp; **JWKS:** [`/.well-known/x402pilot-jwks.json`](https://apix402data.com/.well-known/x402pilot-jwks.json) &nbsp;·&nbsp; **Support:** [support@apix402data.com](mailto:support@apix402data.com)
+**Website:** [https://apix402data.com](https://apix402data.com) &nbsp;·&nbsp; **Veto402:** [https://apix402data.com/veto402](https://apix402data.com/veto402) &nbsp;·&nbsp; **API Catalog:** [https://apix402data.com/endpoints](https://apix402data.com/endpoints) &nbsp;·&nbsp; **Rug Radar:** [https://apix402data.com/rug-radar](https://apix402data.com/rug-radar) &nbsp;·&nbsp; **Prepaid Credits:** [https://apix402data.com/pay](https://apix402data.com/pay) &nbsp;·&nbsp; **MCP Endpoint:** `https://apix402data.com/mcp` &nbsp;·&nbsp; **JWKS:** [`/.well-known/x402pilot-jwks.json`](https://apix402data.com/.well-known/x402pilot-jwks.json)
 
 </div>
 
 ---
 
-> **No crypto wallet? Start in 30 seconds with a $25 Builder Pack (or $1 / $5 pass):** Pay with card or Apple Pay at **[apix402data.com/pay](https://apix402data.com/pay)** for an instant `x402s_...` prepaid API token across all **77 live endpoints** and **22 MCP tools** — or pay per call over Base USDC via x402.
-> 
+> **No crypto wallet? Start in 30 seconds with 5 free calls/week on every endpoint or a `$25` Builder Pack (`$1` / `$5` passes also available):**
+> Pay with card or Apple Pay at **[apix402data.com/pay](https://apix402data.com/pay)** for an instant `x402s_...` prepaid API token across all **57 paid routes (80 total endpoints)** and **25 live MCP tools** (including EVM + Solana AI Honeypot & Rug-Pull Radar at `/rug-radar`, Solana Jupiter Quotes, Transaction Decoder, and Pre-Scored New Launches) — or pay per call in **USDC across Base, Solana, Polygon, and Arbitrum** via x402.
+
 ## Why x402Pilot? — Discovery Transport & Purchase Protection First
 
-The x402 ecosystem now spans **131,500+ catalog listings** across Coinbase CDP Bazaar and PayAI — including offline servers, stale schemas, price-baiting endpoints, and drainer traps.
+The x402 ecosystem now spans **135,800+ probed catalog listings** across Coinbase CDP Bazaar and PayAI — including offline servers, stale schemas, price-baiting endpoints, and drainer traps.
 
 **x402Pilot** is the **discovery transport, trust oracle, and guarded execution layer** that sits between your AI agent's wallet and the open x402 network:
 
 | Core Infrastructure Moat | What It Does | Endpoint / Transport |
 |---|---|---|
-| **Active Ecosystem Discovery** | Searches **97,450+ live quality-verified x402 endpoints** (A+ to F grades, `<50ms` inverted index, 1-shot `sample_request` blueprints, `fallback_chain`, `% below median` savings) | `POST /api/discover` (`5 free / 24h UTC`, then `$0.0015`) |
+| **Veto402 (`pay.sh` Firewall)** | Autonomous payment firewall for Solana `pay.sh`: live telemetry on all 27 providers & 76 skills, automated PR preflight auditing, fail-closed 402 price/wallet pinning, pre-sign Solana SPL transaction inspection, and indirect prompt-injection defense ([`examples/veto402_guard.py`](./examples/veto402_guard.py)) | `POST /api/x402/pay-sh-guard` (`5 free/week`, then `$0.002`) · `/veto402` |
+| **Active Ecosystem Discovery** | Searches **104,900+ live quality-verified x402 endpoints** (A+ to F grades, `<50ms` inverted index, 1-shot `sample_request` blueprints, `fallback_chain`, `% below median` savings) | `POST /api/discover` (`5 free/week`, then `$0.0015`) |
 | **Offline-Verifiable Ed25519 Attestations** | Every discovery result, handshake check, and execution receipt is cryptographically signed with our public Ed25519 key | `GET /.well-known/x402pilot-jwks.json` (Free) |
 | **1-Line Wallet Purchase Protection Shield** | Drop-in JS/Python wrapper that blocks dead, price-baiting, or quarantined endpoints **before** your agent signs a USDC payment | `import { createShieldedFetch } from 'apix402data-mcp/shield'` |
 | **1-Call Pilot Execute + Spend Policies** | OpenRouter + Brex for x402: discover → enforce per-call/daily USD caps, min grade (`A+`–`C`), & host allowlists → execute → signed CSV/JSON receipts | `POST /api/pilot/execute`, `/api/agent/session-policy`, `/api/agent/session-receipts` |
 | **30/90/365-Day Reputation History** | Historical daily uptime, latency, price & grade time-series across the x402 ecosystem + live State of x402 Market Report | `GET /api/discover/history`, `GET /api/discover/market-report` (Free) |
-| **Graveyard & Seller Downtime Alerts** | Public quarantined registry of **24,728+ offline & invalid APIs** + instant HTTPS webhook alerts if your seller endpoint drops | `GET /api/discover/dead`, `POST /api/discover/alerts/subscribe` (Free) |
-| **AI Honeypot & Rug-Pull Radar + Trending Token Feeds** | Multi-chain (Base/ETH/ARB/OP/BSC) GoPlus audit + Honeypot.is live swap simulation + DexScreener liquidity/whale telemetry + GPU AI risk tagging + trending/new token discovery + 20x batched search/company queries | `POST /api/security/rug-radar` (`$0.005`), `/api/tokens/trending`, `/api/tokens/newest` |
-
-## Free Trial vs. Paid Data Volume & Batch Windows
-
-| Endpoint | Free Trial (`/api/free/*`) | Paid (`x402` USDC or `$25` Builder Pack at `/pay`) |
-|---|---|---|
-| `/api/search` | 1 trial call/IP (single query) | Up to **20 batched queries** × up to **500 results/query** (default 50) |
-| `/api/company` | 1 trial call/IP (single ticker) | Up to **20 batched tickers** × up to **500 records** (default 50) |
-| `/api/news` | 1 trial call/IP | Up to **500 articles/call** (default 50) |
-| `/api/crypto/news` | 1 trial call/IP | Up to **200 articles/call** |
-| `/api/research/bundle` | 1 trial call/IP | Up to **50 search + 50 news** in 1 call |
-| `/api/tokens/trending` & `/newest` | 1 trial call/IP | Up to **20 live pools/chain** |
-| `/api/security/rug-radar` | 1 trial scan/IP (or live `/rug-radar`) | Unlimited multi-chain GoPlus + Honeypot.is + DexScreener + RTX 3080 AI audits |
-| `/api/ai/embed` | Paid only | Up to **20 batched texts/call** |
-| `/api/discover` | 5 free searches/24h UTC | Unlimited latency-ranked trust discovery across 131,500+ endpoints |
+| **Graveyard & Seller Downtime Alerts** | Public quarantined registry of **31,100+ offline & invalid APIs** + instant HTTPS webhook alerts if your seller endpoint drops | `GET /api/discover/dead`, `POST /api/discover/alerts/subscribe` (Free) |
 
 ---
 
@@ -121,14 +109,14 @@ curl -s -X POST https://apix402data.com/api/pilot/execute \
 
 ---
 
-## Complete 76-Endpoint API Catalog
+## Complete 80-Endpoint API Catalog (57 Paid Routes · 25 MCP Tools)
 
-Every paid endpoint supports **HTTP 402** (Solana SPL USDC via PayAI & Base ERC-20 USDC via Coinbase CDP with `$0` buyer gas), **Stripe MPP**, and **prepaid `x402s_` session tokens** ([apix402data.com/pay](https://apix402data.com/pay)) — plus **5 free discovery calls / 24h UTC** and **1 free preview** on paid tools via `/api/free/<path>`.
+Every paid endpoint supports **HTTP 402** (**4-chain USDC**: Base via Coinbase CDP + Solana, Polygon & Arbitrum via PayAI with `$0` buyer gas), **Stripe MPP**, and **prepaid `x402s_` session tokens** ([apix402data.com/pay](https://apix402data.com/pay)) — plus **5 free calls per week per IP** across every endpoint!
 
 ### 1. x402Pilot Discovery Transport, Trust & Execution (Core)
 | Endpoint | Price | Description |
 |---|---|---|
-| `POST /api/discover` | `$0.0015` *(5 free/24h)* | Health-probed, 5-pillar quality-verified x402 ecosystem search (`97,450+` live endpoints) |
+| `POST /api/discover` | `$0.0015` *(5 free/week)* | Health-probed, 5-pillar quality-verified x402 ecosystem search (`103,900+` live endpoints) |
 | `POST /api/pilot/execute` | Session | 1-call OpenRouter-style x402 discover → policy check → execute → Ed25519 receipt |
 | `GET/POST /api/agent/session-policy` | Free | Programmable Brex-style spend caps, min grade (`A+`–`C`), host allowlist & `locked: true` |
 | `GET /api/agent/session-receipts` | Free | Export itemized Ed25519-attested spend receipts (JSON or formula-safe CSV) |
@@ -150,9 +138,13 @@ Every paid endpoint supports **HTTP 402** (Solana SPL USDC via PayAI & Base ERC-
 | `POST /api/solana/priority-fee` | `$0.001` | Live Solana priority fee percentiles (`p50`/`p75`/`p95`) + Jito tip floor |
 | `POST /api/solana/token-risk` | `$0.002` | Solana SPL / Token-2022 rug check: mint/freeze authority, top holders & liquidity |
 | `POST /api/solana/wallet-holdings` | `$0.002` | Keyless Solana SOL + SPL token portfolio, USD valuation & recent activity |
+| `GET/POST /api/solana/jupiter-quote` | `$0.002` | Keyless Solana Jupiter swap quote with UI amounts, effective price, price impact & route hops |
+| `GET/POST /api/solana/tx-decode` | `$0.002` | Deterministic Solana mainnet transaction decoder with exact SOL/SPL diffs, symbols & summary |
+| `GET/POST /api/solana/new-launches` | `$0.003` | Live stream of newly launched Solana SPL tokens pre-scored by Rug Radar |
+| `GET/POST /api/security/rug-radar` | `$0.005` | Multi-chain EVM & Solana honeypot & rug-pull scanner (GoPlus + RugCheck + Honeypot.is + AI) |
 | `POST /api/markets/polymarket` | `$0.002` | Live Polymarket active markets, 24h volume leaders, odds & bid/ask spreads |
 | `POST /api/social/farcaster-lookup` | `$0.002` | Keyless Base `0x` wallet ↔ Farcaster FID, username, followers & ENS lookup |
-| `POST /api/llm/chat` | `$0.002` | Frontier LLM router (OpenRouter + dual-GPU local failover) |
+| `POST /api/llm/chat` | `$0.002` | Frontier LLM router (OpenRouter + local AI failover) |
 | `POST /api/router/route` | `$0.002` | All-in-one x402 smart LLM + live Solana/Polymarket context router |
 | `POST /v1/chat/completions` | `$0.002` | OpenAI-compatible smart router with auto complexity scoring |
 
