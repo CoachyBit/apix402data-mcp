@@ -209,6 +209,26 @@ Every paid endpoint supports **HTTP 402** (**4-chain USDC**: Base via Coinbase C
 
 ---
 
+## Drop-In Agent Framework Adapters (Solana Agent Kit, elizaOS, Coinbase AgentKit, Python)
+
+Zero-dependency runtime middleware exposing **Veto402** (`POST /api/x402/pay-sh-guard`), contract/exploit preflight (`GET /api/agent/preflight`), multi-chain **Rug Radar**, Ed25519 JWKS signature checks (`/.well-known/x402pilot-jwks.json`), and cross-chain Solana/Base `x402s_` session tunnels (`/api/agent/session-open`):
+
+```js
+// 1. Solana Agent Kit v2 plugin (guards swaps/transfers + exposes Rug Radar & Trending)
+import { createVeto402SolanaPlugin } from "apix402data-mcp/solana-agent-kit";
+// agent.use(createVeto402SolanaPlugin({ sessionToken: process.env.X402_SESSION_TOKEN }));
+
+// 2. elizaOS runtime plugin + VETO402_PREFLIGHT_GUARD evaluator
+import { createApix402Plugin } from "apix402data-mcp/elizaos";
+
+// 3. Coinbase AgentKit provider
+import { apix402ActionProvider } from "apix402data-mcp/agentkit";
+```
+
+See [examples/zeroenv_solana_trader.mjs](./examples/zeroenv_solana_trader.mjs) for a full standalone Solana autonomous loop that boots from a local keypair (`ZERO` `.env` API keys), opens a 30-day `x402s_` session via SPL USDC vault deposit, and executes guarded swaps via Jupiter quotes.
+
+---
+
 ## Links & Support
 
 - **Website & Interactive Discovery:** [https://apix402data.com](https://apix402data.com)

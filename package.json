@@ -7,7 +7,10 @@
     ".": "./bin/cli.mjs",
     "./router": "./bin/router.mjs",
     "./shield": "./adapters/x402pilot_shield.mjs",
-    "./veto402": "./adapters/veto402_middleware.mjs"
+    "./veto402": "./adapters/veto402_middleware.mjs",
+    "./solana-agent-kit": "./adapters/solana_agent_kit_plugin.mjs",
+    "./elizaos": "./adapters/elizaos_plugin.mjs",
+    "./agentkit": "./adapters/agentkit_provider.mjs"
   },
   "bin": {
     "apix402data-mcp": "bin/cli.mjs",
