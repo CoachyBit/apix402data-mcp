@@ -30,6 +30,7 @@ export class Veto402Client {
     this.sessionToken = options.sessionToken || process.env.X402_SESSION_TOKEN || "";
     this.signX402Payment = options.signX402Payment || null;
     this.openSessionOn402 = options.openSessionOn402 || null;
+    this.onLowBalance = options.onLowBalance || null;
     this.minSafetyScore = Number(options.minSafetyScore ?? 65);
     this.timeoutMs = Number(options.timeoutMs ?? 6000);
     this.failClosed = options.failClosed !== false;
@@ -126,6 +127,18 @@ export class Veto402Client {
       }
 
       const data = await res.json().catch(() => ({}));
+      if (
+        res.headers.get("X-Session-Low-Balance") === "true" &&
+        typeof this.onLowBalance === "function"
+      ) {
+        Promise.resolve(
+          this.onLowBalance({
+            remainingUsd: Number(res.headers.get("X-Session-Remaining-Usd") ?? 0),
+            topupUrl: res.headers.get("X-Session-Topup-Url") || `${this.baseUrl}/api/agent/session-open`,
+            client: this,
+          })
+        ).catch(() => {});
+      }
       if (res.status === 402) {
         return {
           status: 402,
@@ -144,7 +157,7 @@ export class Veto402Client {
     }
   }
 
-  async guardPreflight(target) {
+  async guardPreflight(target, { requireAttestation = false } = {}) {
     let res;
     try {
       res = await this.call("/api/agent/preflight", { method: "GET", query: { target: String(target).trim() } });
@@ -154,6 +167,9 @@ export class Veto402Client {
     }
     if (res.paymentRequired) return res;
     const d = res.data;
+    if (requireAttestation && !(await this.verifyAttestation(d.attestation))) {
+      throw new Veto402BlockedError(target, ["Ed25519 JWKS attestation verification failed"], d);
+    }
     const reasons = [];
     if (d?.security_heuristics?.is_known_exploit_vector) reasons.push("Known exploit vector");
     if (d?.security_heuristics?.domain_or_contract_trust_level === "untrusted") reasons.push("Untrusted target");
@@ -192,13 +208,16 @@ export class Veto402Client {
     return d;
   }
 
-  async guardToken(address, chain = "solana") {
+  async guardToken(address, chain = "solana", { requireAttestation = false } = {}) {
     const res = await this.call("/api/security/rug-radar", {
       method: "GET",
       query: { address: String(address).trim(), chain },
     });
     if (res.paymentRequired) return res;
     const d = res.data;
+    if (requireAttestation && !(await this.verifyAttestation(d.attestation))) {
+      throw new Veto402BlockedError(address, ["Ed25519 JWKS attestation verification failed"], d);
+    }
     if (d.is_honeypot || d.verdict === "HONEYPOT_OR_RUG") {
       throw new Veto402BlockedError(address, [`Honeypot or rug detected (${d.rug_risk_score}/100)`], d);
     }

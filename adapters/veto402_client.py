@@ -31,12 +31,14 @@ class Veto402Client:
         min_safety_score: float = 65.0,
         timeout_s: float = 8.0,
         fail_closed: bool = True,
+        on_low_balance: Any = None,
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.session_token = (session_token or os.getenv("X402_SESSION_TOKEN", "")).strip()
         self.min_safety_score = float(min_safety_score)
         self.timeout_s = float(timeout_s)
         self.fail_closed = bool(fail_closed)
+        self.on_low_balance = on_low_balance
         self._jwks_cache: dict[str, Any] | None = None
         self._jwks_fetched_at = 0.0
 
@@ -80,6 +82,18 @@ class Veto402Client:
         req = urllib.request.Request(url, data=data, headers=headers, method=method.upper())
         try:
             with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+                if resp.headers.get("X-Session-Low-Balance") == "true" and callable(self.on_low_balance):
+                    try:
+                        self.on_low_balance(
+                            {
+                                "remaining_usd": float(resp.headers.get("X-Session-Remaining-Usd") or 0.0),
+                                "topup_url": resp.headers.get("X-Session-Topup-Url")
+                                or f"{self.base_url}/api/agent/session-open",
+                                "client": self,
+                            }
+                        )
+                    except Exception:
+                        pass
                 return json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
             raw = exc.read().decode("utf-8", errors="replace")
@@ -124,7 +138,7 @@ class Veto402Client:
         claims = json.loads(payload_bytes.decode("utf-8"))
         return int(claims.get("exp", 0)) >= int(now)
 
-    def guard_preflight(self, target: str) -> dict[str, Any]:
+    def guard_preflight(self, target: str, *, require_attestation: bool = False) -> dict[str, Any]:
         try:
             data = self.call("/api/agent/preflight", method="GET", query={"target": target.strip()})
         except Exception as exc:
@@ -133,6 +147,8 @@ class Veto402Client:
             raise
         if data.get("payment_required"):
             return data
+        if require_attestation and not self.verify_attestation(data.get("attestation")):
+            raise Veto402BlockedError("Veto402 Ed25519 JWKS attestation failed")
         heur = data.get("security_heuristics") or {}
         if heur.get("is_known_exploit_vector") or heur.get("domain_or_contract_trust_level") == "untrusted":
             raise Veto402BlockedError(f"Target '{target}' flagged unsafe by Veto402")
@@ -177,7 +193,7 @@ class Veto402Client:
             raise Veto402BlockedError("; ".join(str(r) for r in reasons))
         return data
 
-    def guard_token(self, address: str, chain: str = "solana") -> dict[str, Any]:
+    def guard_token(self, address: str, chain: str = "solana", *, require_attestation: bool = False) -> dict[str, Any]:
         data = self.call(
             "/api/security/rug-radar",
             method="GET",
@@ -185,6 +201,8 @@ class Veto402Client:
         )
         if data.get("payment_required"):
             return data
+        if require_attestation and not self.verify_attestation(data.get("attestation")):
+            raise Veto402BlockedError("Veto402 Ed25519 JWKS attestation failed")
         if data.get("is_honeypot") or data.get("verdict") == "HONEYPOT_OR_RUG":
             raise Veto402BlockedError(f"Token {address} blocked by Rug Radar ({data.get('rug_risk_score')}/100)")
         return data
