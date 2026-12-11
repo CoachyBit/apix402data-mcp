@@ -293,7 +293,7 @@
         "include_ai": {
           "type": "boolean",
           "default": false,
-          "description": "Optional dual-GPU (3060+3080) 1-sentence risk verdict"
+          "description": "Optional AI 1-sentence risk verdict"
         },
         "session_token": {
           "type": "string",
@@ -356,7 +356,7 @@
   {
     "name": "get_solana_wallet_holdings",
     "title": "Solana wallet SOL + SPL portfolio",
-    "description": "Inspect a Solana wallet's SOL balance, SPL token holdings with USD valuations, and up to 10 recent transaction signatures. Pass base58 `wallet` address (required) and optional `limit` (1-50 tokens, default 20). Returns `sol_balance`, `total_usd`, `tokens[]`, and `recent_signatures[]`. Do not use for EVM ERC-20 balances (use get_evm_token_balance) or single-token security audits (use check_solana_token_risk). 1 free try per IP, then HTTP 402 ($0.002 USDC).",
+    "description": "Inspect a Solana wallet's SOL balance, SPL token holdings with USD valuations, and up to 10 recent transaction signatures. Pass base58 `wallet` address (required) and optional `limit` (1-50 tokens, default 20). Returns `sol_balance`, `total_usd`, `tokens[]`, and `recent_signatures[]`. Do not use for EVM wallet portfolios (use get_evm_wallet_holdings) or single-token security audits (use check_solana_token_risk). 1 free try per IP, then HTTP 402 ($0.002 USDC).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -550,9 +550,53 @@
     }
   },
   {
+    "name": "get_evm_wallet_holdings",
+    "title": "Keyless EVM wallet ETH & ERC-20 token portfolio with USD values",
+    "description": "Inspect an EVM wallet's full native ETH balance and ERC-20 token portfolio with live USD valuations on Base, Ethereum, Arbitrum, or Optimism. Pass 0x `wallet` address (required), optional `chain` (`base`, `ethereum`, `arbitrum`, `optimism`; default `base`), and optional comma-separated `extra_tokens` (up to 10 custom 0x contracts). Returns `native_balance`, `native_usd`, `total_usd`, `token_count`, and `holdings[]` (`symbol`, `token`, `balance`, `price_usd`, `value_usd`). Do not use for Solana wallets (use get_solana_wallet_holdings) or ERC-20 spender approval checks (use get_evm_token_balance). 1 free try per IP, then HTTP 402 ($0.002 USDC).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "wallet": {
+          "type": "string",
+          "maxLength": 42,
+          "description": "EVM wallet address (0x followed by 40 hex chars)"
+        },
+        "chain": {
+          "type": "string",
+          "maxLength": 20,
+          "default": "base",
+          "description": "base, ethereum, arbitrum, optimism"
+        },
+        "extra_tokens": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional comma-separated list of up to 10 extra 0x ERC-20 token contracts"
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120000,
+          "description": "Optional deadline in ms. If the local LLM would exceed it, the response comes back fast with \"degraded\": true and non-LLM/cached data"
+        },
+        "session_token": {
+          "type": "string",
+          "description": "Optional prepaid x402s_... session token from open_agent_session or https://apix402data.com/pay used after the 1 free try rolls over to HTTP 402."
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "Keyless EVM wallet ETH & ERC-20 token portfolio with USD values",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
     "name": "get_evm_token_balance",
     "title": "ERC-20 spender allowance and balance safety check",
-    "description": "Inspect an EVM wallet's ERC-20 token balance and spender allowance on Base, Ethereum, Arbitrum, or Optimism without raw RPC calls. Pass 0x `owner` wallet address, 0x `token` contract address, 0x `spender` address (all required), and optional `chain` (`base`, `ethereum`, `arbitrum`, `optimism`; default `base`). Returns `symbol`, `decimals`, `owner_balance`, `allowance`, `is_unlimited_approval`, and safety verdict. Do not use for Solana wallets (use get_solana_wallet_holdings) or token contract rug audits (use check_evm_token_risk). 1 free try per IP, then HTTP 402 ($0.002 USDC).",
+    "description": "Inspect an EVM wallet's single ERC-20 token balance and spender allowance on Base, Ethereum, Arbitrum, or Optimism without raw RPC calls. Pass 0x `owner` wallet address, 0x `token` contract address, 0x `spender` address (all required), and optional `chain` (`base`, `ethereum`, `arbitrum`, `optimism`; default `base`). Returns `symbol`, `decimals`, `owner_balance`, `allowance`, `is_unlimited_approval`, and safety verdict. Do not use for full EVM wallet portfolios (use get_evm_wallet_holdings), Solana wallets (use get_solana_wallet_holdings), or token contract rug audits (use check_evm_token_risk). 1 free try per IP, then HTTP 402 ($0.002 USDC).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -843,9 +887,143 @@
     }
   },
   {
+    "name": "get_token_spot_prices",
+    "title": "Token prices & DEX liquidity (CoinGecko /simple/price drop-in)",
+    "description": "Fetch live batched spot price quotes and 24h spread data for one or more on-chain tokens in a single call. Pass comma-separated `tokens` (0x addresses or symbols like `USDC,WETH,SOL`) and optional `chain` (default `base`). Returns `prices[]` with `symbol`, `price_usd`, `liquidity_usd`, and `spread_bps`. Do not use for historical OHLCV candles or technical indicators (use get_token_ohlc_indicators) or security audits (use check_evm_token_risk). 1 free try per IP, then HTTP 402 ($0.003 USDC).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tokens": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Comma list or JSON array of up to 10 token addresses (0x...)"
+        },
+        "chain": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Optional chain filter: base, ethereum, arbitrum, optimism"
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120000,
+          "description": "Optional deadline in ms. If the local LLM would exceed it, the response comes back fast with \"degraded\": true and non-LLM/cached data"
+        },
+        "session_token": {
+          "type": "string",
+          "description": "Optional prepaid x402s_... session token from open_agent_session or https://apix402data.com/pay used after the 1 free try rolls over to HTTP 402."
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "Token prices & DEX liquidity (CoinGecko /simple/price drop-in)",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "endpoint": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "prices": {
+          "type": "object",
+          "properties": {
+            "0x940181a94A35A4569E4529A3CDfB74e38FD98631": {
+              "type": "object",
+              "properties": {
+                "found": {
+                  "type": "boolean"
+                },
+                "chain": {
+                  "type": "string"
+                },
+                "symbol": {
+                  "type": "string"
+                },
+                "price_usd": {
+                  "type": "number"
+                },
+                "liquidity_usd": {
+                  "type": "number"
+                },
+                "volume_24h_usd": {
+                  "type": "number"
+                },
+                "venue_spread_pct": {
+                  "type": "number"
+                }
+              }
+            },
+            "0x4200000000000000000000000000000000000006": {
+              "type": "object",
+              "properties": {
+                "found": {
+                  "type": "boolean"
+                },
+                "chain": {
+                  "type": "string"
+                },
+                "symbol": {
+                  "type": "string"
+                },
+                "price_usd": {
+                  "type": "number"
+                },
+                "liquidity_usd": {
+                  "type": "number"
+                },
+                "volume_24h_usd": {
+                  "type": "number"
+                },
+                "venue_spread_pct": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "ai": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          }
+        },
+        "data_source": {
+          "type": "string"
+        },
+        "as_of": {
+          "type": "string"
+        },
+        "degraded": {
+          "type": "boolean"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "cached": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  {
     "name": "get_token_ohlc_indicators",
     "title": "Computed VWAP, RSI, EMA, MACD technical indicators",
-    "description": "Compute historical OHLCV price candles and technical indicators (RSI-14, EMA, MACD, Bollinger Bands, volatility) for a DEX token pool. Pass `chain` (e.g. `base`, `solana`, `ethereum`), token or pool `address`, and optional `timeframe` (`5m`, `15m`, `1h`, `4h`, `1d`; default `1h`). Returns `candles[]` (OHLCV), `rsi_14`, `macd`, `ema`, and `trend_signal`. Do not use for contract security audits (use check_evm_token_risk or check_solana_token_risk). 1 free try per IP, then HTTP 402 ($0.002 USDC).",
+    "description": "Compute historical OHLCV price candles and technical indicators (RSI-14, EMA, MACD, Bollinger Bands, volatility) for a DEX token pool. Pass `chain` (e.g. `base`, `solana`, `ethereum`), token or pool `address`, and optional `timeframe` (`5m`, `15m`, `1h`, `4h`, `1d`; default `1h`). Returns `candles[]` (OHLCV), `rsi_14`, `macd`, `ema`, and `trend_signal`. Do not use for quick spot price quotes (use get_token_spot_prices) or contract security audits (use check_evm_token_risk or check_solana_token_risk). 1 free try per IP, then HTTP 402 ($0.002 USDC).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1006,7 +1184,7 @@
         "include_ai": {
           "type": "boolean",
           "default": false,
-          "description": "Optional dual-GPU (3060+3080) brief on top mispriced/active markets"
+          "description": "Optional AI brief on top mispriced/active markets"
         },
         "session_token": {
           "type": "string",
@@ -2022,7 +2200,7 @@
   {
     "name": "open_agent_session",
     "title": "Pre-funded agent session tunnel",
-    "description": "Mint a prepaid `x402s_...` Bearer session token backed by a $1.00 USDC deposit (Solana or Base) so subsequent tool calls skip per-call signing. Pass optional `ttl_minutes` (range 5-43200; default 43200 = 30 days). Returns `session_token`, `balance_usd`, and `expires_at`. Inspect balance later with get_agent_session_status (sessions auto-expire; no close call needed). Do not use for single read calls (call tools directly). Requires HTTP 402 payment ($1.00 USDC).",
+    "description": "Mint or renew a prepaid `x402s_...` Bearer session token backed by a $1.00 USDC deposit (Solana or Base) so subsequent tool calls skip per-call signing. Pass optional `ttl_minutes` (range 5-43200; default 43200 = 30 days). Returns `session_token`, `balance_usd`, and `expires_at`. Inspect balance anytime with get_agent_session_status; to top up with card/Apple Pay visit https://apix402data.com/pay (prepaid passes auto-expire at TTL by design \u2014 no close or refund call exists). Do not use for single read calls (call tools directly). Requires HTTP 402 payment ($1.00 USDC).",
     "inputSchema": {
       "type": "object",
       "properties": {

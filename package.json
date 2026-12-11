@@ -1,12 +1,13 @@
 {
   "name": "apix402data-mcp",
-  "version": "5.6.1",
-  "description": "x402Pilot — The Trust, Discovery & Execution Layer for the x402 Ecosystem (66,800+ live verified x402 APIs, Ed25519 trust attestations, 1-line wallet shield, smart discovery transport + 75 live crypto/DeFi/web MCP & HTTP 402 endpoints).",
+  "version": "5.6.4",
+  "description": "x402Pilot — The Trust, Discovery & Execution Layer for the x402 Ecosystem (135,800+ probed, 103,900+ live verified x402 APIs, 31,100+ blocked, EVM+Solana Rug Radar, Ed25519 trust attestations, 4-chain USDC settlement on Base/Solana/Polygon/Arbitrum, 57 paid routes, 80 endpoints & 25 MCP tools).",
   "main": "./bin/cli.mjs",
   "exports": {
     ".": "./bin/cli.mjs",
     "./router": "./bin/router.mjs",
-    "./shield": "./adapters/x402pilot_shield.mjs"
+    "./shield": "./adapters/x402pilot_shield.mjs",
+    "./veto402": "./adapters/veto402_middleware.mjs"
   },
   "bin": {
     "apix402data-mcp": "bin/cli.mjs",

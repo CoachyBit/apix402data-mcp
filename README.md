@@ -14,14 +14,14 @@
 [![Glama MCP Server](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp/badge)](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](./LICENSE)
 
-**Website:** [https://apix402data.com](https://apix402data.com) &nbsp;·&nbsp; **Veto402:** [https://apix402data.com/veto402](https://apix402data.com/veto402) &nbsp;·&nbsp; **API Catalog:** [https://apix402data.com/endpoints](https://apix402data.com/endpoints) &nbsp;·&nbsp; **Rug Radar:** [https://apix402data.com/rug-radar](https://apix402data.com/rug-radar) &nbsp;·&nbsp; **Prepaid Credits:** [https://apix402data.com/pay](https://apix402data.com/pay) &nbsp;·&nbsp; **MCP Endpoint:** `https://apix402data.com/mcp` &nbsp;·&nbsp; **JWKS:** [`/.well-known/x402pilot-jwks.json`](https://apix402data.com/.well-known/x402pilot-jwks.json)
+**Website:** [https://apix402data.com](https://apix402data.com) &nbsp;·&nbsp; **Veto402:** [https://apix402data.com/veto402](https://apix402data.com/veto402) &nbsp;·&nbsp; **API Catalog:** [https://apix402data.com/endpoints](https://apix402data.com/endpoints) &nbsp;·&nbsp; **Rug Radar:** [https://apix402data.com/rug-radar](https://apix402data.com/rug-radar) &nbsp;·&nbsp; **Prepaid Credits:** [https://apix402data.com/pay](https://apix402data.com/pay) &nbsp;·&nbsp; **Glama:** [Directory](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp) &nbsp;·&nbsp; **MCP Endpoint:** `https://apix402data.com/mcp` &nbsp;·&nbsp; **JWKS:** [`/.well-known/x402pilot-jwks.json`](https://apix402data.com/.well-known/x402pilot-jwks.json)
 
 </div>
 
 ---
 
 > **No crypto wallet? Start in 30 seconds with 5 free calls/week on every endpoint or a `$25` Builder Pack (`$1` / `$5` passes also available):**
-> Pay with card or Apple Pay at **[apix402data.com/pay](https://apix402data.com/pay)** for an instant `x402s_...` prepaid API token across all **57 paid routes (80 total endpoints)** and **25 live MCP tools** (including EVM + Solana AI Honeypot & Rug-Pull Radar at `/rug-radar`, Solana Jupiter Quotes, Transaction Decoder, and Pre-Scored New Launches) — or pay per call in **USDC across Base, Solana, Polygon, and Arbitrum** via x402.
+> Pay with card or Apple Pay at **[apix402data.com/pay](https://apix402data.com/pay)** for an instant `x402s_...` prepaid API token across all **58 paid routes (80 total endpoints)** and **25 live MCP tools** (including EVM + Solana AI Honeypot & Rug-Pull Radar at `/rug-radar`, Veto402 `/veto402`, Solana Jupiter Quotes, Transaction Decoder, and Pre-Scored New Launches) — or pay per call in **USDC across Base, Solana, Polygon, and Arbitrum** via x402.
 
 ## Why x402Pilot? — Discovery Transport & Purchase Protection First
 
@@ -141,7 +141,7 @@ Every paid endpoint supports **HTTP 402** (**4-chain USDC**: Base via Coinbase C
 | `GET/POST /api/solana/jupiter-quote` | `$0.002` | Keyless Solana Jupiter swap quote with UI amounts, effective price, price impact & route hops |
 | `GET/POST /api/solana/tx-decode` | `$0.002` | Deterministic Solana mainnet transaction decoder with exact SOL/SPL diffs, symbols & summary |
 | `GET/POST /api/solana/new-launches` | `$0.003` | Live stream of newly launched Solana SPL tokens pre-scored by Rug Radar |
-| `GET/POST /api/security/rug-radar` | `$0.005` | Multi-chain EVM & Solana honeypot & rug-pull scanner (GoPlus + RugCheck + Honeypot.is + AI) |
+| `GET/POST /api/security/rug-radar` | `$0.005` | Multi-chain EVM & Solana honeypot & rug-pull scanner (contract checks + swap sim + AI) |
 | `POST /api/markets/polymarket` | `$0.002` | Live Polymarket active markets, 24h volume leaders, odds & bid/ask spreads |
 | `POST /api/social/farcaster-lookup` | `$0.002` | Keyless Base `0x` wallet ↔ Farcaster FID, username, followers & ENS lookup |
 | `POST /api/llm/chat` | `$0.002` | Frontier LLM router (OpenRouter + local AI failover) |
