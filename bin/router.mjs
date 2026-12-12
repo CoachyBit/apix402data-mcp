@@ -373,7 +373,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === "GET" && pathname === "/v1/models") {
-      const models = ["auto", "smart", "router", "eco", "fast", "code", "reasoning", "local", "qwen3.5:4b", "openai/gpt-4o-mini", "google/gemini-2.5-flash", "deepseek/deepseek-chat", "anthropic/claude-3.5-haiku"];
+      const models = ["auto", "smart", "router", "eco", "fast", "code", "reasoning", "local", "x402pilot-fast", "openai/gpt-4o-mini", "google/gemini-2.5-flash", "deepseek/deepseek-chat", "anthropic/claude-3.5-haiku"];
       return sendJson(res, 200, {
         object: "list",
         data: models.map((id) => ({ id, object: "model", owned_by: "apix402data-x402" })),

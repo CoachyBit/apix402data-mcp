@@ -3,8 +3,9 @@ import readline from "node:readline";
 import { TOOLS } from "./tools_catalog.mjs";
 
 const BASE_URL = "https://apix402data.com";
+const PKG_VERSION = "5.8.0";
 
-// Optional CLI flag: `npx apix402data-mcp --token x402s_...` (zero process.env access)
+// Optional CLI flag: `npx apix402data-mcp --token x402s_...` (zero process.env access required)
 const tokenFlagIdx = process.argv.indexOf("--token");
 const CLI_SESSION_TOKEN =
   tokenFlagIdx !== -1 && process.argv[tokenFlagIdx + 1]
@@ -13,13 +14,25 @@ const CLI_SESSION_TOKEN =
 
 const TOOL_ROUTES = {
   discover_x402_endpoints: "/api/discover",
+  pilot_execute: "/api/pilot/execute",
+  pilot_pipeline: "/api/pilot/pipeline",
+  veto402_payment_guard: "/api/x402/pay-sh-guard",
+  verify_x402_handshake: "/api/discover/verify-handshake",
   call_chain_rpc: "/api/rpc",
   get_solana_priority_fee: "/api/solana/priority-fee",
   check_solana_token_risk: "/api/solana/token-risk",
   get_solana_wallet_holdings: "/api/solana/wallet-holdings",
+  get_solana_jupiter_quote: "/api/solana/jupiter-quote",
+  decode_solana_transaction: "/api/solana/tx-decode",
+  get_solana_new_launches: "/api/solana/new-launches",
   get_evm_gas_price: "/api/chain/gas",
+  get_evm_wallet_holdings: "/api/evm/wallet-holdings",
+  check_crypto_rug_radar: "/api/security/rug-radar",
   get_evm_token_balance: "/api/allowance/check",
   check_evm_token_risk: "/api/token/risk",
+  check_crypto_exploit_radar: "/api/crypto/exploit-radar",
+  check_evm_calldata_firewall: "/api/agent/execution-firewall",
+  get_token_spot_prices: "/api/onchain/prices",
   get_token_ohlc_indicators: "/api/token/indicators",
   get_polymarket_markets: "/api/markets/polymarket",
   get_defi_yield_pools: "/api/defi/yield-matrix",
@@ -32,11 +45,13 @@ const TOOL_ROUTES = {
   // Legacy aliases preserved for backward compatibility
   x402pilot_discover: "/api/discover",
   chain_rpc_call: "/api/rpc",
+  multichain_rpc: "/api/rpc",
   solana_priority_fee: "/api/solana/priority-fee",
   solana_token_risk: "/api/solana/token-risk",
   solana_wallet_holdings: "/api/solana/wallet-holdings",
   polymarket_markets: "/api/markets/polymarket",
   farcaster_identity: "/api/social/farcaster-lookup",
+  farcaster_lookup: "/api/social/farcaster-lookup",
   web_search: "/api/search",
   web_fetch_markdown: "/api/clean-url",
   news_crypto_feed: "/api/crypto/news",
@@ -45,7 +60,19 @@ const TOOL_ROUTES = {
   defi_yield_pools: "/api/defi/yield-matrix",
   agent_session_open: "/api/agent/session-open",
   agent_session_status: "/api/agent/session-status",
+  x402_endpoint_audit: "/api/security/preflight-402",
+  x402_paywall_probe: "/api/security/preflight-402",
+  token_contract_audit: "/api/token/risk",
+  token_honeypot_scan: "/api/token/risk",
+  token_market_snapshot: "/api/token/snapshot",
 };
+
+const ALWAYS_DIRECT_ROUTES = new Set([
+  "/api/agent/session-open",
+  "/api/agent/session-status",
+  "/api/discover/verify-handshake",
+  "/api/pilot/pipeline",
+]);
 
 function send(msg) {
   process.stdout.write(JSON.stringify(msg) + "\n");
@@ -67,8 +94,10 @@ async function callTool(name, rawArgs) {
   let targetPath = route;
 
   if (sessionToken) {
-    headers["Authorization"] = `Bearer ${sessionToken}`;
-  } else if (route !== "/api/agent/session-open" && route !== "/api/agent/session-status") {
+    headers["Authorization"] = sessionToken.toLowerCase().startsWith("bearer ")
+      ? sessionToken
+      : `Bearer ${sessionToken}`;
+  } else if (!ALWAYS_DIRECT_ROUTES.has(route)) {
     targetPath = "/api/free" + route.slice("/api".length);
   }
 
@@ -88,7 +117,7 @@ async function callTool(name, rawArgs) {
           text: JSON.stringify({
             payment_required: true,
             message:
-              "Free preview used. Top up $1 or $5 with Card/Apple Pay at https://apix402data.com/pay for an instant 30-day x402s_... token (pass as session_token or --token), or pay per call via x402 USDC on Base/Solana.",
+              "Free preview used. Top up $1, $5, or $25 with Card/Apple Pay at https://apix402data.com/pay for an instant 30-day x402s_... token (pass as session_token or --token), or pay per call via x402 USDC across Base, Solana, Polygon, and Arbitrum.",
             pay_with_card_url: "https://apix402data.com/pay",
             detail: text,
           }),
@@ -128,7 +157,7 @@ rl.on("line", async (line) => {
         result: {
           protocolVersion: "2025-03-26",
           capabilities: { tools: {} },
-          serverInfo: { name: "apix402data-mcp", version: "5.6.1" },
+          serverInfo: { name: "apix402data-mcp", version: PKG_VERSION },
         },
       });
     } else if (method === "ping") {
