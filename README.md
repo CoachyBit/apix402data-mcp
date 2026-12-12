@@ -21,11 +21,11 @@
 ---
 
 > **No crypto wallet? Start in 30 seconds with 5 free calls/week on every endpoint or a `$25` Builder Pack (`$1` / `$5` passes also available):**
-> Pay with card or Apple Pay at **[apix402data.com/pay](https://apix402data.com/pay)** for an instant `x402s_...` prepaid API token across all **58 paid routes (80 total endpoints)** and **25 live MCP tools** (including EVM + Solana AI Honeypot & Rug-Pull Radar at `/rug-radar`, Veto402 `/veto402`, Solana Jupiter Quotes, Transaction Decoder, and Pre-Scored New Launches) — or pay per call in **USDC across Base, Solana, Polygon, and Arbitrum** via x402.
+> Pay with card or Apple Pay at **[apix402data.com/pay](https://apix402data.com/pay)** for an instant `x402s_...` prepaid API token across all **58 paid routes (80 total endpoints)** and **29 live MCP tools** (including EVM + Solana AI Honeypot & Rug-Pull Radar at `/rug-radar`, Veto402 `/veto402`, Solana Jupiter Quotes, Transaction Decoder, and Pre-Scored New Launches) - or pay per call in **USDC across Base, Solana, Polygon, and Arbitrum** via x402.
 
-## Why x402Pilot? — Discovery Transport & Purchase Protection First
+## Why x402Pilot? - Discovery Transport & Purchase Protection First
 
-The x402 ecosystem now spans **135,800+ probed catalog listings** across Coinbase CDP Bazaar and PayAI — including offline servers, stale schemas, price-baiting endpoints, and drainer traps.
+The x402 ecosystem now spans **135,800+ probed catalog listings** across Coinbase CDP Bazaar and PayAI - including offline servers, stale schemas, price-baiting endpoints, and drainer traps.
 
 **x402Pilot** is the **discovery transport, trust oracle, and guarded execution layer** that sits between your AI agent's wallet and the open x402 network:
 
@@ -45,7 +45,7 @@ The x402 ecosystem now spans **135,800+ probed catalog listings** across Coinbas
 
 ### 1. Streamable HTTP MCP (Claude, ChatGPT, Cursor, Windsurf, OpenClaw)
 
-Connect directly to our hosted Streamable HTTP MCP transport — **zero local setup**:
+Connect directly to our hosted Streamable HTTP MCP transport - **zero local setup**:
 
 ```json
 {
@@ -109,9 +109,9 @@ curl -s -X POST https://apix402data.com/api/pilot/execute \
 
 ---
 
-## Complete 80-Endpoint API Catalog (57 Paid Routes · 25 MCP Tools)
+## Complete 80-Endpoint API Catalog (58 Paid Routes · 29 MCP Tools)
 
-Every paid endpoint supports **HTTP 402** (**4-chain USDC**: Base via Coinbase CDP + Solana, Polygon & Arbitrum via PayAI with `$0` buyer gas), **Stripe MPP**, and **prepaid `x402s_` session tokens** ([apix402data.com/pay](https://apix402data.com/pay)) — plus **5 free calls per week per IP** across every endpoint!
+Every paid endpoint supports **HTTP 402** (**4-chain USDC**: Base via Coinbase CDP + Solana, Polygon & Arbitrum via PayAI with `$0` buyer gas), **Stripe MPP**, and **prepaid `x402s_` session tokens** ([apix402data.com/pay](https://apix402data.com/pay)) - plus **5 free calls per week per IP** across every endpoint!
 
 ### 1. x402Pilot Discovery Transport, Trust & Execution (Core)
 | Endpoint | Price | Description |
@@ -126,7 +126,7 @@ Every paid endpoint supports **HTTP 402** (**4-chain USDC**: Base via Coinbase C
 | `GET /api/discover/history` | Free | 30/90/365-day historical uptime, latency, price & grade time-series |
 | `GET /api/discover/market-report` | Free | Live State of x402 ecosystem report (alive/offline rates, bad actors, price medians) |
 | `GET /api/discover/dead` | Free | Verified graveyard registry of dead, 404/5xx, timed-out & quarantined endpoints |
-| `POST /api/discover/submit` | Free | Free x402 seller submission (any facilitator/chain) — probed & graded immediately |
+| `POST /api/discover/submit` | Free | Free x402 seller submission (any facilitator/chain) - probed & graded immediately |
 | `POST /api/discover/alerts/subscribe` | Free | Free seller downtime & grade-drop HTTPS webhook alerts |
 | `POST /api/discover/report` | Free | Report a failed, price-baiting, or malicious x402 endpoint for immediate re-probe |
 | `GET /.well-known/x402pilot-jwks.json` | Free | Public Ed25519 JWKS for offline cryptographic verification |

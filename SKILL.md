@@ -1,13 +1,14 @@
 ---
 name: x402pilot-apix402data
-description: x402Pilot (Autonomous x402 Ecosystem Finder, A+ to F Quality Grader, Verified Dead-Endpoint Graveyard & Purchase Protection Shield) + 51 pay-per-call Solana (PayAI) & Base (Coinbase CDP) USDC endpoints (15 uniform verb_noun MCP tools). 5 free daily tries on /api/free/discover, 1 free try on all other tools.
-version: 5.1.0
-updated: 2026-11-21
+description: x402Pilot (Autonomous x402 Ecosystem Finder, A+ to F Quality Grader, 122,178+ Probed Endpoints, Verified Dead-Endpoint Graveyard & Purchase Protection Shield) + 76 live Solana (PayAI) & Base (Coinbase CDP) USDC endpoints (19 verb_noun MCP tools, npx -y apix402data-mcp). 5 free daily tries on /api/free/discover, 1 free try on all other tools.
+version: 5.8.0
+updated: 2026-12-11
 homepage: https://apix402data.com
 mcp: https://apix402data.com/mcp
 openapi: https://apix402data.com/openapi.json
 llms_txt: https://apix402data.com/llms.txt
 pricing: https://apix402data.com/pricing
+support: support@apix402data.com
 ---
 
 # x402Pilot + apix402data — Claude & Agent Skill Guide
@@ -15,10 +16,15 @@ pricing: https://apix402data.com/pricing
 Use this skill when an autonomous agent needs **live quality-graded (`A+`-`F`) x402 ecosystem endpoint discovery & Purchase Protection (`x402Pilot`), keyless multi-chain JSON-RPC, Solana priority fees & SPL rug checks, EVM gas & token risk, historical OHLCV indicators, live Polymarket odds/spreads, DeFi yields, crypto news, or clean web RAG extraction** via HTTP 402 (USDC on **Solana** `solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp` or **Base** `eip155:8453`), Stripe MPP/Tempo, or MCP Streamable HTTP (`https://apix402data.com/mcp`).
 
 ## x402Pilot Discovery & Purchase Protection Endpoints
-- `POST /api/free/discover` (5 FREE tries every 24h UTC) -> `POST /api/discover` (`$0.0015`) — Live network-wide quality-graded (`A+`-`F`) & best-deal x402 endpoint finder across Coinbase CDP Bazaar, PayAI & seller manifests
-- `POST /api/discover/verify-handshake` (`$0.00` FREE) — Real-time pre-purchase handshake verifier (checks live 402 price, budget cap, USDC contract & `payTo` wallet BEFORE signing)
+- `POST /p/{capability_id}` (catalog at `GET /p`) — Zero-wrapper transparent x402 capability gateway (`/p/evm.gas.quote`, `/p/solana.swap.jupiter`, `/p/security.token.rug_radar`) compatible with standard `@x402/fetch`, `pay.sh`, and `x402s_` sessions across Base, Solana, Polygon & Arbitrum USDC
+- `POST /api/pilot/execute` (`$0.003` or `Bearer x402s_...`) — 1-call x402 clearinghouse execution with programmable spend policy, Sybil-filtered routing, automatic failover, Veto402 output scanning & Ed25519 receipt
+- `POST /api/free/discover` (5 FREE tries every 24h UTC) -> `POST /api/discover` (`$0.0015`) — Live 4-chain (`base`, `solana`, `polygon`, `arbitrum`) quality-graded (`A+`-`F`) & Sybil-deduped x402 endpoint finder across Coinbase CDP Bazaar, PayAI & seller manifests
+- `POST /api/discover/verify-handshake` (`$0.00` FREE) — Real-time pre-purchase handshake verifier (checks live 402 price, 5-pillar `A+`-`F` quality score, budget cap, USDC contract & `payTo` wallet BEFORE signing)
+- `POST /api/x402/pay-sh-guard` (`$0.002`) — Veto402 Runtime Agent Firewall (pre-sign price/wallet pin check, SPL drainer byte inspection & post-pay indirect prompt-injection scanner)
+- `POST /api/discover/telemetry` (`$0.00` FREE) — Zero-knowledge post-payment Proof-of-Delivery telemetry oracle (submit settled `tx_hash`, status, latency & JSON validity)
+- `GET /.well-known/x402-blocklist.json` (`$0.00` FREE) — Ed25519-signed machine-readable Bad-Actor & Drainer `payTo` wallet/host/URL blocklist for wallets and facilitators
 - `GET /api/discover/dead` (`$0.00` FREE) — Verified dead-endpoint & quarantined bad-actor graveyard registry
-- `POST /api/discover/submit` (`$0.00` FREE) — Multi-facilitator seller submission & live quality re-verification
+- `POST /api/discover/submit` (`$0.00` FREE) — Multi-facilitator seller submission & live quality re-verification (visual console at `GET /seller`)
 - `POST /api/discover/report` (`$0.00` FREE) — Buyer bad-data / scam report (triggers live re-probe & instant grade downgrade/quarantine)
 - `POST /v1/chat/completions` (`$0.002`) — OpenAI-compatible drop-in smart router (`model="auto"`, SSE streaming, live Solana/Polymarket grounding)
 
@@ -28,13 +34,13 @@ Use this skill when an autonomous agent needs **live quality-graded (`A+`-`F`) x
 - `GET /llms.txt` — LLM-readable service & quick-start guide
 - `GET /openapi.json` — Full OpenAPI 3.1 spec with `x-payment-info` & request/response schemas
 - `GET /pricing` — Live machine-readable price list & valid tickers/categories
-- `POST /mcp` — MCP Streamable HTTP endpoint (15 uniform `verb_noun` flagship tools with 15/15 `outputSchema`)
+- `POST /mcp` — MCP Streamable HTTP endpoint (19 `verb_noun` flagship tools with `outputSchema`)
 - `GET /.well-known/mcp.json` | `GET /.well-known/x402` | `GET /.well-known/agent-card.json` | `GET /.well-known/ai-plugin.json`
 
 ## Payment & Reliability Protocol
 1. **Free Validation First (`$0.00`):** Call `POST /api/discover/verify-handshake`, `GET /api/discover/dead`, or `GET /api/search/check`, `/api/company/check`, `/api/news/check`, `/api/clean-url/check` before paying.
 2. **Free Tries -> Paid Rollover:** `discover_x402_endpoints` / `POST /api/free/discover` includes **5 FREE tries every 24h UTC** (6th call rolls over to `$0.0015` HTTP 402); all other paid tools include **1 free try** per IP (call #2 rolls over to HTTP 402).
-3. **HTTP 402 (`x402` v2 — Solana + Base USDC):** Paid routes return `402` with `PAYMENT-REQUIRED` advertising BOTH Base (`eip155:8453`, `payTo` `0x17ea1c2afc105d8e9c976ed65aa97c65cf5720f6`) and Solana (`solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`, `payTo` `GThvpKNLrFQmxxdM9kTKJmwBvqjzdoJCckoMeZaDZiJ6`). Retry with `PAYMENT-SIGNATURE` (or `X-PAYMENT`); receive `PAYMENT-RESPONSE`. Settlement occurs ONLY on `<400` responses (zero charge on error).
+3. **HTTP 402 (`x402` v2 — Solana + Base USDC):** Paid routes return `402` with `PAYMENT-REQUIRED` advertising BOTH Base (`eip155:8453`, `payTo` `0x76E142933e3ca09d3108BFa02facfEc7abD879ff`) and Solana (`solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`, `payTo` `8MfjctyAXm98LbKbZU4D6xrmv2miby5P2GvSaZcgNjdV`). Retry with `PAYMENT-SIGNATURE` (or `X-PAYMENT`); receive `PAYMENT-RESPONSE`. Settlement occurs ONLY on `<400` responses (zero charge on error).
 4. **Stripe MPP + Tempo (routes `>= $0.01`):** `402` also includes `WWW-Authenticate: Payment` challenge; retry with `Authorization: Payment <credential>`.
 5. **Prepaid 30-Day Session (`x402s_...`):** Top up via `/pay` or `open_agent_session` (`POST /api/agent/session-open`), then pass `Authorization: Bearer x402s_...` (or `session_token` in MCP `tools/call`). Inspect anytime with `get_agent_session_status` (free).
 6. **Idempotency & Replay Safety:** Send `Idempotency-Key: <uuid>` for 15-minute duplicate-charge protection. Replayed nonces return `409 Conflict`.
@@ -61,7 +67,7 @@ Sub-10ms pre-warmed Solana priority fees, SPL token rug-checks, keyless multi-ch
 - `POST /api/rpc` (`$0.001`, x402) — Keyless multi-chain JSON-RPC proxy (Solana, Base, Ethereum, Arbitrum, Optimism). Example body: `{"chain":"solana","method":"getSlot","params":"[]"}`
 - `POST /api/solana/priority-fee` (`$0.001`, x402) — Live Solana priority fee percentiles (p50/p75/p95) + Jito tip floor. Example body: `{}`
 - `POST /api/solana/token-risk` (`$0.002`, x402) — Solana SPL / Token-2022 rug check (mint/freeze authority, top holders, DEX liquidity). Example body: `{"mint":"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"}`
-- `POST /api/solana/wallet-holdings` (`$0.002`, x402) — Keyless Solana SOL + SPL token portfolio & recent signatures. Example body: `{"wallet":"GThvpKNLrFQmxxdM9kTKJmwBvqjzdoJCckoMeZaDZiJ6"}`
+- `POST /api/solana/wallet-holdings` (`$0.002`, x402) — Keyless Solana SOL + SPL token portfolio & recent signatures. Example body: `{"wallet":"8MfjctyAXm98LbKbZU4D6xrmv2miby5P2GvSaZcgNjdV"}`
 - `POST /api/markets/polymarket` (`$0.002`, x402) — Live Polymarket 24h volume leaders, implied odds & bid/ask spreads. Example body: `{"limit":10}`
 - `POST /api/social/farcaster-lookup` (`$0.002`, x402) — Keyless Base 0x wallet <-> Farcaster FID, followers & ENS lookup. Example body: `{"identity":"0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"}`
 - `POST /api/crypto/whale-flows` (`$0.003`, x402) — 24h Base L2 & cross-venue whale transfer & flow intelligence. Example body: `{"token":"USDC"}`

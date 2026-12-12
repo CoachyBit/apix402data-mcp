@@ -2,8 +2,8 @@
   "schema_version": "v1",
   "name": "x402-data-api",
   "description": "Data API for AI agents: live web search JSON, real-time news sentiment, trends, crypto news sentiment, SEC EDGAR company intelligence and comparison, pre-flight x402 security audit, agent transaction risk preflight, market convergence index, clean markdown from URL, AI topic briefing, AI summarization, $1.00 research bundle, and vector-ready research dossier. 58 paid tools (POST + JSON body), 5 free GET /check previews. Pay per request with x402 v2 (USDC on Base, EIP-712 USD Coin v2) or Stripe MPP on routes >= $0.01 when advertised.",
-  "version": "5.6.1",
-  "updated": "2026-11-28",
+  "version": "5.8.0",
+  "updated": "2026-12-11",
   "base_url": "https://apix402data.com",
   "tags": [
     "Data Enrichment",
@@ -2015,7 +2015,7 @@
     {
       "name": "chain_rpc_consensus",
       "title": "Multi-RPC block height consensus and lag monitor",
-      "description": "Cross-check live eth_blockNumber and latency across multiple public RPC nodes for Base, Ethereum, Arbitrum, or Optimism to flag lagging or stale nodes with a local qwen3.5:4b status read.",
+      "description": "Cross-check live eth_blockNumber and latency across multiple public RPC nodes for Base, Ethereum, Arbitrum, or Optimism to flag lagging or stale nodes.",
       "endpoint": "/api/chain/rpc-consensus",
       "method": "POST",
       "content_type": "application/json",
@@ -2064,7 +2064,7 @@
     {
       "name": "allowance_check",
       "title": "ERC-20 spender allowance and balance safety check",
-      "description": "Query live on-chain ERC-20 balanceOf and allowance(owner, spender) across Base, Ethereum, Arbitrum, or Optimism, flagging unlimited approvals with a grounded local qwen3.5:4b safety recommendation.",
+      "description": "Query live on-chain ERC-20 balanceOf and allowance(owner, spender) across Base, Ethereum, Arbitrum, or Optimism, flagging unlimited approvals with a grounded safety recommendation.",
       "endpoint": "/api/allowance/check",
       "method": "POST",
       "content_type": "application/json",
@@ -2303,7 +2303,6 @@
         "rejection_reason",
         "estimated_relay_fee_usd",
         "estimated_net_usdc",
-        "dex_route",
         "pool_liquidity_usd",
         "eth_usd",
         "eth_usd_degraded",
@@ -2313,7 +2312,6 @@
         "gasless_bundle.target_usdc",
         "gasless_bundle.approve_zero_reset_or_permit_needed",
         "gasless_bundle.non_custodial",
-        "rpc_source",
         "timestamp",
         "schema_version",
         "cached"
@@ -2546,7 +2544,6 @@
         "flags",
         "rewritten_safe_calldata",
         "attestation_sig",
-        "rpc_source",
         "timestamp",
         "schema_version",
         "cached"
@@ -2848,7 +2845,6 @@
         "recommended_rate_limit_rpm",
         "flags",
         "attestation_sig",
-        "rpc_source",
         "timestamp",
         "schema_version",
         "cached"
@@ -2902,7 +2898,6 @@
         "replacement_priority_fee_gwei",
         "estimated_clear_cost_usd",
         "replacement_cancel_txs",
-        "rpc_source",
         "timestamp",
         "schema_version",
         "cached"
@@ -3392,7 +3387,7 @@
       "parameters": {
         "model": {
           "type": "string",
-          "description": "Model id (e.g. qwen3.5:4b, claude-sonnet, gpt-4o-mini, deepseek, gemini-flash, or OpenRouter slug)",
+          "description": "Model id (e.g. x402pilot-edge-fast, claude-sonnet, gpt-4o-mini, deepseek, gemini-flash, or OpenRouter slug)",
           "required": false
         },
         "messages": {
@@ -3417,7 +3412,7 @@
         }
       },
       "example_request": {
-        "model": "qwen3.5:4b",
+        "model": "x402pilot-edge-fast",
         "messages": [
           {
             "role": "user",
