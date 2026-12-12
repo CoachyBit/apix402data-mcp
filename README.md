@@ -7,14 +7,15 @@
 [![Website](https://img.shields.io/badge/Website-apix402data.com-0ea5e9?style=for-the-badge)](https://apix402data.com)
 [![Veto402](https://img.shields.io/badge/Veto402-Solana%20pay.sh%20Firewall-14F195?style=for-the-badge)](https://apix402data.com/veto402)
 [![Builder Pack](https://img.shields.io/badge/%2425%20Builder%20Pack-Instant%20API%20Key-22c55e?style=for-the-badge)](https://apix402data.com/pay)
-[![Live Radar](https://img.shields.io/badge/Live%20Radar-103%2C900%2B%20Verified%20APIs-10b981?style=for-the-badge)](https://apix402data.com/live)
-[![Dead Registry](https://img.shields.io/badge/Graveyard-31%2C100%2B%20Blocked-ef4444?style=for-the-badge)](https://apix402data.com/dead)
-[![OpenAPI](https://img.shields.io/badge/OpenAPI-80%20Endpoints-6366f1?style=for-the-badge)](https://apix402data.com/openapi.json)
+[![Live Radar](https://img.shields.io/badge/Live%20Radar-107%2C900%2B%20Verified%20APIs-10b981?style=for-the-badge)](https://apix402data.com/observatory)
+[![Dead Registry](https://img.shields.io/badge/Graveyard-32%2C500%2B%20Blocked-ef4444?style=for-the-badge)](https://apix402data.com/dead)
+[![Telegram](https://img.shields.io/badge/Telegram-%40x402pilot__news-0088cc?style=for-the-badge)](https://t.me/x402pilot_news)
+[![OpenAPI](https://img.shields.io/badge/OpenAPI-58%20Paid%20%C2%B7%2029%20MCP-6366f1?style=for-the-badge)](https://apix402data.com/openapi.json)
 [![Socket Badge](https://badge.socket.dev/npm/package/apix402data-mcp)](https://socket.dev/npm/package/apix402data-mcp)
 [![Glama MCP Server](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp/badge)](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](./LICENSE)
 
-**Website:** [https://apix402data.com](https://apix402data.com) &nbsp;·&nbsp; **Veto402:** [https://apix402data.com/veto402](https://apix402data.com/veto402) &nbsp;·&nbsp; **API Catalog:** [https://apix402data.com/endpoints](https://apix402data.com/endpoints) &nbsp;·&nbsp; **Rug Radar:** [https://apix402data.com/rug-radar](https://apix402data.com/rug-radar) &nbsp;·&nbsp; **Prepaid Credits:** [https://apix402data.com/pay](https://apix402data.com/pay) &nbsp;·&nbsp; **Glama:** [Directory](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp) &nbsp;·&nbsp; **MCP Endpoint:** `https://apix402data.com/mcp` &nbsp;·&nbsp; **JWKS:** [`/.well-known/x402pilot-jwks.json`](https://apix402data.com/.well-known/x402pilot-jwks.json)
+**Website:** [https://apix402data.com](https://apix402data.com) &nbsp;·&nbsp; **Observatory & Attack Sim:** [https://apix402data.com/observatory](https://apix402data.com/observatory) &nbsp;·&nbsp; **Veto402:** [https://apix402data.com/veto402](https://apix402data.com/veto402) &nbsp;·&nbsp; **API Catalog:** [https://apix402data.com/endpoints](https://apix402data.com/endpoints) &nbsp;·&nbsp; **Rug Radar:** [https://apix402data.com/rug-radar](https://apix402data.com/rug-radar) &nbsp;·&nbsp; **Telegram Feed:** [t.me/x402pilot_news](https://t.me/x402pilot_news) &nbsp;·&nbsp; **MCP Endpoint:** `https://apix402data.com/mcp` &nbsp;·&nbsp; **JWKS:** [`/.well-known/x402pilot-jwks.json`](https://apix402data.com/.well-known/x402pilot-jwks.json)
 
 </div>
 
@@ -81,6 +82,32 @@ const safeFetch = createShieldedFetch(fetch, {
 });
 
 const res = await safeFetch("https://some-x402-seller.example/api/data");
+```
+
+### 3b. Wallet & Buyer-Platform Pre-Sign Firewall (`Viem`, `Privy`, `Solana`, `Turnkey`)
+
+Hardcode Veto402 right at the wallet signing boundary (verifies our Ed25519-signed Bad-Actor Blocklist offline in `<0.1ms` and enforces canonical Circle USDC across Base, Solana, Polygon, Arbitrum, Ethereum, and Optimism):
+
+```js
+import { wrapViemWalletClient, wrapSolanaSigner, guardBeforeSign } from "apix402data-mcp/wallet-guard";
+
+// Wrap any Viem / Privy / Coinbase Smart Wallet client in 1 line:
+const guardedWallet = wrapViemWalletClient(viemWalletClient, { chain: "base", maxUsdPerTx: 1.0 });
+
+// Or wrap any @solana/web3.js / Solana Agent Kit signer:
+const guardedSolana = wrapSolanaSigner(solanaWallet, { maxUsdPerTx: 1.0 });
+```
+
+### 3c. Official GitHub Action for HTTP 402, `pay.sh` & MCP Sellers
+
+Fail CI automatically if your paid endpoint drops below Grade `B`, leaks prompt-injection vectors, or drifts from canonical USDC:
+
+```yaml
+- uses: CoachyBit/apix402data-mcp@main
+  with:
+    url: https://your-agent-api.com/api/quote
+    min_grade: B
+    max_price_usd: "0.50"
 ```
 
 ### 4. Try Live Discovery Right Now (5 Free Searches Every 24h UTC)

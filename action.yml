@@ -1,0 +1,45 @@
+name: "x402Pilot & Veto402 Endpoint Security Audit"
+description: "Audit any HTTP 402, Solana pay.sh, Base x402, or Streamable HTTP MCP endpoint across 14 protocol, canonical-USDC, latency, and Veto402 firewall checks."
+author: "x402Pilot (https://apix402data.com)"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  url:
+    description: "Public HTTPS URL of the HTTP 402 or MCP seller endpoint to audit"
+    required: true
+  min_grade:
+    description: "Minimum acceptable x402Pilot quality grade (A+, A, B, C, D)"
+    required: false
+    default: "B"
+  max_price_usd:
+    description: "Optional maximum allowed per-call USD price cap"
+    required: false
+    default: "5.00"
+
+outputs:
+  grade:
+    description: "Verified x402Pilot quality grade (A+ to F)"
+    value: ${{ steps.audit.outputs.grade }}
+  score:
+    description: "Numeric quality and trust score (0 to 100)"
+    value: ${{ steps.audit.outputs.score }}
+  verdict:
+    description: "Safety verdict (SAFE TO PAY, CAUTION, BLOCK)"
+    value: ${{ steps.audit.outputs.verdict }}
+  badge_url:
+    description: "Live SVG badge URL for your GitHub README"
+    value: ${{ steps.audit.outputs.badge_url }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run x402Pilot 14-Check & Veto402 Audit
+      id: audit
+      shell: bash
+      env:
+        INPUT_URL: ${{ inputs.url }}
+        INPUT_MIN_GRADE: ${{ inputs.min_grade }}
+        INPUT_MAX_PRICE_USD: ${{ inputs.max_price_usd }}
+      run: node "${{ github.action_path }}/bin/ci_audit.mjs"

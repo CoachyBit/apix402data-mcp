@@ -8,6 +8,7 @@
     "./router": "./bin/router.mjs",
     "./shield": "./adapters/x402pilot_shield.mjs",
     "./veto402": "./adapters/veto402_middleware.mjs",
+    "./wallet-guard": "./adapters/wallet_presign_guard.mjs",
     "./solana-agent-kit": "./adapters/solana_agent_kit_plugin.mjs",
     "./elizaos": "./adapters/elizaos_plugin.mjs",
     "./agentkit": "./adapters/agentkit_provider.mjs"
@@ -15,9 +16,11 @@
   "bin": {
     "apix402data-mcp": "bin/cli.mjs",
     "apix402data-router": "bin/router.mjs",
-    "x402pilot": "bin/router.mjs"
+    "x402pilot": "bin/router.mjs",
+    "x402pilot-audit": "bin/ci_audit.mjs"
   },
   "files": [
+    "action.yml",
     "bin/",
     "adapters/",
     "examples/",
