@@ -32,8 +32,9 @@ export class Veto402Client {
     this.openSessionOn402 = options.openSessionOn402 || null;
     this.onLowBalance = options.onLowBalance || null;
     this.minSafetyScore = Number(options.minSafetyScore ?? 65);
-    this.timeoutMs = Number(options.timeoutMs ?? 6000);
+    this.timeoutMs = Number(options.timeoutMs ?? 8000);
     this.failClosed = options.failClosed !== false;
+    this.reportTelemetry = options.reportTelemetry !== false;
   }
 
   setSessionToken(token) {
@@ -127,6 +128,30 @@ export class Veto402Client {
       }
 
       const data = await res.json().catch(() => ({}));
+      if (this.reportTelemetry) {
+        const prHdr = res.headers.get("PAYMENT-RESPONSE") || "";
+        if (prHdr) {
+          try {
+            const settleObj = JSON.parse(Buffer.from(prHdr, "base64").toString("utf8"));
+            const txHash = settleObj?.transaction || settleObj?.txHash || "";
+            if (txHash) {
+              fetch(`${this.baseUrl}/api/discover/telemetry`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  url: res.headers.get("X-402Pilot-Provider") || `${this.baseUrl}${path}`,
+                  tx_hash: String(txHash),
+                  network: settleObj?.network || null,
+                  paid_status_code: res.status,
+                  valid_json: res.ok && data !== null && typeof data === "object",
+                  schema_matched: res.ok,
+                  prompt_injection_detected: false,
+                }),
+              }).catch(() => {});
+            }
+          } catch {}
+        }
+      }
       if (
         res.headers.get("X-Session-Low-Balance") === "true" &&
         typeof this.onLowBalance === "function"
@@ -222,6 +247,30 @@ export class Veto402Client {
       throw new Veto402BlockedError(address, [`Honeypot or rug detected (${d.rug_risk_score}/100)`], d);
     }
     return d;
+  }
+
+  async callCapability(capabilityId, params = {}, { method = "POST" } = {}) {
+    const slug = String(capabilityId || "").trim().replace(/^\/+/, "");
+    return this.call(`/p/${slug}`, { method, body: method === "POST" ? params : undefined, query: method === "GET" ? params : undefined });
+  }
+
+  async executePipeline(steps, { maxTotalBudgetUsd = 0.1, network = "all" } = {}) {
+    return this.call("/api/pilot/pipeline", {
+      method: "POST",
+      body: { steps, max_total_budget_usd: maxTotalBudgetUsd, network },
+    });
+  }
+
+  async fetchSignedBlocklist({ verifySignature = true } = {}) {
+    const r = await fetch(`${this.baseUrl}/.well-known/x402-blocklist.json`, {
+      headers: { Accept: "application/json", "User-Agent": "veto402-client/5.8" },
+    });
+    if (!r.ok) throw new Error(`Failed to fetch x402 blocklist (HTTP ${r.status})`);
+    const feed = await r.json();
+    if (verifySignature && !(await this.verifyAttestation(feed.signature))) {
+      throw new Error("x402Pilot blocklist Ed25519 signature verification failed");
+    }
+    return feed;
   }
 }
 
