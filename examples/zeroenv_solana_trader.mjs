@@ -117,7 +117,7 @@ async function runCycle(connection, kp, client) {
     const llmRes = await client.call("/api/llm/chat", {
       method: "POST",
       body: {
-        model: "qwen3.5:4b",
+        model: "x402pilot-edge-fast",
         messages: [
           {
             role: "system",
