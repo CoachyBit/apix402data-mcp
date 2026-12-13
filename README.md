@@ -10,7 +10,7 @@
 [![Live Radar](https://img.shields.io/badge/Cross--Chain%20Index-146%2C000%2B%20Endpoints-10b981?style=for-the-badge)](https://apix402data.com/observatory)
 [![Networks](https://img.shields.io/badge/Coverage-16%2B%20Chains%20%C2%B7%2035%20Facilitators-38bdf8?style=for-the-badge)](https://apix402data.com/api/discover/networks)
 [![Telegram](https://img.shields.io/badge/Telegram-%40x402pilot__news-0088cc?style=for-the-badge)](https://t.me/x402pilot_news)
-[![OpenAPI](https://img.shields.io/badge/OpenAPI-63%20Paid%20%C2%B7%2038%20MCP-6366f1?style=for-the-badge)](https://apix402data.com/openapi.json)
+[![OpenAPI](https://img.shields.io/badge/OpenAPI-75%2B%20Routes%20%C2%B7%2045%20MCP-6366f1?style=for-the-badge)](https://apix402data.com/openapi.json)
 [![Socket Badge](https://badge.socket.dev/npm/package/apix402data-mcp)](https://socket.dev/npm/package/apix402data-mcp)
 [![Glama MCP Server](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp/badge)](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](./LICENSE)
@@ -38,7 +38,11 @@ The x402 ecosystem now spans **142,750+ endpoints across 16+ blockchains and 35 
 | **Offline-Verifiable Ed25519 Attestations** | Every discovery result, handshake check, bad-actor blocklist, and execution receipt is cryptographically signed with our public Ed25519 key | `GET /.well-known/x402pilot-jwks.json` (Free) |
 | **1-Line Wallet Purchase Protection Shield** | Drop-in JS/Python wrapper that blocks dead, price-baiting, or quarantined endpoints **before** your agent signs a USDC payment | `import { createShieldedFetch } from 'apix402data-mcp/shield'` |
 | **1-Call Pilot Execute + Clearinghouse** | OpenRouter + Brex for x402: `0%` fee (`40%` off w/ Pass) on 58 Grade A+ local skills; `8.0%` (`$0.003` min) clearinghouse fee on external endpoints charged **only on verified `2xx` clean delivery** | `POST /api/pilot/execute`, `/api/pilot/pipeline`, `/api/agent/session-policy` |
-| **16+ Chain Network Census & Reputation History** | Live census of 35 facilitators & 16+ chains (`Base`, `Solana`, `Polygon`, `Arbitrum`, `World Chain`, `Circle Arc`, `Optimism`, `Ethereum`, `Celo`, `BNB`, `Avalanche`, `Monad`, `Sei`, `Stellar`, `XRPL`, `Algorand`) + 365-day uptime snapshots | `GET /api/discover/networks`, `GET /api/discover/market-report` (Free) |
+| **16+ Chain Network Census & Reputation History** | Live census of 36 facilitators & 17+ chains (`Base`, `Solana`, `Polygon`, `Arbitrum`, `Incentiv Mainnet`, `World Chain`, `Circle Arc`, `Optimism`, `Ethereum`, `Celo`, `BNB`, `Avalanche`, `Monad`, `Sei`, `Stellar`, `XRPL`, `Algorand`) + 365-day uptime snapshots | `GET /api/discover/networks`, `GET /api/discover/market-report` (Free) |
+| **Vault402 Scoped Virtual Agent Sub-Keys** | Mint scoped child agent keys (`x402k_...`) from an `x402s_` Session Pass with per-call/hourly/daily/total USD caps, path prefix allowlists, optional B2B SaaS `%` markup, 1-click kill-switches, and Ed25519 CFO ledgers | `POST/GET /api/vault402/keys`, `POST /api/vault402/revoke`, `GET /api/vault402/ledger` |
+| **Assure402 Zero-Burn Delivery Guarantee** | `"No Valid Data = $0.00 Charged"` post-payload schema/injection verification & automatic atomic refund on 4xx/5xx, empty payloads, corrupt/NaN JSON, or prompt injection | `GET /api/assure402/stats` + automatic on all `x402s_` / `x402k_` calls |
+| **Gate402 + Demand402 Zero-Code Seller Onboarding** | Wrap any Web2 HTTPS REST API into a non-custodial 5-chain (`Base`, `Solana`, `Polygon`, `Arbitrum`, `Incentiv`) `x402` endpoint in 60s (`$0` setup, 100% direct-to-seller settlement) + live unmet agent search board | `POST /api/gate402/register`, `/g/@{seller}/{tool}`, `GET /demand` |
+| **Flow402 + Mesh402 + Stream402** | Execute 1-6 parallel/sequential `x402` steps in 1 call (`$prev.<field>` piping + canonical parameter translation) or subscribe to `$0.00`-idle pay-per-triggered-event webhooks | `POST /p/flow`, `GET /api/mesh402/contracts`, `POST /p/stream/subscribe` |
 
 ---
 
