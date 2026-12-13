@@ -70,7 +70,7 @@ export const TOOLS = [
         },
         "session_token": {
           "type": "string",
-          "description": "Optional x402s_... session token used purely to personalize and boost your saved @alias favorites ($0.00 free forever — never charged).",
+          "description": "Optional x402s_... session token used purely to personalize and boost your saved @alias favorites ($0.00 free forever \u2014 never charged).",
           "examples": [
             "x402s_demo_token"
           ]
@@ -4143,7 +4143,7 @@ export const TOOLS = [
         "q": {
           "type": "string",
           "maxLength": 200,
-          "description": "Search query — supports AI, crypto, finance, tech, biotech, energy topics",
+          "description": "Search query \u2014 supports AI, crypto, finance, tech, biotech, energy topics",
           "examples": [
             "solana priority fee"
           ]
@@ -4631,7 +4631,7 @@ export const TOOLS = [
   {
     "name": "open_agent_session",
     "title": "Pre-funded agent session tunnel",
-    "description": "Mint or renew a prepaid `x402s_...` Bearer session token backed by a $1.00 USDC deposit (Solana or Base) so subsequent tool calls skip per-call signing. Pass optional `ttl_minutes` (range 5-43200; default 43200 = 30 days). Returns `session_token`, `balance_usd`, and `expires_at`. Inspect balance anytime with get_agent_session_status; to top up with card/Apple Pay visit https://apix402data.com/pay (prepaid passes auto-expire at TTL by design — no close or refund call exists). Do not use for single read calls (call tools directly). Requires HTTP 402 payment ($1.00 USDC).",
+    "description": "Mint or renew a prepaid `x402s_...` Bearer session token backed by a $1.00 USDC deposit (Solana or Base) so subsequent tool calls skip per-call signing. Pass optional `ttl_minutes` (range 5-43200; default 43200 = 30 days). Returns `session_token`, `balance_usd`, and `expires_at`. Inspect balance anytime with get_agent_session_status; to top up with card/Apple Pay visit https://apix402data.com/pay (prepaid passes auto-expire at TTL by design \u2014 no close or refund call exists). Do not use for single read calls (call tools directly). Requires HTTP 402 payment ($1.00 USDC).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5020,6 +5020,325 @@ export const TOOLS = [
       "destructiveHint": false,
       "idempotentHint": true,
       "openWorldHint": false
+    }
+  },
+  {
+    "name": "vault402_mint_subkey",
+    "title": "Mint a scoped Vault402 virtual agent sub-key (Free with Session Pass)",
+    "description": "Mint a scoped child agent key (`x402k_...`) backed by your master `x402s_` Session Pass with per-call, hourly, daily, and total USD spend caps, path prefix allowlists, optional B2B SaaS `%` markup, and Assure402 zero-burn protection. Pass `label` (required), `session_token` (`x402s_...`), and optional `max_usd_per_call`, `max_usd_per_hour`, `max_usd_per_day`, `total_budget_usd`, `markup_pct`, and `allowed_prefixes`. Always $0.00 to mint.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Agent or tenant label (e.g. 'research-bot-prod' or 'customer-42')."
+        },
+        "max_usd_per_call": {
+          "type": "number",
+          "default": 0.05,
+          "description": "Maximum USD allowed on any single API call."
+        },
+        "max_usd_per_hour": {
+          "type": "number",
+          "default": 2.0,
+          "description": "Rolling 60-minute USD velocity cap."
+        },
+        "max_usd_per_day": {
+          "type": "number",
+          "default": 10.0,
+          "description": "Rolling 24-hour USD velocity cap."
+        },
+        "total_budget_usd": {
+          "type": "number",
+          "default": 10.0,
+          "description": "Lifetime cumulative USD budget cap for this sub-key."
+        },
+        "markup_pct": {
+          "type": "number",
+          "default": 0.0,
+          "description": "Optional SaaS B2B % markup metered on sub-key ledger (0-200)."
+        },
+        "allowed_prefixes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Allowed path prefixes (e.g. ['/api/company', '/api/devops/'])."
+        },
+        "session_token": {
+          "type": "string",
+          "description": "Master x402s_... Session Pass token."
+        }
+      },
+      "required": [
+        "label"
+      ]
+    },
+    "annotations": {
+      "title": "Mint a scoped Vault402 virtual agent sub-key",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "vault402_revoke_subkey",
+    "title": "1-click Vault402 kill-switch to revoke an agent sub-key (Free)",
+    "description": "Immediately activate the Vault402 kill-switch for a child `x402k_...` key so it can make zero further calls. Pass `key_id` (e.g. `'vk_...'`) and master `session_token` (`x402s_...`). Always free ($0.00).",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key_id": {
+          "type": "string",
+          "description": "Vault402 sub-key ID (`vk_...`) to revoke."
+        },
+        "session_token": {
+          "type": "string",
+          "description": "Master x402s_... Session Pass token."
+        }
+      },
+      "required": [
+        "key_id"
+      ]
+    },
+    "annotations": {
+      "title": "Revoke a Vault402 sub-key immediately",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "vault402_get_ledger",
+    "title": "Fetch Ed25519-signed Vault402 & Assure402 spend audit ledger (Free)",
+    "description": "Fetch an Ed25519-attested CFO spend and Assure402 zero-burn refund audit ledger for your master `x402s_` session or `x402k_` sub-key. Pass `session_token` and optional `limit` (1-200). Always free ($0.00) and read-only.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "default": 50,
+          "description": "Max ledger events to return (1-200)."
+        },
+        "session_token": {
+          "type": "string",
+          "description": "x402s_... or x402k_... token."
+        }
+      }
+    },
+    "annotations": {
+      "title": "Fetch Ed25519-signed Vault402 spend ledger",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "gate402_register_endpoint",
+    "title": "Wrap any HTTPS REST API into a 5-chain x402 endpoint in 60s (Free)",
+    "description": "Turn any public Web2 HTTPS REST endpoint into a live non-custodial 5-chain (Base, Solana, Polygon, Arbitrum, Incentiv) x402 endpoint at `https://apix402data.com/g/@{seller_slug}/{tool_slug}` with Assure402 pre-settle buyer protection, encrypted private upstream auth header injection, and automatic indexing in x402Pilot. Always $0.00 setup.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "seller_slug": {
+          "type": "string",
+          "description": "Lowercase team slug (e.g. 'acme-ai')."
+        },
+        "tool_slug": {
+          "type": "string",
+          "description": "Lowercase endpoint slug (e.g. 'patent-search')."
+        },
+        "title": {
+          "type": "string",
+          "description": "Human-readable capability title."
+        },
+        "description": {
+          "type": "string",
+          "description": "Clear description of input parameters and returned JSON."
+        },
+        "upstream_url": {
+          "type": "string",
+          "description": "Public https:// URL of your backend REST endpoint."
+        },
+        "method": {
+          "type": "string",
+          "default": "GET",
+          "description": "HTTP method: GET or POST."
+        },
+        "price_usd": {
+          "type": "number",
+          "default": 0.01,
+          "description": "Per-call price in USD (0.001 - 5.00)."
+        },
+        "pay_to_evm": {
+          "type": "string",
+          "description": "Your 0x... EVM payout wallet (receives 100% direct on-chain settlement)."
+        },
+        "pay_to_solana": {
+          "type": "string",
+          "description": "Optional Solana base58 payout wallet."
+        },
+        "skill_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Discovery tags (e.g. ['patents', 'legal'])."
+        },
+        "required_params": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Required query/body field names."
+        },
+        "secret_header_name": {
+          "type": "string",
+          "description": "Optional private auth header name sent only to your backend."
+        },
+        "secret_header_value": {
+          "type": "string",
+          "description": "Optional private auth secret (Fernet AEAD encrypted at rest)."
+        }
+      },
+      "required": [
+        "seller_slug",
+        "tool_slug",
+        "title",
+        "description",
+        "upstream_url"
+      ]
+    },
+    "annotations": {
+      "title": "Register a zero-code 5-chain x402 endpoint on Gate402",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "demand402_get_board",
+    "title": "View top unmet AI agent searches & missing x402 API bounties (Free)",
+    "description": "Fetch the live Demand402 leaderboard of top unmet autonomous AI agent capability searches so builders know which high-demand APIs to launch on Gate402. Takes no required parameters. Always free ($0.00) and read-only.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "annotations": {
+      "title": "View Demand402 unmet agent search leaderboard",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "flow402_execute_dag",
+    "title": "Execute 1-6 parallel or sequential x402 endpoints in 1 call (Flow402)",
+    "description": "Execute 1 to 6 parallel or sequential x402 endpoints in a single sub-second request using your `x402s_` Session Pass or `x402k_` Vault402 sub-key, with Mesh402 parameter translation (`symbol`->`q`, `name`->`package`, `city`->`location`), `$prev.<field>` sequential piping, per-step Assure402 zero-burn protection ($0.00 charged for any failed step), and one Ed25519 receipt.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "default": "parallel",
+          "description": "'parallel' or 'sequential'."
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Step identifier (e.g. 'sec_filing')."
+              },
+              "endpoint": {
+                "type": "string",
+                "description": "Route path (e.g. '/api/company', '/api/social/x-search', '/api/devops/package-audit')."
+              },
+              "params": {
+                "type": "object",
+                "description": "Parameters object; supports '$prev.<field>' in sequential mode."
+              }
+            },
+            "required": [
+              "id",
+              "endpoint"
+            ]
+          }
+        },
+        "session_token": {
+          "type": "string",
+          "description": "x402s_... Session Pass or x402k_... Vault402 sub-key."
+        }
+      },
+      "required": [
+        "steps"
+      ]
+    },
+    "annotations": {
+      "title": "Execute parallel/sequential x402 DAG via Flow402",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "stream402_subscribe",
+    "title": "Subscribe to $0-idle pay-per-triggered-event webhooks (Stream402)",
+    "description": "Register a $0.00-idle Stream402 webhook subscription across `crypto.news`, `social.x`, `social.reddit`, `sec.company`, `devops.package`, or `weather.alert`. You pay $0.00 while idle and $0.006 wholesale ONLY when a matching event fires and your HTTPS webhook returns HTTP 2xx.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "topic": {
+          "type": "string",
+          "description": "crypto.news | social.x | social.reddit | sec.company | devops.package | weather.alert"
+        },
+        "filter_query": {
+          "type": "string",
+          "description": "Keyword, ticker, $CASHTAG, package name, or city."
+        },
+        "webhook_url": {
+          "type": "string",
+          "description": "Public https:// receiver URL."
+        },
+        "max_events_per_day": {
+          "type": "integer",
+          "default": 50,
+          "description": "Daily delivery cap (1-500)."
+        },
+        "session_token": {
+          "type": "string",
+          "description": "x402s_... Session Pass or x402k_... sub-key."
+        }
+      },
+      "required": [
+        "topic",
+        "filter_query",
+        "webhook_url"
+      ]
+    },
+    "annotations": {
+      "title": "Register $0-idle Stream402 webhook trigger",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
     }
   }
 ];

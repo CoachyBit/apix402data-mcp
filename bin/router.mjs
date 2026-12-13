@@ -35,7 +35,7 @@ const MAX_RES_BYTES = 4 * 1024 * 1024;
 // ReDoS-safe bounded regexes (synced with Python smart_router_routes.py)
 const COMPLEX_RE = /\b(architect|refactor|prove|algorithm|optimize|security audit|vulnerability|differential|theorem|compare|multi-step|step by step|solidity|rust|typescript|python|debug)\b/i;
 const CODE_RE = /(```|\bdef\s+\w+|\bfunction\s+\w+|\bclass\s+\w+|\bSELECT\s{1,5}[^\n;]{1,120}\sFROM\b|0x[0-9a-fA-F]{40})/;
-const X402_SESSION_RE = /^Bearer x402s_[\w.-]+$/;
+const X402_SESSION_RE = /^Bearer x402[sk]_[\w.-]+$/;
 
 process.on("unhandledRejection", (err) => {
   console.error("[apix402-router] unhandledRejection:", err?.message || err);

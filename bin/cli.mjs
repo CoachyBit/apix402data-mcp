@@ -3,7 +3,7 @@ import readline from "node:readline";
 import { TOOLS } from "./tools_catalog.mjs";
 
 const BASE_URL = "https://apix402data.com";
-const PKG_VERSION = "5.10.0";
+const PKG_VERSION = "5.11.0";
 
 // Optional CLI flag: `npx apix402data-mcp --token x402s_...` or env `X402_SESSION_TOKEN` / `X402_AGENT_ID`
 const tokenFlagIdx = process.argv.indexOf("--token");
@@ -52,6 +52,13 @@ const TOOL_ROUTES = {
   get_reddit_community_pulse: "/api/social/reddit-pulse",
   open_agent_session: "/api/agent/session-open",
   get_agent_session_status: "/api/agent/session-status",
+  vault402_mint_subkey: "/api/vault402/keys",
+  vault402_revoke_subkey: "/api/vault402/revoke",
+  vault402_get_ledger: "/api/vault402/ledger",
+  gate402_register_endpoint: "/api/gate402/register",
+  demand402_get_board: "/api/demand402/board",
+  flow402_execute_dag: "/p/flow",
+  stream402_subscribe: "/p/stream/subscribe",
   // Legacy aliases preserved for backward compatibility
   x402pilot_discover: "/api/free/discover",
   chain_rpc_call: "/api/rpc",
@@ -87,6 +94,13 @@ const ALWAYS_DIRECT_ROUTES = new Set([
   "/api/discover/networks",
   "/api/discover/verify-handshake",
   "/api/pilot/pipeline",
+  "/api/vault402/keys",
+  "/api/vault402/revoke",
+  "/api/vault402/ledger",
+  "/api/gate402/register",
+  "/api/demand402/board",
+  "/p/flow",
+  "/p/stream/subscribe",
 ]);
 
 function send(msg) {
@@ -121,7 +135,14 @@ async function callTool(name, rawArgs) {
     targetPath = "/api/free" + route.slice("/api".length);
   }
 
-  let isGet = route === "/api/agent/session-status" || route === "/api/discover/networks";
+  let isGet = route === "/api/agent/session-status" || route === "/api/discover/networks" || route === "/api/demand402/board";
+  if (route === "/api/vault402/ledger") {
+    isGet = true;
+    const qs = new URLSearchParams();
+    if (args.limit) qs.set("limit", String(args.limit));
+    const qstr = qs.toString();
+    targetPath = qstr ? `/api/vault402/ledger?${qstr}` : "/api/vault402/ledger";
+  }
   if (route === "/api/agent/favorites:list") {
     isGet = true;
     const qs = new URLSearchParams();
