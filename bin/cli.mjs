@@ -3,19 +3,24 @@ import readline from "node:readline";
 import { TOOLS } from "./tools_catalog.mjs";
 
 const BASE_URL = "https://apix402data.com";
-const PKG_VERSION = "5.8.0";
+const PKG_VERSION = "5.9.0";
 
-// Optional CLI flag: `npx apix402data-mcp --token x402s_...` (zero process.env access required)
+// Optional CLI flag: `npx apix402data-mcp --token x402s_...` or env `X402_SESSION_TOKEN` / `X402_AGENT_ID`
 const tokenFlagIdx = process.argv.indexOf("--token");
 const CLI_SESSION_TOKEN =
-  tokenFlagIdx !== -1 && process.argv[tokenFlagIdx + 1]
+  (tokenFlagIdx !== -1 && process.argv[tokenFlagIdx + 1]
     ? String(process.argv[tokenFlagIdx + 1]).trim()
-    : "";
+    : "") || String(process.env.X402_SESSION_TOKEN || "").trim();
+const CLI_AGENT_ID = String(process.env.X402_AGENT_ID || "").trim();
 
 const TOOL_ROUTES = {
-  discover_x402_endpoints: "/api/discover",
+  discover_x402_endpoints: "/api/free/discover",
   pilot_execute: "/api/pilot/execute",
   pilot_pipeline: "/api/pilot/pipeline",
+  save_agent_favorite: "/api/agent/favorites",
+  list_agent_favorites: "/api/agent/favorites:list",
+  delete_agent_favorite: "/api/agent/favorites/delete",
+  get_x402_networks: "/api/discover/networks",
   veto402_payment_guard: "/api/x402/pay-sh-guard",
   verify_x402_handshake: "/api/discover/verify-handshake",
   call_chain_rpc: "/api/rpc",
@@ -43,7 +48,7 @@ const TOOL_ROUTES = {
   open_agent_session: "/api/agent/session-open",
   get_agent_session_status: "/api/agent/session-status",
   // Legacy aliases preserved for backward compatibility
-  x402pilot_discover: "/api/discover",
+  x402pilot_discover: "/api/free/discover",
   chain_rpc_call: "/api/rpc",
   multichain_rpc: "/api/rpc",
   solana_priority_fee: "/api/solana/priority-fee",
@@ -68,8 +73,13 @@ const TOOL_ROUTES = {
 };
 
 const ALWAYS_DIRECT_ROUTES = new Set([
+  "/api/free/discover",
   "/api/agent/session-open",
   "/api/agent/session-status",
+  "/api/agent/favorites",
+  "/api/agent/favorites:list",
+  "/api/agent/favorites/delete",
+  "/api/discover/networks",
   "/api/discover/verify-handshake",
   "/api/pilot/pipeline",
 ]);
@@ -88,9 +98,14 @@ async function callTool(name, rawArgs) {
   }
   const args = rawArgs && typeof rawArgs === "object" ? { ...rawArgs } : {};
   const sessionToken = String(args.session_token || CLI_SESSION_TOKEN || "").trim();
+  const agentId = String(args.agent_id || CLI_AGENT_ID || "").trim();
   delete args.session_token;
+  delete args.agent_id;
 
   const headers = { "Content-Type": "application/json", Accept: "application/json" };
+  if (agentId) {
+    headers["X-Agent-Id"] = agentId;
+  }
   let targetPath = route;
 
   if (sessionToken) {
@@ -101,7 +116,15 @@ async function callTool(name, rawArgs) {
     targetPath = "/api/free" + route.slice("/api".length);
   }
 
-  const isGet = route === "/api/agent/session-status";
+  let isGet = route === "/api/agent/session-status" || route === "/api/discover/networks";
+  if (route === "/api/agent/favorites:list") {
+    isGet = true;
+    const qs = new URLSearchParams();
+    if (args.q) qs.set("q", String(args.q));
+    if (args.tag) qs.set("tag", String(args.tag));
+    const qstr = qs.toString();
+    targetPath = qstr ? `/api/agent/favorites?${qstr}` : "/api/agent/favorites";
+  }
   const res = await fetch(`${BASE_URL}${targetPath}`, {
     method: isGet ? "GET" : "POST",
     headers,
