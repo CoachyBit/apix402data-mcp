@@ -3,7 +3,7 @@
   "name": "io.github.coachybit/apix402data-mcp",
   "title": "x402Pilot: Trust, Discovery & Execution Layer for x402 AI Agents (Base, Solana, Polygon, Arbitrum)",
   "description": "The trust, discovery & clearinghouse layer for the x402 ecosystem: 105,800+ live verified x402 APIs, Veto402 Payment Firewall, Ed25519 signed blocklist, /p/{capability_id} gateway, 58 paid routes & 29 MCP tools.",
-  "version": "5.8.0",
+  "version": "5.8.1",
   "websiteUrl": "https://apix402data.com",
   "remotes": [
     {

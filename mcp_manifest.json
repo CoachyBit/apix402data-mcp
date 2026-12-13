@@ -2935,7 +2935,7 @@
       "example_request": {
         "chain": "solana",
         "method": "getSlot",
-        "params": "[]"
+        "params": []
       },
       "output_keys": [
         "chain",

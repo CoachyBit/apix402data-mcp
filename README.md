@@ -15,14 +15,14 @@
 [![Glama MCP Server](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp/badge)](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](./LICENSE)
 
-**Website:** [https://apix402data.com](https://apix402data.com) &nbsp;·&nbsp; **Observatory & Attack Sim:** [https://apix402data.com/observatory](https://apix402data.com/observatory) &nbsp;·&nbsp; **Veto402:** [https://apix402data.com/veto402](https://apix402data.com/veto402) &nbsp;·&nbsp; **API Catalog:** [https://apix402data.com/endpoints](https://apix402data.com/endpoints) &nbsp;·&nbsp; **Rug Radar:** [https://apix402data.com/rug-radar](https://apix402data.com/rug-radar) &nbsp;·&nbsp; **Telegram Feed:** [t.me/x402pilot_news](https://t.me/x402pilot_news) &nbsp;·&nbsp; **MCP Endpoint:** `https://apix402data.com/mcp` &nbsp;·&nbsp; **JWKS:** [`/.well-known/x402pilot-jwks.json`](https://apix402data.com/.well-known/x402pilot-jwks.json)
+**Website:** [https://apix402data.com](https://apix402data.com) &nbsp;·&nbsp; **Developers & Tier Plans:** [https://apix402data.com/developers](https://apix402data.com/developers) &nbsp;·&nbsp; **Observatory & Attack Sim:** [https://apix402data.com/observatory](https://apix402data.com/observatory) &nbsp;·&nbsp; **Veto402:** [https://apix402data.com/veto402](https://apix402data.com/veto402) &nbsp;·&nbsp; **API Catalog:** [https://apix402data.com/endpoints](https://apix402data.com/endpoints) &nbsp;·&nbsp; **Rug Radar:** [https://apix402data.com/rug-radar](https://apix402data.com/rug-radar) &nbsp;·&nbsp; **Seller Directory:** [https://apix402data.com/directory](https://apix402data.com/directory) &nbsp;·&nbsp; **Telegram Feed:** [t.me/x402pilot_news](https://t.me/x402pilot_news) &nbsp;·&nbsp; **MCP Endpoint:** `https://apix402data.com/mcp` &nbsp;·&nbsp; **JWKS:** [`/.well-known/x402pilot-jwks.json`](https://apix402data.com/.well-known/x402pilot-jwks.json)
 
 </div>
 
 ---
 
-> **No crypto wallet? Start in 30 seconds with 5 free calls/week on every endpoint or a `$25` Builder Pack (`$1` / `$5` passes also available):**
-> Pay with card or Apple Pay at **[apix402data.com/pay](https://apix402data.com/pay)** for an instant `x402s_...` prepaid API token across all **58 paid routes (80 total endpoints)** and **29 live MCP tools** (including EVM + Solana AI Honeypot & Rug-Pull Radar at `/rug-radar`, Veto402 `/veto402`, Solana Jupiter Quotes, Transaction Decoder, and Pre-Scored New Launches) - or pay per call in **USDC across Base, Solana, Polygon, and Arbitrum** via x402.
+> **Start Free or Mint a 30-Day `x402s_` Developer Session Pass (`$0` Free Sandbox · `$1` Starter · `$5` Builder · `$25` Pro Agent · `$99` Production Node):**
+> Compare developer tiers at **[apix402data.com/developers](https://apix402data.com/developers)** or use 1-click non-custodial USDC checkout across **6 EVM chains (Base, Arbitrum, Polygon, Optimism, BSC, Ethereum) + Solana** at **[apix402data.com/pay](https://apix402data.com/pay)** for an instant `x402s_...` Bearer token across all **58 paid routes** and **29 live MCP tools** — or pay per call (`$0.001–$0.05 USDC`) over HTTP 402.
 
 ## Why x402Pilot? - Discovery Transport & Purchase Protection First
 
@@ -138,7 +138,7 @@ curl -s -X POST https://apix402data.com/api/pilot/execute \
 
 ## Complete 80-Endpoint API Catalog (58 Paid Routes · 29 MCP Tools)
 
-Every paid endpoint supports **HTTP 402** (**4-chain USDC**: Base via Coinbase CDP + Solana, Polygon & Arbitrum via PayAI with `$0` buyer gas), **Stripe MPP**, and **prepaid `x402s_` session tokens** ([apix402data.com/pay](https://apix402data.com/pay)) - plus **5 free calls per week per IP** across every endpoint!
+Every paid endpoint supports **HTTP 402** (**4-chain USDC**: Base via Coinbase CDP + Solana, Polygon & Arbitrum via PayAI with `$0` buyer gas and official `GET` `queryParams` / `POST` `body` Bazaar metadata) and **30-day `x402s_` session tokens** minted via 6-chain EVM + Solana USDC checkout ([apix402data.com/developers](https://apix402data.com/developers) · [apix402data.com/pay](https://apix402data.com/pay)) — plus free sandbox previews across every endpoint!
 
 ### 1. x402Pilot Discovery Transport, Trust & Execution (Core)
 | Endpoint | Price | Description |
