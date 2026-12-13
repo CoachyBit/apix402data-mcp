@@ -3,7 +3,7 @@ import readline from "node:readline";
 import { TOOLS } from "./tools_catalog.mjs";
 
 const BASE_URL = "https://apix402data.com";
-const PKG_VERSION = "5.9.0";
+const PKG_VERSION = "5.10.0";
 
 // Optional CLI flag: `npx apix402data-mcp --token x402s_...` or env `X402_SESSION_TOKEN` / `X402_AGENT_ID`
 const tokenFlagIdx = process.argv.indexOf("--token");
@@ -45,6 +45,11 @@ const TOOL_ROUTES = {
   get_sec_company_filings: "/api/company",
   search_web: "/api/search",
   fetch_web_markdown: "/api/clean-url",
+  audit_software_package: "/api/devops/package-audit",
+  check_domain_dns_ssl_health: "/api/devops/domain-health",
+  get_weather_forecast: "/api/geo/weather-forecast",
+  search_x_twitter_intel: "/api/social/x-search",
+  get_reddit_community_pulse: "/api/social/reddit-pulse",
   open_agent_session: "/api/agent/session-open",
   get_agent_session_status: "/api/agent/session-status",
   // Legacy aliases preserved for backward compatibility

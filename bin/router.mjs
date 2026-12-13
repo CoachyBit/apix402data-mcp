@@ -366,7 +366,7 @@ const server = http.createServer(async (req, res) => {
         name: "x402Pilot",
         tagline: "Universal Cross-Chain x402 Discovery, Veto402 Firewall & Clearinghouse Router",
         router: "apix402data-smart-router",
-        version: "5.9.0",
+        version: "5.10.0",
         upstream: BASE_ORIGIN,
         external_call_enabled: ALLOW_EXTERNAL_CALL,
       });
@@ -525,5 +525,5 @@ server.requestTimeout = 65_000;
 server.headersTimeout = 15_000;
 
 server.listen(PORT, HOST, () => {
-  console.error(`[apix402-router] v5.9.0 hardened proxy listening on http://${HOST}:${PORT} -> upstream ${BASE_ORIGIN}`);
+  console.error(`[apix402-router] v5.10.0 hardened proxy listening on http://${HOST}:${PORT} -> upstream ${BASE_ORIGIN}`);
 });
