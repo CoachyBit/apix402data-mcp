@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.coachybit/apix402data-mcp",
-  "title": "x402Pilot: Trust, Discovery & Execution Layer for x402 AI Agents (Base, Solana, Polygon, Arbitrum)",
-  "description": "The trust, discovery & clearinghouse layer for the x402 ecosystem: 105,800+ live verified x402 APIs, Veto402 Payment Firewall, Ed25519 signed blocklist, /p/{capability_id} gateway, 58 paid routes & 29 MCP tools.",
-  "version": "5.8.1",
+  "title": "x402Pilot: Universal Cross-Chain Discovery, Veto402 Firewall & Execution Backbone (16+ Chains)",
+  "description": "Universal cross-chain x402 backbone: 143,691+ endpoints across 16+ chains & 35 facilitators, 8s Veto402 Payment Firewall, $0 Tag-to-Skill search, persistent @alias Agent Favorites Vault, 58 Grade A+ APIs & 33 MCP tools.",
+  "version": "5.9.0",
   "websiteUrl": "https://apix402data.com",
   "remotes": [
     {

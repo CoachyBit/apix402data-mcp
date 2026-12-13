@@ -1,7 +1,7 @@
 {
   "name": "apix402data-mcp",
-  "version": "5.8.1",
-  "description": "x402Pilot: Trust, Discovery & Clearinghouse Layer for the x402 Ecosystem (138,000+ probed, 105,800+ live verified x402 APIs, Veto402 Payment Firewall, Ed25519 JWKS attestations, /p/{capability_id} transparent gateway, 6-chain EVM + Solana USDC session passes, 58 paid routes & 29 MCP tools).",
+  "version": "5.9.0",
+  "description": "x402Pilot: Universal Cross-Chain Trust, Discovery & Clearinghouse Backbone for the x402 Ecosystem (143,691+ endpoints across 16+ blockchains & 35 facilitators, 8s Veto402 Firewall, $0 unlimited Tag-to-Skill search, persistent @alias Agent Favorites Vault, 58 Grade A+ APIs & 33 MCP tools).",
   "main": "./bin/cli.mjs",
   "exports": {
     ".": "./bin/cli.mjs",
