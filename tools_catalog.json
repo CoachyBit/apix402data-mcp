@@ -4417,6 +4417,219 @@
       }
     },
     {
+      "name": "audit_software_package",
+      "title": "Veto402 npm & PyPI package CVE & supply-chain audit",
+      "description": "Audit npm or PyPI software packages (single `package` or batched `packages` up to 10) for OSV.dev CVEs, malicious advisories, typosquatting similarity, and lifecycle `preinstall`/`postinstall` script supply-chain risks. Pass `package` (e.g. `express`, `requests`, `@solana/web3.js`) or `packages`, optional `ecosystem` (`npm`, `pypi`, `auto`), and optional `version`. Returns `verdict` (`SAFE`, `CAUTION`, `HIGH_RISK`, `BLOCK_MALICIOUS_OR_VULNERABLE`), `risk_score`, `advisories[]`, `flags[]`, and an Ed25519 attestation. Do not use for smart contract audits (use check_crypto_rug_radar). 5 free tries per week per IP, then HTTP 402 ($0.008 USDC or $0.0048 with `x402s_` session).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "package": {
+            "type": "string",
+            "description": "Single npm or PyPI package name (e.g. 'express', 'requests', '@solana/web3.js')"
+          },
+          "packages": {
+            "type": "string",
+            "description": "Optional comma-separated or JSON array batch of up to 10 packages"
+          },
+          "ecosystem": {
+            "type": "string",
+            "maxLength": 16,
+            "default": "auto",
+            "description": "npm | pypi | auto (default auto)"
+          },
+          "version": {
+            "type": "string",
+            "description": "Optional exact version string to audit (defaults to latest release)"
+          },
+          "session_token": {
+            "type": "string",
+            "description": "Optional prepaid x402s_... session token from open_agent_session or https://apix402data.com/pay (40% wholesale discount + 0ms signing) used after the 5 weekly free tries roll over to HTTP 402.",
+            "examples": [
+              "x402s_demo_token"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Veto402 npm & PyPI package CVE & supply-chain audit",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "check_domain_dns_ssl_health",
+      "title": "Domain TLS/SSL expiry, DNS & SPF/DMARC security check",
+      "description": "Inspect any public domain's live TLS/SSL certificate expiry and issuer, Cloudflare DoH DNS records (`A`, `AAAA`, `MX`, `NS`, `CAA`), SPF & DMARC email-spoofing protection, and HTTP security headers (`HSTS`, `CSP`, `X-Frame-Options`). Pass `domain` (e.g. `apix402data.com` or `stripe.com`). Returns `security_grade` (`A+`-`F`), `tls`, `dns`, `email_security`, `http_security_headers`, and an Ed25519 attestation. Do not use to extract full webpage text (use fetch_web_markdown). 5 free tries per week per IP, then HTTP 402 ($0.008 USDC or $0.0048 with `x402s_` session).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "maxLength": 255,
+            "default": "apix402data.com",
+            "description": "Domain name or HTTPS URL to inspect (e.g. 'apix402data.com' or 'stripe.com')"
+          },
+          "session_token": {
+            "type": "string",
+            "description": "Optional prepaid x402s_... session token from open_agent_session or https://apix402data.com/pay (40% wholesale discount + 0ms signing) used after the 5 weekly free tries roll over to HTTP 402.",
+            "examples": [
+              "x402s_demo_token"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Domain TLS/SSL expiry, DNS & SPF/DMARC security check",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_weather_forecast",
+      "title": "Keyless global weather forecast & NOAA severe alerts",
+      "description": "Fetch keyless global geocoding, live current weather conditions, a 1-14 day daily forecast in both Celsius and Fahrenheit, precipitation probability, UV index, wind speed, and official NOAA/NWS active severe weather alerts. Pass `location` (e.g. `Miami, FL`, `New York`, `Tokyo`) or `lat` & `lon`, plus optional `days` (1-14, default 7). Returns `location`, `current`, `daily_forecast[]`, and `severe_alerts[]`. 5 free tries per week per IP, then HTTP 402 ($0.005 USDC or $0.003 with `x402s_` session).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "City, airport, or region name (e.g. 'Miami, FL', 'New York', 'London', 'Tokyo')"
+          },
+          "city": {
+            "type": "string",
+            "description": "Alias for location"
+          },
+          "lat": {
+            "type": "string",
+            "description": "Optional latitude (-90 to 90)"
+          },
+          "lon": {
+            "type": "string",
+            "description": "Optional longitude (-180 to 180)"
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 14,
+            "default": 7,
+            "description": "Forecast horizon in days (1-14, default 7)"
+          },
+          "session_token": {
+            "type": "string",
+            "description": "Optional prepaid x402s_... session token from open_agent_session or https://apix402data.com/pay (40% wholesale discount + 0ms signing) used after the 5 weekly free tries roll over to HTTP 402.",
+            "examples": [
+              "x402s_demo_token"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Keyless global weather forecast & NOAA severe alerts",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "search_x_twitter_intel",
+      "title": "Real-time X / Twitter intelligence & failover mesh",
+      "description": "Search real-time X/Twitter posts, `$CASHTAG` velocity, `@handle` profile & follower telemetry, sentiment breakdown, and Veto402-verified live x402 Twitter failover providers in one resilient call. Pass `q` (topic, `$CASHTAG`, or `@handle`), optional `handle` filter, and `limit` (1-50, default 15). Returns `posts_and_mentions[]`, `handle_profile`, `sentiment_summary`, and `verified_live_x402_failover_providers[]`. Do not use for Reddit discussions (use get_reddit_community_pulse). 5 free tries per week per IP, then HTTP 402 ($0.01 USDC or $0.006 with `x402s_` session).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Topic, keyword, $CASHTAG, or @handle to search across X/Twitter (e.g. 'x402 AI agents', '$SOL', '@coinbase')",
+            "examples": [
+              "solana priority fee"
+            ]
+          },
+          "handle": {
+            "type": "string",
+            "description": "Optional X/Twitter @username filter"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 15,
+            "description": "Max posts/mentions to return (1-50, default 15)"
+          },
+          "session_token": {
+            "type": "string",
+            "description": "Optional prepaid x402s_... session token from open_agent_session or https://apix402data.com/pay (40% wholesale discount + 0ms signing) used after the 5 weekly free tries roll over to HTTP 402.",
+            "examples": [
+              "x402s_demo_token"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Real-time X / Twitter intelligence & failover mesh",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_reddit_community_pulse",
+      "title": "Reddit & developer community discussion pulse",
+      "description": "Fetch real-time Reddit & developer community discussion threads, subreddit posts, comment velocity, sentiment breakdown, and HackerNews cross-signals with automatic anti-403 multi-upstream failover. Pass `q` (topic or keyword), optional `subreddit` (without `r/`, e.g. `LocalLLaMA`), `sort` (`relevance`, `hot`, `new`, `top`), and `limit` (1-50, default 15). Returns `threads[]`, `sentiment_summary`, and `hackernews_cross_signals[]`. Do not use for X/Twitter posts (use search_x_twitter_intel). 5 free tries per week per IP, then HTTP 402 ($0.01 USDC or $0.006 with `x402s_` session).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "maxLength": 200,
+            "default": "autonomous AI agents",
+            "description": "Topic, product, or keyword to search across Reddit & tech communities"
+          },
+          "subreddit": {
+            "type": "string",
+            "description": "Optional subreddit filter without 'r/' (e.g. 'LocalLLaMA', 'cursor', 'solana')"
+          },
+          "sort": {
+            "type": "string",
+            "maxLength": 16,
+            "default": "relevance",
+            "description": "relevance | hot | new | top"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 15,
+            "description": "Max discussion threads to return (1-50, default 15)"
+          },
+          "session_token": {
+            "type": "string",
+            "description": "Optional prepaid x402s_... session token from open_agent_session or https://apix402data.com/pay (40% wholesale discount + 0ms signing) used after the 5 weekly free tries roll over to HTTP 402.",
+            "examples": [
+              "x402s_demo_token"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Reddit & developer community discussion pulse",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
       "name": "open_agent_session",
       "title": "Pre-funded agent session tunnel",
       "description": "Mint or renew a prepaid `x402s_...` Bearer session token backed by a $1.00 USDC deposit (Solana or Base) so subsequent tool calls skip per-call signing. Pass optional `ttl_minutes` (range 5-43200; default 43200 = 30 days). Returns `session_token`, `balance_usd`, and `expires_at`. Inspect balance anytime with get_agent_session_status; to top up with card/Apple Pay visit https://apix402data.com/pay (prepaid passes auto-expire at TTL by design — no close or refund call exists). Do not use for single read calls (call tools directly). Requires HTTP 402 payment ($1.00 USDC).",

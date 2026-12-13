@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.coachybit/apix402data-mcp",
   "title": "x402Pilot: Universal Cross-Chain Discovery, Veto402 Firewall & Execution Backbone (16+ Chains)",
-  "description": "Universal cross-chain x402 backbone: 143,691+ endpoints across 16+ chains & 35 facilitators, 8s Veto402 Payment Firewall, $0 Tag-to-Skill search, persistent @alias Agent Favorites Vault, 58 Grade A+ APIs & 33 MCP tools.",
-  "version": "5.9.0",
+  "description": "Universal cross-chain x402 backbone: 146,000+ endpoints across 16+ chains & 35 facilitators, 8s Veto402 Payment Firewall, $0 Tag-to-Skill search, persistent @alias Agent Favorites Vault, 63 Grade A+ APIs & 38 MCP tools.",
+  "version": "5.10.0",
   "websiteUrl": "https://apix402data.com",
   "remotes": [
     {

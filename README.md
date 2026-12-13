@@ -7,10 +7,10 @@
 [![Website](https://img.shields.io/badge/Website-apix402data.com-0ea5e9?style=for-the-badge)](https://apix402data.com)
 [![Veto402](https://img.shields.io/badge/Veto402-16%2B%20Chain%208s%20Firewall-14F195?style=for-the-badge)](https://apix402data.com/veto402)
 [![Session Pass](https://img.shields.io/badge/Session%20Pass-40%25%20Off%20%2B%200ms%20Auth-22c55e?style=for-the-badge)](https://apix402data.com/developers)
-[![Live Radar](https://img.shields.io/badge/Cross--Chain%20Index-143%2C691%2B%20Endpoints-10b981?style=for-the-badge)](https://apix402data.com/observatory)
+[![Live Radar](https://img.shields.io/badge/Cross--Chain%20Index-146%2C000%2B%20Endpoints-10b981?style=for-the-badge)](https://apix402data.com/observatory)
 [![Networks](https://img.shields.io/badge/Coverage-16%2B%20Chains%20%C2%B7%2035%20Facilitators-38bdf8?style=for-the-badge)](https://apix402data.com/api/discover/networks)
 [![Telegram](https://img.shields.io/badge/Telegram-%40x402pilot__news-0088cc?style=for-the-badge)](https://t.me/x402pilot_news)
-[![OpenAPI](https://img.shields.io/badge/OpenAPI-58%20Paid%20%C2%B7%2033%20MCP-6366f1?style=for-the-badge)](https://apix402data.com/openapi.json)
+[![OpenAPI](https://img.shields.io/badge/OpenAPI-63%20Paid%20%C2%B7%2038%20MCP-6366f1?style=for-the-badge)](https://apix402data.com/openapi.json)
 [![Socket Badge](https://badge.socket.dev/npm/package/apix402data-mcp)](https://socket.dev/npm/package/apix402data-mcp)
 [![Glama MCP Server](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp/badge)](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](./LICENSE)
@@ -21,8 +21,8 @@
 
 ---
 
-> **Search 143,691+ Endpoints Free (`$0.00`) or Mint a 30-Day `x402s_` Developer Session Pass (`40% Off` · `$1` Starter · `$5` Builder · `$25` Pro Agent · `$99` Production Node):**
-> Compare developer tiers at **[apix402data.com/developers](https://apix402data.com/developers)** or use 1-click non-custodial USDC checkout across **7 EVM chains (Base, Arbitrum, Polygon, Optimism, BSC, Celo, Ethereum) + Solana** at **[apix402data.com/pay](https://apix402data.com/pay)** for an automatic **40% wholesale discount (`$0.003–$0.03/call`) + `0ms` signing latency** across all **58 Grade A+ routes** and **33 live MCP tools** — or pay per call (`$0.005–$0.05 USDC`) over HTTP 402.
+> **Search 146,000+ Endpoints Free (`$0.00`) or Mint a 30-Day `x402s_` Developer Session Pass (`40% Off` · `$1` Starter · `$5` Builder · `$25` Pro Agent · `$99` Production Node):**
+> Compare developer tiers at **[apix402data.com/developers](https://apix402data.com/developers)** or use 1-click non-custodial USDC checkout across **7 EVM chains (Base, Arbitrum, Polygon, Optimism, BSC, Celo, Ethereum) + Solana** at **[apix402data.com/pay](https://apix402data.com/pay)** for an automatic **40% wholesale discount (`$0.003–$0.03/call`) + `0ms` signing latency** across all **63 Grade A+ routes** and **38 live MCP tools** — or pay per call (`$0.005–$0.05 USDC`) over HTTP 402.
 
 ## Why x402Pilot? - Universal Cross-Chain Discovery, Veto402 & Agent Memory
 
@@ -142,7 +142,7 @@ curl -s -X POST https://apix402data.com/api/pilot/execute \
 
 ---
 
-## Complete API Catalog (58 Paid Routes · 33 MCP Tools · 40% Off with `x402s_` Session Pass)
+## Complete API Catalog (63 Paid Routes · 38 MCP Tools · 40% Off with `x402s_` Session Pass)
 
 Every paid endpoint supports **HTTP 402** (**4-chain direct USDC**: Base via Coinbase CDP + Solana, Polygon & Arbitrum via PayAI with `$0` buyer gas and `1.0x–20.0x` single-call bulk scaling) and **30-day `x402s_` Session Passes** (**40% automatic discount** + `0ms` signing latency, minted across 7 EVM chains + Solana at [apix402data.com/developers](https://apix402data.com/developers) · [apix402data.com/pay](https://apix402data.com/pay)) — plus free sandbox previews across every endpoint!
 
@@ -242,6 +242,15 @@ Every paid endpoint supports **HTTP 402** (**4-chain direct USDC**: Base via Coi
 | `POST /api/clean-url` | `$0.010` (`$0.006`) | Clean Markdown URL extraction with optional summarization & NER |
 | `GET /api/*/check` & `/api/free/status` | **Free (`$0.00`)** | Free pre-flight validation & quota checks (`/search/check`, `/news/check`, `/company/check`, `/clean-url/check`, `/security/preflight-402/check`, `/free/status`) |
 | `GET /health`, `/pricing`, `/openapi.json`, `/llms.txt`, `/.well-known/mcp.json`, `/mcp_manifest.json` | **Free (`$0.00`)** | Health telemetry, pricing, OpenAPI 3.1 spec & AI discovery manifests |
+
+### 7. Non-Crypto DevOps Security, Global Geospatial Weather & Social Intelligence (`v5.10.0`)
+| Endpoint | Retail (`x402s_` Pass) | Description |
+|---|---|---|
+| `GET/POST /api/devops/package-audit` | `$0.008` (`$0.0048`) | **Veto402 for `npm` & `PyPI`**: OSV.dev CVE/GHSA scan, malicious advisory block, typosquat check & install-script risk + Ed25519 attestation (up to 10 batched) |
+| `GET/POST /api/devops/domain-health` | `$0.008` (`$0.0048`) | Live TLS/SSL certificate expiry, Cloudflare DoH DNS (`A`/`AAAA`/`MX`/`NS`/`CAA`), SPF/DMARC anti-spoofing audit & HTTP security grade (`A+`–`F`) |
+| `GET/POST /api/geo/weather-forecast` | `$0.005` (`$0.0030`) | Keyless global geocoding, current conditions, 1–14 day forecast (Celsius & Fahrenheit), UV/wind/precip & live NOAA severe alerts |
+| `GET/POST /api/social/x-search` | `$0.010` (`$0.0060`) | Real-time X/Twitter posts, `$CASHTAG` & `@handle` mentions, follower telemetry, sentiment & Veto402-verified live x402 Twitter failover providers |
+| `GET/POST /api/social/reddit-pulse` | `$0.010` (`$0.0060`) | Anti-403 multi-upstream Reddit & developer community threads, subreddit discussions, comment velocity, sentiment & HackerNews cross-signals |
 
 ---
 

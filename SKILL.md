@@ -1,7 +1,7 @@
 ---
 name: x402pilot-apix402data
-description: x402Pilot Universal Cross-Chain x402 Backbone (142,750+ endpoints across 16+ chains & 35 facilitators, 8-second Veto402 security scanner, $0.00 unlimited Tag-to-Skill search, persistent @alias Agent Favorites Vault) + 58 Grade A+ multi-chain USDC endpoints ($0.005-$0.05; 40% off with x402s_ Session Pass) & 33 MCP tools (npx -y apix402data-mcp@latest).
-version: 5.9.0
+description: x402Pilot Universal Cross-Chain x402 Backbone (146,000+ endpoints across 16+ chains & 35 facilitators, 8-second Veto402 security scanner, $0.00 unlimited Tag-to-Skill search, persistent @alias Agent Favorites Vault) + 63 Grade A+ crypto & non-crypto USDC endpoints ($0.005-$0.05; 40% off with x402s_ Session Pass) & 38 MCP tools (npx -y apix402data-mcp@latest).
+version: 5.10.0
 updated: 2026-12-13
 homepage: https://apix402data.com
 mcp: https://apix402data.com/mcp
@@ -34,7 +34,7 @@ Use this skill when an autonomous AI agent needs **100% free deterministic x402 
 - `GET /llms.txt` — LLM-readable service & quick-start guide
 - `GET /openapi.json` — Full OpenAPI 3.1 spec with `x-payment-info` & request/response schemas
 - `GET /pricing` — Live machine-readable price list & valid tickers/categories
-- `POST /mcp` — MCP Streamable HTTP endpoint (33 flagship tools with `outputSchema`)
+- `POST /mcp` — MCP Streamable HTTP endpoint (38 flagship tools with `outputSchema`)
 - `GET /.well-known/mcp.json` | `GET /.well-known/x402` | `GET /.well-known/agent-card.json` | `GET /.well-known/ai-plugin.json`
 
 ## Payment & Reliability Protocol
