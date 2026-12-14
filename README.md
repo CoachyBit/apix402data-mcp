@@ -287,3 +287,17 @@ See [examples/zeroenv_solana_trader.mjs](./examples/zeroenv_solana_trader.mjs) f
 - **Support Email:** [support@apix402data.com](mailto:support@apix402data.com)
 - **Support / Privacy / Terms:** [apix402data.com/support](https://apix402data.com/support) · [Privacy](https://apix402data.com/privacy) · [Terms](https://apix402data.com/terms)
 - **GitHub Issues:** [github.com/CoachyBit/apix402data-mcp/issues](https://github.com/CoachyBit/apix402data-mcp/issues)
+
+
+## Free 14-Day Pro Developer Trial (`claim_pro_trial`)
+- Call MCP tool `claim_pro_trial` (or `POST https://apix402data.com/api/agent/claim-pro-trial`) with `{email, project_name, project_url_or_handle, use_case}` to instantly mint 1 of 100 free 14-day `x402s_` Pro Developer Trial Passes (`$2.50` wholesale credit = 400-800+ calls across all 81 SKUs at 40% off + 0ms auth).
+- 1-Click Stripe Apple Pay / Card Top-Up: `https://apix402data.com/pay/checkout?pack=5`
+
+
+## Pay402 Universal Checkout — Monetize Any MCP Server or API in 3 Lines
+- Register free in 60s at `https://apix402data.com/pay402` (connect Stripe for Apple Pay / Card direct payouts + 7-chain USDC wallet).
+```js
+import { requirePay402 } from "apix402data-mcp/pay402";
+const gate = await requirePay402({ seller: "your-handle", plan: "pro", key: args.license_key });
+if (!gate.valid) return gate.mcpError;
+```

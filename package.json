@@ -1,10 +1,11 @@
 {
   "name": "apix402data-mcp",
-  "version": "5.12.0",
-  "description": "x402Pilot v5.12.0: Universal Cross-Chain Clearinghouse & Executive Decision Backbone for the x402 Ecosystem — 146,270+ endpoints across 17+ chains & 36 facilitators, Veto402 8s Firewall, Vault402 sub-keys, Assure402 zero-burn refunds, Gate402 zero-code 5-chain proxy, Flow402 DAGs, Cited Research & Token Audit Briefs, 66 Paid SKUs & 48 MCP tools.",
+  "version": "5.14.0",
+  "description": "x402Pilot v5.14.0: Universal Cross-Chain Clearinghouse & Pay402 Universal Checkout for MCP Servers & APIs \u2014 146,270+ endpoints across 17+ chains & 36 facilitators, Pay402 3-Line Apple Pay/Card + 7-Chain USDC Paywall SDK, Veto402 Firewall, Vault402 sub-keys, Assure402 zero-burn refunds, 81 Paid SKUs & 50 MCP tools.",
   "main": "./bin/cli.mjs",
   "exports": {
     ".": "./bin/cli.mjs",
+    "./pay402": "./bin/pay402.mjs",
     "./router": "./bin/router.mjs",
     "./shield": "./adapters/x402pilot_shield.mjs",
     "./veto402": "./adapters/veto402_middleware.mjs",

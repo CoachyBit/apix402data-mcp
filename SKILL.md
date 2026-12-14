@@ -1,7 +1,7 @@
 ---
 name: x402pilot-apix402data
 description: x402Pilot Universal Cross-Chain x402 Backbone (146,000+ endpoints across 16+ chains & 35 facilitators, 8-second Veto402 security scanner, $0.00 unlimited Tag-to-Skill search, persistent @alias Agent Favorites Vault) + 63 Grade A+ crypto & non-crypto USDC endpoints ($0.005-$0.05; 40% off with x402s_ Session Pass) & 38 MCP tools (npx -y apix402data-mcp@latest).
-version: 5.12.0
+version: 5.14.0
 updated: 2026-12-13
 homepage: https://apix402data.com
 mcp: https://apix402data.com/mcp
@@ -115,4 +115,18 @@ curl -s -X POST https://apix402data.com/api/company   -H "Content-Type: applicat
     }
   }
 }
+```
+
+
+## Free 14-Day Pro Developer Trial (`claim_pro_trial`)
+- Call MCP tool `claim_pro_trial` (or `POST https://apix402data.com/api/agent/claim-pro-trial`) with `{email, project_name, project_url_or_handle, use_case}` to instantly mint 1 of 100 free 14-day `x402s_` Pro Developer Trial Passes (`$2.50` wholesale credit = 400-800+ calls across all 81 SKUs at 40% off + 0ms auth).
+- 1-Click Stripe Apple Pay / Card Top-Up: `https://apix402data.com/pay/checkout?pack=5`
+
+
+## Pay402 Universal Checkout — Monetize Any MCP Server or API in 3 Lines
+- Register free in 60s at `https://apix402data.com/pay402` (connect Stripe for Apple Pay / Card direct payouts + 7-chain USDC wallet).
+```js
+import { requirePay402 } from "apix402data-mcp/pay402";
+const gate = await requirePay402({ seller: "your-handle", plan: "pro", key: args.license_key });
+if (!gate.valid) return gate.mcpError;
 ```
