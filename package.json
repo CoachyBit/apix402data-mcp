@@ -1,7 +1,7 @@
 {
   "name": "apix402data-mcp",
-  "version": "5.11.0",
-  "description": "x402Pilot v5.11.0: Universal Cross-Chain Clearinghouse Backbone for the x402 Ecosystem — 146,270+ endpoints across 17+ chains & 36 facilitators, Veto402 8s Firewall, Vault402 scoped agent sub-keys & kill-switches, Assure402 zero-burn refunds, Gate402 zero-code 5-chain seller onboarding, Demand402, Flow402 DAG pipelines, Stream402 $0-idle webhooks, and 45 MCP tools.",
+  "version": "5.12.0",
+  "description": "x402Pilot v5.12.0: Universal Cross-Chain Clearinghouse & Executive Decision Backbone for the x402 Ecosystem — 146,270+ endpoints across 17+ chains & 36 facilitators, Veto402 8s Firewall, Vault402 sub-keys, Assure402 zero-burn refunds, Gate402 zero-code 5-chain proxy, Flow402 DAGs, Cited Research & Token Audit Briefs, 66 Paid SKUs & 48 MCP tools.",
   "main": "./bin/cli.mjs",
   "exports": {
     ".": "./bin/cli.mjs",

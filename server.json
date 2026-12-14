@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.coachybit/apix402data-mcp",
   "title": "x402Pilot: Universal Cross-Chain Clearinghouse, Vault402, Assure402 & Gate402 Backbone (17+ Chains)",
-  "description": "Universal cross-chain x402 clearinghouse: 146,270+ endpoints across 17+ chains & 36 facilitators, Veto402 Firewall, Vault402 scoped sub-keys, Assure402 zero-burn guarantee, Gate402 60s seller onboarding, Flow402 DAGs, Stream402 webhooks & 45 MCP tools.",
-  "version": "5.11.0",
+  "description": "Universal cross-chain x402 clearinghouse: 146,270+ endpoints across 17+ chains & 36 facilitators, Veto402 Firewall, Vault402 sub-keys, Assure402 zero-burn guarantee, Gate402 60s proxy, Cited Executive Briefs, 66 Paid SKUs & 48 MCP tools.",
+  "version": "5.12.0",
   "websiteUrl": "https://apix402data.com",
   "remotes": [
     {

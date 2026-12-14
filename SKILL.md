@@ -1,7 +1,7 @@
 ---
 name: x402pilot-apix402data
 description: x402Pilot Universal Cross-Chain x402 Backbone (146,000+ endpoints across 16+ chains & 35 facilitators, 8-second Veto402 security scanner, $0.00 unlimited Tag-to-Skill search, persistent @alias Agent Favorites Vault) + 63 Grade A+ crypto & non-crypto USDC endpoints ($0.005-$0.05; 40% off with x402s_ Session Pass) & 38 MCP tools (npx -y apix402data-mcp@latest).
-version: 5.11.0
+version: 5.12.0
 updated: 2026-12-13
 homepage: https://apix402data.com
 mcp: https://apix402data.com/mcp

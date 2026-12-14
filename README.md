@@ -10,7 +10,7 @@
 [![Live Radar](https://img.shields.io/badge/Cross--Chain%20Index-146%2C000%2B%20Endpoints-10b981?style=for-the-badge)](https://apix402data.com/observatory)
 [![Networks](https://img.shields.io/badge/Coverage-16%2B%20Chains%20%C2%B7%2035%20Facilitators-38bdf8?style=for-the-badge)](https://apix402data.com/api/discover/networks)
 [![Telegram](https://img.shields.io/badge/Telegram-%40x402pilot__news-0088cc?style=for-the-badge)](https://t.me/x402pilot_news)
-[![OpenAPI](https://img.shields.io/badge/OpenAPI-75%2B%20Routes%20%C2%B7%2045%20MCP-6366f1?style=for-the-badge)](https://apix402data.com/openapi.json)
+[![OpenAPI](https://img.shields.io/badge/OpenAPI-78%2B%20Routes%20%C2%B7%2048%20MCP-6366f1?style=for-the-badge)](https://apix402data.com/openapi.json)
 [![Socket Badge](https://badge.socket.dev/npm/package/apix402data-mcp)](https://socket.dev/npm/package/apix402data-mcp)
 [![Glama MCP Server](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp/badge)](https://glama.ai/mcp/servers/CoachyBit/apix402data-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](./LICENSE)
