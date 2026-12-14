@@ -4631,22 +4631,27 @@ export const TOOLS = [
   {
     "name": "get_x402_demand_snapshot",
     "title": "Measured x402 economy 30-day demand & supply-gap snapshot",
-    "description": "Fetch a measured 30-day x402 economy demand, category survival, and builder revenue-gap snapshot across 146,200+ endpoints and 17+ chains. Pass optional `category` (`all`, `security`, `token`, `search`, `llm`, `sec`, `defi`) and `limit` (1-25, default 12). Returns a written `executive_brief`, `network_totals`, `category_lanes[]` with `builder_opportunity_score` and `dead_or_degraded_pct`, `top_unmet_agent_searches[]`, and an Ed25519 attestation. 5 free tries per week per IP, then HTTP 402 ($0.25 USDC or $0.15 with `x402s_` Session Pass).",
+    "description": "Fetch a volume-scaled 30-day x402 economy demand, category survival, and B2B revenue-gap snapshot across 146,200+ endpoints and 17+ chains. Pass optional `category` (`all`, `security`, `token`, `search`, `llm`, `sec`, `defi`, or comma-separated lanes), `limit` (1-50, default 5: 1-5=$0.25 1x, 6-12=$0.50 2x, 13-20=$1.00 4x, 21-35=$2.00 8x, 36-50=$3.50 14x), and `detail` (`standard` or `full` B2B institutional schema & price-tier matrix, 1.5x up to $5.00/call). Returns a written `executive_brief`, `network_totals`, `category_lanes[]` with `builder_opportunity_score` and `dead_or_degraded_pct`, `top_unmet_agent_searches[]`, optional `b2b_institutional_telemetry`, and an Ed25519 attestation. Base 5-lane tier includes 5 free tries/week/IP ($0.25 USDC or $0.15 with `x402s_` Session Pass); scaled B2B tiers (`limit > 5` or `detail='full'`) require paid x402 settlement or a paid Session Pass ($0.50-$5.00).",
     "inputSchema": {
       "type": "object",
       "properties": {
         "category": {
           "type": "string",
-          "maxLength": 40,
+          "maxLength": 80,
           "default": "all",
-          "description": "Filter by category lane (e.g. all, security, token, search, llm, sec, defi)"
+          "description": "Filter by category lane (e.g. all, security, token, search, llm, sec, defi; comma-separated multi-lane scales 1.5x-4x)"
         },
         "limit": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 25,
-          "default": 12,
-          "description": "Max ranked category lanes to return (1-25)"
+          "maximum": 50,
+          "default": 5,
+          "description": "Ranked category lanes to return: 1-5 = $0.25 (1x), 6-12 = $0.50 (2x), 13-20 = $1.00 (4x), 21-35 = $2.00 (8x), 36-50 = $3.50 (14x)"
+        },
+        "detail": {
+          "type": "string",
+          "default": "standard",
+          "description": "'standard' (1x) or 'full' B2B institutional schema & price-band matrix (1.5x multiplier, up to $5.00/call)"
         },
         "session_token": {
           "type": "string",
@@ -5467,6 +5472,89 @@ export const TOOLS = [
       "destructiveHint": false,
       "idempotentHint": false,
       "openWorldHint": true
+    }
+  },
+  {
+    "name": "claim_pro_trial",
+    "title": "Claim 1 of 100 FREE 14-Day Pro Developer Trial Passes ($0.00)",
+    "description": "Instantly mint a free 14-day `x402s_...` Pro Developer Trial Pass ($2.50 wholesale credit = 400-800+ first-party API calls across all 81 SKUs at 40% off, 0ms signing, Vault402 sub-keys, Flow402 DAGs, and Assure402 zero-burn refunds). Pass `email` (real developer/GitHub email), `project_name`, `project_url_or_handle` (`https://github.com/...`, live `https://` site, or `@x_handle`), `use_case`, and optional `wallet_address`. Limited to 100 developers (1 pass per email/IP/project).",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Your developer work or GitHub email address."
+        },
+        "project_name": {
+          "type": "string",
+          "description": "Name of your AI agent, MCP client, or application."
+        },
+        "project_url_or_handle": {
+          "type": "string",
+          "description": "GitHub repo URL (https://github.com/org/repo), website URL, or @x_handle."
+        },
+        "use_case": {
+          "type": "string",
+          "description": "Primary chain & top 2-3 x402Pilot tools you are building with."
+        },
+        "wallet_address": {
+          "type": "string",
+          "description": "Optional public 0x... or Solana base58 wallet address."
+        }
+      },
+      "required": [
+        "email",
+        "project_name",
+        "project_url_or_handle",
+        "use_case"
+      ]
+    },
+    "annotations": {
+      "title": "Claim free 14-day Pro Developer Trial Pass",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "verify_pay402_license",
+    "title": "Verify & meter a Pay402 buyer license key (<5ms 3-Line MCP Paywall, Free)",
+    "description": "Validate and meter a buyer's `p402_live_...` license key issued by Pay402 Universal Checkout (`https://apix402data.com/pay402` -> `/c/@{seller_handle}/{product_slug}`). Lets any MCP developer or API author monetize their tools with Apple Pay, Credit Card (Stripe Connect direct payout), and 7-chain USDC in 3 lines of code with zero database or billing server. Always free ($0.00) to call.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "seller_handle": {
+          "type": "string",
+          "description": "Pay402 merchant @handle (e.g. 'acme-mcp' or 'x402pilot')."
+        },
+        "product_slug": {
+          "type": "string",
+          "default": "pro",
+          "description": "Checkout plan slug (e.g. 'pro')."
+        },
+        "license_key": {
+          "type": "string",
+          "description": "Buyer's `p402_live_...` license key (empty string returns ready-to-display paywall message & checkout URL)."
+        },
+        "consume_calls": {
+          "type": "integer",
+          "default": 1,
+          "description": "Calls to deduct from buyer's quota (0 = read-only balance check)."
+        }
+      },
+      "required": [
+        "seller_handle"
+      ]
+    },
+    "annotations": {
+      "title": "Verify & meter a Pay402 buyer license key",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
     }
   }
 ];
