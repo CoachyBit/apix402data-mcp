@@ -1,7 +1,7 @@
 {
   "name": "x402pilot",
-  "version": "5.11.0",
-  "description": "x402Pilot v5.11.0 — Universal Cross-Chain Clearinghouse Backbone (146,270+ endpoints across 17+ chains & 36 facilitators, Veto402 8s Firewall, Vault402 scoped agent sub-keys & kill-switches, Assure402 zero-burn refunds, Gate402 zero-code 5-chain seller onboarding, Flow402 DAGs, Stream402 webhooks & 45 MCP tools).",
+  "version": "5.12.0",
+  "description": "x402Pilot v5.12.0 — Universal Cross-Chain Clearinghouse & Executive Brief Backbone (146,270+ endpoints across 17+ chains, Veto402 8s Firewall, Vault402 sub-keys, Assure402 zero-burn refunds, Gate402 60s 5-chain proxy, Cited Research & Token Audit Briefs, 66 Paid SKUs & 48 MCP tools).",
   "author": {
     "name": "CoachyBit",
     "url": "https://apix402data.com"
