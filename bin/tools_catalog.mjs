@@ -4629,6 +4629,134 @@ export const TOOLS = [
     }
   },
   {
+    "name": "get_x402_demand_snapshot",
+    "title": "Measured x402 economy 30-day demand & supply-gap snapshot",
+    "description": "Fetch a measured 30-day x402 economy demand, category survival, and builder revenue-gap snapshot across 146,200+ endpoints and 17+ chains. Pass optional `category` (`all`, `security`, `token`, `search`, `llm`, `sec`, `defi`) and `limit` (1-25, default 12). Returns a written `executive_brief`, `network_totals`, `category_lanes[]` with `builder_opportunity_score` and `dead_or_degraded_pct`, `top_unmet_agent_searches[]`, and an Ed25519 attestation. 5 free tries per week per IP, then HTTP 402 ($0.25 USDC or $0.15 with `x402s_` Session Pass).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "maxLength": 40,
+          "default": "all",
+          "description": "Filter by category lane (e.g. all, security, token, search, llm, sec, defi)"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 25,
+          "default": 12,
+          "description": "Max ranked category lanes to return (1-25)"
+        },
+        "session_token": {
+          "type": "string",
+          "description": "Optional prepaid x402s_... session token from open_agent_session or https://apix402data.com/pay (40% wholesale discount + 0ms signing) used after the 5 weekly free tries roll over to HTTP 402.",
+          "examples": [
+            "x402s_demo_token"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "Measured x402 economy 30-day demand & supply-gap snapshot",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "get_verified_research_brief",
+    "title": "Cited 5-source verified executive research brief",
+    "description": "Generate a cited 5-source executive research brief synthesizing live Web Search, Breaking News, X/Twitter, Reddit/HackerNews, and SEC EDGAR 10-K/10-Q GAAP filings into written answers (not link dumps). Pass `q` (research question, company, protocol, or market topic), optional public stock `ticker` (e.g. `NVDA`, `AAPL`), and `max_sources` (4-25, default 12). Returns `written_brief`, inline-cited `key_findings[]` (`[S1]..[Sn]`), `quantitative_signals`, `sec_edgar_profile`, deduplicated `citations[]`, and an Ed25519 receipt. 5 free tries per week per IP, then HTTP 402 ($0.50 USDC or $0.30 with `x402s_` Session Pass).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string",
+          "maxLength": 180,
+          "description": "Research question, company, protocol, or market topic",
+          "examples": [
+            "solana priority fee"
+          ]
+        },
+        "ticker": {
+          "type": "string",
+          "description": "Optional stock ticker (e.g. NVDA, AAPL, COIN) to fuse SEC EDGAR 10-K/10-Q XBRL financials",
+          "examples": [
+            "NVDA"
+          ]
+        },
+        "max_sources": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 25,
+          "default": 12,
+          "description": "Max deduplicated inline citations (4-25)"
+        },
+        "session_token": {
+          "type": "string",
+          "description": "Optional prepaid x402s_... session token from open_agent_session or https://apix402data.com/pay (40% wholesale discount + 0ms signing) used after the 5 weekly free tries roll over to HTTP 402.",
+          "examples": [
+            "x402s_demo_token"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "Cited 5-source verified executive research brief",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "get_token_due_diligence_brief",
+    "title": "Institutional EVM & Solana pre-trade token due-diligence brief",
+    "description": "Generate an institutional pre-trade EVM or Solana token due-diligence brief fusing honeypot swap simulation, bytecode exploit scanning, live DEX liquidity/spreads, and X/Reddit scam-warning signals into one decision verdict. Pass 0x EVM contract or Solana SPL base58 `address` (required), optional `chain` (`auto`, `base`, `solana`, `ethereum`, `arbitrum`, `optimism`, `polygon`, `bsc`), and optional `symbol`. Returns `decision` (`APPROVED_LOW_RISK`, `CAUTION_SIZE_CAP`, `VETO_DO_NOT_TRADE`), `composite_safety_score` (0-100), `written_brief`, `red_flags[]`, and an Ed25519 attestation. 5 free tries per week per IP, then HTTP 402 ($0.35 USDC or $0.21 with `x402s_` Session Pass).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "0x EVM contract address or Solana SPL base58 mint",
+          "examples": [
+            "0x4200000000000000000000000000000000000006"
+          ]
+        },
+        "chain": {
+          "type": "string",
+          "maxLength": 24,
+          "default": "auto",
+          "description": "auto | base | solana | ethereum | arbitrum | optimism | polygon | bsc"
+        },
+        "symbol": {
+          "type": "string",
+          "description": "Optional ticker symbol (e.g. BONK, AERO, DEGEN) to broaden social scam-warning scan"
+        },
+        "session_token": {
+          "type": "string",
+          "description": "Optional prepaid x402s_... session token from open_agent_session or https://apix402data.com/pay (40% wholesale discount + 0ms signing) used after the 5 weekly free tries roll over to HTTP 402.",
+          "examples": [
+            "x402s_demo_token"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "Institutional EVM & Solana pre-trade token due-diligence brief",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
     "name": "open_agent_session",
     "title": "Pre-funded agent session tunnel",
     "description": "Mint or renew a prepaid `x402s_...` Bearer session token backed by a $1.00 USDC deposit (Solana or Base) so subsequent tool calls skip per-call signing. Pass optional `ttl_minutes` (range 5-43200; default 43200 = 30 days). Returns `session_token`, `balance_usd`, and `expires_at`. Inspect balance anytime with get_agent_session_status; to top up with card/Apple Pay visit https://apix402data.com/pay (prepaid passes auto-expire at TTL by design \u2014 no close or refund call exists). Do not use for single read calls (call tools directly). Requires HTTP 402 payment ($1.00 USDC).",
