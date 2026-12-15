@@ -1,86 +1,172 @@
 {
+
   "name": "apix402data-mcp",
-  "version": "5.14.0",
+
+  "version": "5.14.1",
+
   "description": "x402Pilot v5.14.0: Universal Cross-Chain Clearinghouse & Pay402 Universal Checkout for MCP Servers & APIs \u2014 146,270+ endpoints across 17+ chains & 36 facilitators, Pay402 3-Line Apple Pay/Card + 7-Chain USDC Paywall SDK, Veto402 Firewall, Vault402 sub-keys, Assure402 zero-burn refunds, 81 Paid SKUs & 50 MCP tools.",
+
   "main": "./bin/cli.mjs",
+
   "exports": {
+
     ".": "./bin/cli.mjs",
+
     "./pay402": "./bin/pay402.mjs",
+
     "./router": "./bin/router.mjs",
+
     "./shield": "./adapters/x402pilot_shield.mjs",
+
     "./veto402": "./adapters/veto402_middleware.mjs",
+
     "./wallet-guard": "./adapters/wallet_presign_guard.mjs",
+
     "./solana-agent-kit": "./adapters/solana_agent_kit_plugin.mjs",
+
     "./elizaos": "./adapters/elizaos_plugin.mjs",
+
     "./agentkit": "./adapters/agentkit_provider.mjs"
+
   },
+
   "bin": {
+
     "apix402data-mcp": "bin/cli.mjs",
+
     "apix402data-router": "bin/router.mjs",
+
     "x402pilot": "bin/router.mjs",
+
     "x402pilot-audit": "bin/ci_audit.mjs"
+
   },
+
   "files": [
+
     "action.yml",
+
     "bin/",
+
     "adapters/",
+
     "examples/",
+
     "assets/",
+
     "README.md",
+
     "LICENSE",
+
     "SKILL.md",
+
     "mcp_manifest.json",
+
     "tools_catalog.json",
+
     "openapi_examples.json",
+
     "server.json",
+
     "glama.json",
+
     "smithery.yaml",
+
     ".mcp.json"
+
   ],
+
   "scripts": {
+
     "start": "node ./bin/cli.mjs"
+
   },
+
   "engines": {
+
     "node": ">=18"
+
   },
+
   "type": "module",
+
   "license": "MIT",
+
   "author": {
+
     "name": "x402Pilot",
+
     "email": "support@apix402data.com",
+
     "url": "https://apix402data.com"
+
   },
+
   "bugs": {
+
     "url": "https://github.com/CoachyBit/apix402data-mcp/issues",
+
     "email": "support@apix402data.com"
+
   },
+
   "homepage": "https://apix402data.com",
+
   "repository": {
+
     "type": "git",
+
     "url": "git+https://github.com/CoachyBit/apix402data-mcp.git"
+
   },
+
   "keywords": [
+
     "x402",
+
     "x402pilot",
+
     "x402-discovery",
+
     "x402-transport",
+
     "x402-router",
+
     "x402-shield",
+
     "mcp",
+
     "mcp-server",
+
     "ed25519",
+
     "ai-agents",
+
     "solana",
+
     "base",
+
     "usdc",
+
     "payai",
+
     "bazaar",
+
     "polymarket",
+
     "crypto",
+
     "defi",
+
     "purchase-protection",
+
     "cursor",
+
     "claude",
+
     "openai"
+
   ]
+
 }
+
