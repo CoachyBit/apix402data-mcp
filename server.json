@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.coachybit/apix402data-mcp",
-  "title": "x402Pilot & Pay402: Verified AI Agent Data APIs, Security Firewalls & Universal Checkout",
-  "description": "48 pay-per-call x402 APIs and 40 MCP tools for AI agents: Veto402 transaction firewall & rug/exploit radar, Vault402 spend-capped agent keys, x402 discovery & routing, EVM/Solana data, web search, clean RAG Markdown and SEC filings, with x402 USDC and Stripe MPP checkout.",
-  "version": "5.14.0",
+  "title": "apix402data.com Backbone: 7-Door x402 Intelligence and Capability Gateway",
+  "description": "3 pay-per-call market intelligence APIs and 7 MCP tools on the 7-door apix402data.com backbone: clean non-synthetic demand, benchmarks, and seller reliability, consolidated 47-capability router (100 free calls per month), active catalog, and idempotent webhook subscribe and free unsubscribe.",
+  "version": "5.14.2",
   "websiteUrl": "https://apix402data.com",
   "repository": {
     "url": "https://github.com/CoachyBit/apix402data-mcp",
@@ -16,7 +16,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Optional Bearer x402s_... Pro API token (start a $0-today 14-day trial at https://apix402data.com). Discovery and preview calls work without headers.",
+          "description": "Optional Bearer x402f_... (100 free non-intel calls/month) or prepaid x402s_... Session Pass.",
           "isRequired": false,
           "isSecret": true
         }

@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "x402pilot": {
+    "apix402data": {
       "type": "http",
       "url": "https://apix402data.com/mcp"
     }
