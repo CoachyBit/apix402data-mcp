@@ -1,14 +1,26 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.coachybit/apix402data-mcp",
-  "title": "x402Pilot: Universal Cross-Chain Clearinghouse, Vault402, Assure402 & Gate402 Backbone (17+ Chains)",
-  "description": "Universal cross-chain x402 clearinghouse: 146,270+ endpoints across 17+ chains & 36 facilitators, Veto402 Firewall, Vault402 sub-keys, Assure402 zero-burn guarantee, Gate402 60s proxy, Cited Executive Briefs, 66 Paid SKUs & 48 MCP tools.",
+  "title": "x402Pilot & Pay402: Verified AI Agent Data APIs, Security Firewalls & Universal Checkout",
+  "description": "48 pay-per-call x402 APIs and 40 MCP tools for AI agents: Veto402 transaction firewall & rug/exploit radar, Vault402 spend-capped agent keys, x402 discovery & routing, EVM/Solana data, web search, clean RAG Markdown and SEC filings, with x402 USDC and Stripe MPP checkout.",
   "version": "5.14.0",
   "websiteUrl": "https://apix402data.com",
+  "repository": {
+    "url": "https://github.com/CoachyBit/apix402data-mcp",
+    "source": "github"
+  },
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://apix402data.com/mcp"
+      "url": "https://apix402data.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional Bearer x402s_... Pro API token (start a $0-today 14-day trial at https://apix402data.com). Discovery and preview calls work without headers.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
     }
   ]
 }
