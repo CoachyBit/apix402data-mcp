@@ -23,8 +23,8 @@
   },
   {
     "name": "intel_benchmarks",
-    "title": "Clean Latency, Uptime and Atomic Price Benchmarks ($0.02)",
-    "description": "Fetch clean non-synthetic x402 endpoint latency, uptime, and integer atomic price percentiles across active supply and SHA-256 verified ZSTD Parquet partitions (`is_synthetic_probe = 0` only). Paid via HTTP 402 from call #1 ($0.02 USDC or prepaid `x402s_` Session Pass; excluded from free tier).",
+    "title": "Clean Latency, Uptime and Atomic Price Benchmarks ($0.10)",
+    "description": "Fetch clean non-synthetic x402 endpoint latency, uptime, and integer atomic price percentiles across active supply and SHA-256 verified ZSTD Parquet partitions (`is_synthetic_probe = 0` only). Paid via HTTP 402 from call #1 ($0.10 USDC or prepaid `x402s_` Session Pass; excluded from free tier).",
     "inputSchema": {
       "type": "object",
       "additionalProperties": false,
@@ -36,7 +36,7 @@
       }
     },
     "annotations": {
-      "title": "Latency and price benchmarks ($0.02)",
+      "title": "Latency and price benchmarks ($0.10)",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,

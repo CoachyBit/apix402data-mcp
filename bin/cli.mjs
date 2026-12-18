@@ -3,7 +3,7 @@ import readline from "node:readline";
 import { TOOLS } from "./tools_catalog.mjs";
 
 const MCP_URL = "https://apix402data.com/mcp";
-const PKG_VERSION = "5.14.2";
+const PKG_VERSION = "5.14.3";
 const ALLOWED_TOOLS = new Set(TOOLS.map((t) => t.name));
 
 const tokenFlagIdx = process.argv.indexOf("--token");

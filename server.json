@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.coachybit/apix402data-mcp",
-  "title": "apix402data.com Backbone: 7-Door x402 Intelligence and Capability Gateway",
-  "description": "3 pay-per-call market intelligence APIs and 7 MCP tools on the 7-door apix402data.com backbone: clean non-synthetic demand, benchmarks, and seller reliability, consolidated 47-capability router (100 free calls per month), active catalog, and idempotent webhook subscribe and free unsubscribe.",
-  "version": "5.14.2",
+  "title": "apix402data.com: Multi-Rail HTTP 402 and MCP Intelligence Gateway",
+  "description": "9 public paid HTTP 402 resources, 47 routed capabilities via POST /v1/route (100 free calls/month), and 7 Streamable HTTP MCP tools: clean non-synthetic demand ($0.10), benchmarks ($0.10), seller reliability ($0.05), active catalog ($0.00), and free idempotent subscribe/unsubscribe.",
+  "version": "5.14.3",
   "websiteUrl": "https://apix402data.com",
   "repository": {
     "url": "https://github.com/CoachyBit/apix402data-mcp",
@@ -16,7 +16,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Optional Bearer x402f_... (100 free non-intel calls/month) or prepaid x402s_... Session Pass.",
+          "description": "Optional Bearer x402f_... (100 free routed calls/month) or prepaid x402s_... Session Pass.",
           "isRequired": false,
           "isSecret": true
         }

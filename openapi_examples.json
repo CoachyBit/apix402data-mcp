@@ -1,17 +1,47 @@
 {
+  "/api/x402pilot": {
+    "ok": true,
+    "mode": "discover",
+    "free_quota": "100/mo",
+    "overflow_atomic": "5000"
+  },
+  "/api/gate402": {
+    "ok": true,
+    "mode": "quote",
+    "free_quota": "100/mo",
+    "overflow_atomic": "5000"
+  },
+  "/api/verify402": {
+    "ok": true,
+    "mode": "endpoint_conformance",
+    "free_quota": "100/mo",
+    "overflow_atomic": "5000"
+  },
+  "/api/intel402": {
+    "ok": true,
+    "mode": "news",
+    "price_usd": "0.02",
+    "amount_atomic": "20000"
+  },
+  "/api/demand402": {
+    "ok": true,
+    "market": "data",
+    "price_usd": "0.10",
+    "amount_atomic": "100000"
+  },
+  "/api/census": {
+    "ok": true,
+    "scope": "summary",
+    "price_usd": "0.25",
+    "amount_atomic": "250000",
+    "full_scope_atomic": "1000000"
+  },
   "/v1/catalog": {
     "ok": true,
     "service": "apix402data.com",
     "retired_excluded": true,
-    "public_doors": [
-      "GET /v1/intel/demand",
-      "GET /v1/intel/benchmarks",
-      "GET /v1/intel/sellers",
-      "POST /v1/route",
-      "GET /v1/catalog",
-      "POST /v1/subscribe",
-      "POST /v1/unsubscribe"
-    ]
+    "public_paid_resources": 9,
+    "mcp_tools": 7
   },
   "/v1/route": {
     "ok": true,
@@ -30,14 +60,17 @@
   },
   "/v1/intel/demand": {
     "endpoint": "/v1/intel/demand",
+    "price_usd": "0.10",
     "is_synthetic_probe": 0
   },
   "/v1/intel/benchmarks": {
     "endpoint": "/v1/intel/benchmarks",
+    "price_usd": "0.10",
     "is_synthetic_probe": 0
   },
   "/v1/intel/sellers": {
     "endpoint": "/v1/intel/sellers",
+    "price_usd": "0.05",
     "is_synthetic_probe": 0
   }
 }

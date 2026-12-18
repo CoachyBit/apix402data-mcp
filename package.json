@@ -1,7 +1,7 @@
 {
   "name": "apix402data-mcp",
-  "version": "5.14.2",
-  "description": "apix402data.com 7-Door x402 Backbone MCP Server and SDK: 3 clean non-synthetic market intelligence APIs (demand, benchmarks, sellers), consolidated 47-capability router (100 free calls/month on Bearer x402f_/x402s_ keys), active discovery catalog, and idempotent webhook subscribe/unsubscribe across Base, Solana, Polygon, Arbitrum USDC and Stripe.",
+  "version": "5.14.3",
+  "description": "apix402data.com Multi-Rail HTTP 402 & MCP Server: 9 public paid HTTP 402 resources (x402pilot, gate402, verify402 with 100/mo free then $0.005 overflow; intel402 $0.02; demand402 $0.10; census $0.25 summary / $1.00 full; /v1/intel/*), 47 routed capabilities via POST /v1/route, and 7 MCP tools across Base, Solana, Polygon, Arbitrum USDC and Stripe.",
   "main": "./bin/cli.mjs",
   "exports": {
     ".": "./bin/cli.mjs",

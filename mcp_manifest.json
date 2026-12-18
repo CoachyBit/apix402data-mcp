@@ -1,7 +1,7 @@
 {
   "schema_version": "v2",
   "name": "x402-data-api",
-  "description": "apix402data.com Backbone: 7-door x402 API for autonomous AI agents. 3 paid market intelligence routes (clean non-synthetic demand, latency/price benchmarks, and seller rankings) and 7 MCP tools (3 paid + 4 free) at https://apix402data.com/mcp. Consolidated capability routing via POST /v1/route includes 100 free calls per month on Bearer x402f_ or x402s_ keys.",
+  "description": "apix402data.com Backbone: x402 API for autonomous AI agents. 9 paid routes (3 /v1 market intelligence routes plus the 6 /api doors: pilot, gate and verify with 100 free calls per month then $0.005; intel402, demand402 and census paid-only) and 7 MCP tools (3 paid + 4 free) at https://apix402data.com/mcp. Consolidated capability routing via POST /v1/route includes 100 free calls per month on Bearer x402f_ or x402s_ keys.",
   "version": "6.0.0",
   "generated_from": "route_manifest.py",
   "base_url": "https://apix402data.com",
@@ -44,7 +44,7 @@
     }
   },
   "counts": {
-    "paid": 3,
+    "paid": 9,
     "aliases": 0,
     "mcp_tools": 7,
     "mcp_paid": 3,
@@ -73,10 +73,10 @@
     },
     {
       "name": "intel_benchmarks",
-      "title": "Latency and price benchmarks ($0.02)",
-      "description": "Fetch clean non-synthetic x402 endpoint latency, uptime, and integer atomic price percentiles across active supply and SHA-256 verified ZSTD Parquet partitions (`is_synthetic_probe = 0` only). Paid via HTTP 402 from call #1 ($0.02 USDC or prepaid `x402s_` Session Pass; excluded from free tier).",
+      "title": "Latency and price benchmarks ($0.10)",
+      "description": "Fetch clean non-synthetic x402 endpoint latency, uptime, and integer atomic price percentiles across active supply and SHA-256 verified ZSTD Parquet partitions (`is_synthetic_probe = 0` only). Paid via HTTP 402 from call #1 ($0.10 USDC or prepaid `x402s_` Session Pass; excluded from free tier).",
       "endpoint": "/v1/intel/benchmarks",
-      "price": "$0.02",
+      "price": "$0.10",
       "paid": true,
       "input_schema": {
         "type": "object",
@@ -329,14 +329,14 @@
         "GET"
       ],
       "layer": "data",
-      "price": "$0.02",
-      "price_atomic_usdc": "20000",
+      "price": "$0.10",
+      "price_atomic_usdc": "100000",
       "payment_rails": [
         "x402",
         "stripe_mpp"
       ],
       "title": "Clean latency, uptime and atomic price benchmarks",
-      "description": "Clean non-synthetic x402 endpoint latency, uptime, and integer atomic price benchmarks across active supply and verified ZSTD Parquet partitions ($0.02/call; excluded from free tier).",
+      "description": "Clean non-synthetic x402 endpoint latency, uptime, and integer atomic price benchmarks across active supply and verified ZSTD Parquet partitions ($0.10/call; excluded from free tier).",
       "mcp_tools": [
         "intel_benchmarks"
       ],
@@ -364,6 +364,234 @@
       "parameters": {},
       "example_request": {},
       "output_keys": []
+    },
+    {
+      "endpoint": "/api/x402pilot",
+      "methods": [
+        "POST"
+      ],
+      "layer": "api_surface",
+      "price": "$0.005",
+      "price_atomic_usdc": "5000",
+      "payment_rails": [
+        "x402"
+      ],
+      "title": "x402 Pilot discover, rank, route and execute",
+      "description": "Free Highway (100 calls/month): discover, rank, route and execute across x402 rails; $0.005/call USDC overflow from call 101.",
+      "mcp_tools": [],
+      "parameters": {
+        "mode": {
+          "type": "string",
+          "description": "",
+          "required": true
+        },
+        "params": {
+          "type": "object",
+          "description": "",
+          "required": false
+        }
+      },
+      "example_request": {
+        "mode": "discover",
+        "params": {
+          "q": "token risk"
+        }
+      },
+      "output_keys": []
+    },
+    {
+      "endpoint": "/api/gate402",
+      "methods": [
+        "POST"
+      ],
+      "layer": "api_surface",
+      "price": "$0.005",
+      "price_atomic_usdc": "5000",
+      "payment_rails": [
+        "x402"
+      ],
+      "title": "Gate402 quote, verify, guard, settle and receipt",
+      "description": "Free Highway (100 calls/month): HTTP 402 quotes, dry-run proof verification, preflight guard, settlement status and receipts; $0.005/call overflow.",
+      "mcp_tools": [],
+      "parameters": {
+        "mode": {
+          "type": "string",
+          "description": "",
+          "required": true
+        },
+        "params": {
+          "type": "object",
+          "description": "",
+          "required": false
+        }
+      },
+      "example_request": {
+        "mode": "quote",
+        "params": {
+          "resource": "/api/census"
+        }
+      },
+      "output_keys": []
+    },
+    {
+      "endpoint": "/api/verify402",
+      "methods": [
+        "POST"
+      ],
+      "layer": "api_surface",
+      "price": "$0.005",
+      "price_atomic_usdc": "5000",
+      "payment_rails": [
+        "x402"
+      ],
+      "title": "Verify402 token risk, attestation and endpoint conformance",
+      "description": "Free Highway (100 calls/month): token risk, wallet attestation, HTTP 402 endpoint conformance and audit bundles; $0.005/call overflow.",
+      "mcp_tools": [],
+      "parameters": {
+        "mode": {
+          "type": "string",
+          "description": "",
+          "required": true
+        },
+        "params": {
+          "type": "object",
+          "description": "",
+          "required": false
+        }
+      },
+      "example_request": {
+        "mode": "endpoint_conformance",
+        "params": {
+          "url": "https://apix402data.com/api/census"
+        }
+      },
+      "output_keys": []
+    },
+    {
+      "endpoint": "/api/intel402",
+      "methods": [
+        "POST"
+      ],
+      "layer": "api_surface",
+      "price": "$0.02",
+      "price_atomic_usdc": "20000",
+      "payment_rails": [
+        "x402",
+        "stripe_mpp"
+      ],
+      "title": "Intel402 news, macro, filings and RPC intelligence",
+      "description": "Paid from call 1 ($0.02/call, no free quota): news, macro (news-derived), SEC filings, RPC consensus and bundles with is_paid_call telemetry.",
+      "mcp_tools": [],
+      "parameters": {
+        "mode": {
+          "type": "string",
+          "description": "",
+          "required": true
+        },
+        "params": {
+          "type": "object",
+          "description": "",
+          "required": false
+        }
+      },
+      "example_request": {
+        "mode": "news",
+        "params": {
+          "topic": "stablecoins",
+          "limit": 5
+        }
+      },
+      "output_keys": []
+    },
+    {
+      "endpoint": "/api/demand402",
+      "methods": [
+        "GET"
+      ],
+      "layer": "api_surface",
+      "price": "$0.10",
+      "price_atomic_usdc": "100000",
+      "payment_rails": [
+        "x402",
+        "stripe_mpp"
+      ],
+      "title": "Demand402 gaps, pricing benchmarks and 402 friction hotspots",
+      "description": "Paid from call 1 ($0.10/call): unmet demand clusters, clean paid pricing benchmarks and 402 abandonment bins isolated by market (unclassified fallback).",
+      "mcp_tools": [],
+      "parameters": {
+        "mode": {
+          "type": "string",
+          "description": "",
+          "required": false
+        },
+        "market": {
+          "type": "string",
+          "description": "",
+          "required": false
+        },
+        "format": {
+          "type": "string",
+          "description": "",
+          "required": false
+        },
+        "limit": {
+          "type": "integer",
+          "description": "",
+          "required": false
+        }
+      },
+      "example_request": {
+        "mode": "gaps",
+        "market": "data"
+      },
+      "output_keys": []
+    },
+    {
+      "endpoint": "/api/census",
+      "methods": [
+        "GET"
+      ],
+      "layer": "api_surface",
+      "price": "$0.25",
+      "price_atomic_usdc": "250000",
+      "payment_rails": [
+        "x402",
+        "stripe_mpp"
+      ],
+      "title": "Census summary ($0.25) or full snapshot ($1.00), direct 402 pull",
+      "description": "Paid direct HTTP 402 pull, inline JSON, no-store. Summary (default) $0.25: counts, market breakdown, top 5 binned rows and schema. Full snapshot (scope=full) $1.00.",
+      "mcp_tools": [],
+      "parameters": {
+        "scope": {
+          "type": "string",
+          "description": "",
+          "required": false
+        },
+        "full": {
+          "type": "integer",
+          "description": "",
+          "required": false
+        },
+        "market": {
+          "type": "string",
+          "description": "",
+          "required": false
+        },
+        "dt": {
+          "type": "string",
+          "description": "",
+          "required": false
+        },
+        "limit": {
+          "type": "integer",
+          "description": "",
+          "required": false
+        }
+      },
+      "example_request": {
+        "market": "data"
+      },
+      "output_keys": []
     }
   ],
   "paid_aliases": [],
@@ -375,6 +603,10 @@
     "route": "/v1/route",
     "subscribe": "/v1/subscribe",
     "unsubscribe": "/v1/unsubscribe",
-    "mcp": "/mcp"
+    "mcp": "/mcp",
+    "x402": "/.well-known/x402",
+    "healthz": "/healthz",
+    "jwks": "/.well-known/jwks.json",
+    "agent_card": "/.well-known/agent-card.json"
   }
 }

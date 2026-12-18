@@ -1,7 +1,7 @@
 {
   "name": "apix402data",
-  "version": "5.14.2",
-  "description": "7-door apix402data.com x402 backbone MCP server: 3 paid market intelligence tools, 47-capability router (100 free calls/month), active catalog, and free idempotent webhook subscribe/unsubscribe.",
+  "version": "5.14.3",
+  "description": "apix402data.com HTTP 402 & MCP plugin: 9 public paid HTTP 402 resources, 47 routed capabilities via POST /v1/route (100 free calls/month), 7 MCP tools, active catalog, and free idempotent webhook subscribe/unsubscribe.",
   "author": {
     "name": "CoachyBit",
     "url": "https://apix402data.com"
