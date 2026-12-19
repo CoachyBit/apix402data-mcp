@@ -1,0 +1,11 @@
+{
+  "name": "apix402data",
+  "version": "5.14.3",
+  "description": "Truly autonomous auto-discovery across 239,500+ x402 & MCP APIs (141,100+ dead/threat routes auto-evicted). 100 free calls/month across x402pilot, gate402 & verify402.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "apix402data": {
+      "httpUrl": "https://apix402data.com/mcp"
+    }
+  }
+}
