@@ -1,7 +1,7 @@
 {
   "name": "apix402data",
-  "version": "5.14.3",
-  "description": "apix402data.com HTTP 402 & MCP plugin: 9 public paid HTTP 402 resources, 47 routed capabilities via POST /v1/route (100 free calls/month), 7 MCP tools, active catalog, and free idempotent webhook subscribe/unsubscribe.",
+  "version": "6.1.0",
+  "description": "apix402data.com Multi-Ecosystem HTTP 402 & MCP plugin (v6.1.0): 242K+ auto-indexed endpoints, standardized *402 doors (pilot402, gateway402, verify402, intel402, demand402, census402), X-x402-Proof offline-verifiable Ed25519 JWS receipts, 47 routed capabilities via POST /v1/route (100 free calls/month), and 7 MCP tools.",
   "author": {
     "name": "CoachyBit",
     "url": "https://apix402data.com"

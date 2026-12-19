@@ -1,7 +1,7 @@
 {
   "name": "apix402data",
-  "version": "5.14.3",
-  "description": "Truly autonomous auto-discovery across 239,500+ x402 & MCP APIs (141,100+ dead/threat routes auto-evicted). 100 free calls/month across x402pilot, gate402 & verify402.",
+  "version": "6.1.0",
+  "description": "Autonomous auto-discovery across 242,100+ x402 & MCP APIs (141,300+ threats evicted). 100 free calls/mo across pilot402, gateway402 & verify402 + X-x402-Proof Ed25519 JWS receipts.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "apix402data": {
