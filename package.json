@@ -1,7 +1,7 @@
 {
   "name": "apix402data-mcp",
-  "version": "6.1.0",
-  "description": "apix402data.com Multi-Ecosystem HTTP 402 & MCP Server (v6.1.0): 242K+ auto-discovered APIs, 9 public HTTP 402 resources (*402 doors pilot402, gateway402, verify402 with 100/mo free then $0.005 overflow; intel402 $0.02; demand402 $0.10; census402 $0.25/$1.00; /v1/intel/*), X-x402-Proof Ed25519 RFC 7515 JWS receipts, 48/48 x402-conformance verified, 47 routed capabilities via POST /v1/route, and 7 MCP tools.",
+  "version": "6.1.1",
+  "description": "apix402data.com Multi-Ecosystem HTTP 402 & MCP Server (v6.1.1): 245K+ auto-discovered APIs, 9 public HTTP 402 resources (*402 doors pilot402, gateway402, verify402 with 100/mo free then $0.005 overflow; intel402 $0.02; demand402 $0.10; census402 $0.25/$1.00; /v1/intel/*), X-x402-Proof Ed25519 RFC 7515 JWS receipts across REST, /v1/route & MCP, 47 routed capabilities, and 7 MCP tools.",
   "main": "./bin/cli.mjs",
   "exports": {
     ".": "./bin/cli.mjs",

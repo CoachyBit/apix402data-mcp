@@ -2,7 +2,7 @@
   "schema_version": "v2",
   "name": "x402-data-api",
   "description": "apix402data.com Backbone: x402 API for autonomous AI agents. 9 paid routes (3 /v1 market intelligence routes plus the 6 /api doors: pilot, gate and verify with 100 free calls per month then $0.005; intel402, demand402 and census paid-only) and 7 MCP tools (3 paid + 4 free) at https://apix402data.com/mcp. Consolidated capability routing via POST /v1/route includes 100 free calls per month on Bearer x402f_ or x402s_ keys.",
-  "version": "6.0.0",
+  "version": "6.1.1",
   "generated_from": "route_manifest.py",
   "base_url": "https://apix402data.com",
   "mcp_endpoint": "https://apix402data.com/mcp",

@@ -1,6 +1,6 @@
-# apix402data-mcp (`v6.1.0`)
+# apix402data-mcp (`v6.1.1`)
 
-**Multi-Ecosystem Autonomous HTTP 402 & Streamable HTTP MCP Backbone for Claude, OpenAI, Google Gemini, AWS, Cursor, Windsurf, and Cline** — connecting directly to **`https://apix402data.com`** (`242,100+` auto-indexed endpoints, `141,300+` dead/threat routes evicted, `9` public paid HTTP 402 resources, `47` routed capabilities via `POST /v1/route`, `7` MCP tools, and offline-verifiable **`X-x402-Proof`** Ed25519 RFC 7515 JWS receipts).
+**Multi-Ecosystem Autonomous HTTP 402 & Streamable HTTP MCP Backbone for Claude, OpenAI, Google Gemini, AWS, Cursor, Windsurf, and Cline** — connecting directly to **`https://apix402data.com`** (`245,000+` auto-indexed endpoints, `142,000+` dead/threat routes evicted, `9` public paid HTTP 402 resources, `47` routed capabilities via `POST /v1/route`, `7` MCP tools, and offline-verifiable **`X-x402-Proof`** Ed25519 RFC 7515 JWS receipts).
 
 - **48/48 `x402-conformance` Verified:** Passed all 48 graded live protocol checks across all 6 paid routes (`PAYMENT-REQUIRED`, exact integer atomic USDC amounts, `Cache-Control: no-store`, and `Strict-Transport-Security`).
 - **Zero-Wallet Start + Multi-Rail Settlement:** Start immediately with **zero crypto wallet** (`100` free calls/month per Free Highway door, `100` free routed calls/month on `x402f_` / `x402s_` Bearer keys, or Card / Apple Pay via Stripe MPP), or settle per call in **x402 USDC** across **Base, Solana, Polygon, and Arbitrum**.
@@ -68,7 +68,7 @@ All previously indexed paths (`/api/x402pilot`, `/api/gate402`, `/api/census`) r
 
 ## `x402proof` — Offline-Verifiable `X-x402-Proof` JWS Receipts
 
-Every settled `200 OK` paid call emits an Ed25519 (`EdDSA`) RFC 7515 compact JWS in the `X-x402-Proof` response header (skipped on free discovery and `400`/`402`/`410`/`503` responses), uniting three cryptographic proofs in one token:
+Every settled `200 OK` paid call across `/api/*`, `/v1/intel/*`, `POST /v1/route`, and Streamable HTTP `POST /mcp` (also surfaced in MCP `result._meta["x402/tool_proof"]`) emits an Ed25519 (`EdDSA`) RFC 7515 compact JWS in the `X-x402-Proof` response header (skipped on free discovery and `400`/`402`/`410`/`503` responses), uniting three cryptographic proofs in one token:
 
 1. **Proof of Payment:** `rail` (`base_usdc` / `stripe_mpp`), `payment_ref`, `amount_atomic`, `payer`
 2. **Proof of Sale:** `order_id`, `resource`, `scope`, `price_usd`, `settled_at` (ISO-8601 UTC)

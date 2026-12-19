@@ -3,7 +3,7 @@ import readline from "node:readline";
 import { TOOLS } from "./tools_catalog.mjs";
 
 const MCP_URL = "https://apix402data.com/mcp";
-const PKG_VERSION = "6.1.0";
+const PKG_VERSION = "6.1.1";
 const ALLOWED_TOOLS = new Set(TOOLS.map((t) => t.name));
 
 const tokenFlagIdx = process.argv.indexOf("--token");
@@ -52,6 +52,10 @@ async function callRemoteMcpTool(name, rawArgs) {
   });
   const data = await res.json().catch(() => null);
   if (data && data.result) {
+    const httpProof = res.headers.get("x-x402-proof");
+    if (httpProof) {
+      data.result._meta = { ...(data.result._meta || {}), "x402/http_proof": httpProof };
+    }
     return data.result;
   }
   if (data && data.error) {

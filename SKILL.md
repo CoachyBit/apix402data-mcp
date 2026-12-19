@@ -1,14 +1,14 @@
 ---
 name: apix402data
-description: Connect to apix402data.com (v6.1.0) over Streamable HTTP MCP (https://apix402data.com/mcp, 7 MCP tools) or HTTP 402 REST (9 public paid HTTP 402 resources across standardized *402 doors + 47 routed capabilities via POST /v1/route + X-x402-Proof Ed25519 JWS receipts).
+description: Connect to apix402data.com (v6.1.1) over Streamable HTTP MCP (https://apix402data.com/mcp, 7 MCP tools) or HTTP 402 REST (9 public paid HTTP 402 resources across standardized *402 doors + 47 routed capabilities via POST /v1/route + X-x402-Proof Ed25519 JWS receipts).
 ---
 
-# apix402data.com — Multi-Ecosystem HTTP 402 & MCP Skill Guide (`v6.1.0`)
+# apix402data.com — Multi-Ecosystem HTTP 402 & MCP Skill Guide (`v6.1.1`)
 
 Connect via Streamable HTTP MCP at `https://apix402data.com/mcp` (`npx -y apix402data-mcp@latest` for stdio; optional `Authorization: Bearer x402s_...` or `x402f_...`) or direct HTTP (`https://apix402data.com/openapi.json` and `https://apix402data.com/openapi-gpt.json`). Independently verified **48/48 PASSED** on `x402-conformance` with full `Strict-Transport-Security` and `Cache-Control: no-store` enforcement.
 
 ## 1. The 6 Standardized `*402` Doors (`/api/*` — Legacy Aliases Active)
-1. **`pilot402`** (`POST /api/pilot402`, alias `POST /api/x402pilot`) — **100/mo free**, then `$0.005` overflow (`"5000"` atomic USDC). Autonomous discovery, ranking, routing, and failover execution (`discover`, `rank`, `route`, `execute`) across `242,100+` auto-indexed endpoints (`141,300+` dead/threat routes evicted).
+1. **`pilot402`** (`POST /api/pilot402`, alias `POST /api/x402pilot`) — **100/mo free**, then `$0.005` overflow (`"5000"` atomic USDC). Autonomous discovery, ranking, routing, and failover execution (`discover`, `rank`, `route`, `execute`) across `245,000+` auto-indexed endpoints (`142,000+` dead/threat routes evicted).
 2. **`gateway402`** (`POST /api/gateway402`, alias `POST /api/gate402`) — **100/mo free**, then `$0.005` overflow (`"5000"` atomic USDC). Multi-rail HTTP 402 wire/payment layer (`quote`, `verify`, `guard` supporting `max_budget_usd` & `max_acceptable_usd`, `settle`, `receipt`).
 3. **`verify402`** (`POST /api/verify402`) — **100/mo free**, then `$0.005` overflow (`"5000"` atomic USDC). Pre-spend conformance, token risk, Ed25519 attestation, and audit bundles (`token_risk`, `attest`, `endpoint_conformance`, `audit_bundle`).
 4. **`intel402`** (`POST /api/intel402`) — **`$0.02` paid-only** (`"20000"` atomic USDC). Normalized live data & telemetry (`news`, `macro`, sub-ms `sec_edgar.db` `filings` with 60s SEC `getcurrent` accession-delta freshness, `rpc`, `bundle`).
