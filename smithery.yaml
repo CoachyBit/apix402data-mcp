@@ -1,4 +1,15 @@
-runtime: "container"
+# Smithery.ai configuration: https://smithery.ai/docs/config#smitheryyaml
 startCommand:
-  type: "http"
-  url: "https://apix402data.com/mcp"
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      sessionToken:
+        type: string
+        description: Optional x402f_ or x402s_ Bearer session token (leave blank for free catalog discovery and 100/mo free highway)
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', 'apix402data-mcp'],
+      env: config && config.sessionToken ? { X402_SESSION_TOKEN: config.sessionToken } : {}
+    })
