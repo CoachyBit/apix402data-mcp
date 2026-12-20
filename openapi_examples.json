@@ -29,19 +29,44 @@
         "price_usd": "0.02",
         "amount_atomic": "20000"
       },
-      "pretrade_or_exploit_batch_up_to_10": {
+      "pretrade_or_exploit_batch_2_to_10": {
         "price_usd": "0.05",
         "amount_atomic": "50000",
         "min_evaluated_ratio": 0.8
       }
     },
     "degraded_or_unknown_charge_usd": "0.00",
+    "sla_endpoints": [
+      "/live",
+      "/live-stats"
+    ],
     "headers": [
       "X-Intel-Cache",
       "X-Intel-Freshness",
       "X-Intel-Latency-Ms",
       "X-x402-Proof"
-    ]
+    ],
+    "x402proof_sample": {
+      "alg": "EdDSA",
+      "kid": "x402pilot-ed25519-v1",
+      "retention_days": 90,
+      "proof_of_payment": {
+        "rail": "base_usdc",
+        "chain": "eip155:8453",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_atomic": "3000",
+        "payment_ref": "<tx hash>",
+        "payer": "<wallet>"
+      }
+    },
+    "session_pass_ttl": {
+      "default_minutes": 10080,
+      "default_days": 7,
+      "range_minutes": [
+        5,
+        43200
+      ]
+    }
   },
   "/api/demand402": {
     "ok": true,

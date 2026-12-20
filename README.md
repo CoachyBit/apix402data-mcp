@@ -1,18 +1,20 @@
-# apix402data-mcp (`v6.1.2`)
+# apix402data-mcp (`v6.1.3`)
 
 [![x402 Conformance](https://apix402data.com/badge/apix402data.com.svg)](https://apix402data.com/report?url=https://apix402data.com)
 
-**Multi-Ecosystem Autonomous HTTP 402 & Streamable HTTP MCP Backbone for Claude, OpenAI, Google Gemini, AWS, Cursor, Windsurf, and Cline** — connecting directly to **`https://apix402data.com`** (`245,000+` auto-indexed endpoints, `142,000+` dead/threat routes evicted, `9` public paid HTTP 402 resources inside the **6 locked `*402` doors** & `/v1/intel/*`, `47` routed capabilities via `POST /v1/route`, `7` MCP tools, and offline-verifiable **`X-x402-Proof`** Ed25519 RFC 7515 JWS receipts).
+**Multi-Ecosystem Autonomous HTTP 402 & Streamable HTTP MCP Backbone for Claude, OpenAI, Google Gemini, AWS, Cursor, Windsurf, and Cline** — connecting directly to **`https://apix402data.com`** (`245,000+` auto-indexed endpoints, `142,000+` dead/threat routes evicted, `9` public paid HTTP 402 resources inside the **6 locked `*402` doors** & `/v1/intel/*`, `47` routed capabilities via `POST /v1/route`, `7` MCP tools, and hardened **`X-x402-Proof`** Ed25519 RFC 7515 JWS receipts with **90-day Parquet retention**).
 
-- **Upgraded `intel402` Pre-Trade, Security Guard & Crypto Sentiment Engine (`$0.003` / `$0.02` / `$0.05`, `$0` Degraded SLA):**
-  - **`guard` (`preflight` alias — `$0.003`, free inside paid `exploit`):** Fail-closed Pre-Flight Payment Guard, Security Scan & Governance (`SAFE` / `CAUTION` / `UNSAFE` / `DEAD` / `UNKNOWN`) covering endpoint liveness/zombie detection, `PAYMENT-REQUIRED` quote sanity, recipient/network/asset rules, spend-cap policy headers, and `exact`-scheme domain-bound signature hygiene.
-  - **`exploit` (`$0.02` single / `compact`; `$0.05` 10-token batch with `>=80%` evaluation rule):** Machine-first AI Token & Contract Verdict (`SAFE` / `CAUTION` / `HIGH_RISK` / `HONEYPOT_OR_RUG`), `risk_score`, `red_flag_tags`, and `signals[]` (AI can only **raise** risk, never lower it; unknown/timed-out legs cap at `CAUTION`).
+- **Tiered `intel402` Pre-Trade, Security Guard & Crypto Sentiment Engine (`$0.003` / `$0.02` / `$0.05`, `$0` Degraded SLA, No Free Tier):**
+  - **`guard` (`preflight` alias — `$0.003`, free inside paid live `exploit`):** Fail-closed Pre-Flight Payment Guard, Security Scan & Governance (`SAFE` / `CAUTION` / `UNSAFE` / `DEAD` / `UNKNOWN`) covering endpoint liveness/zombie detection, `PAYMENT-REQUIRED` quote sanity, recipient/network/asset rules, spend-cap governance headers, and `exact`-scheme domain-bound signature hygiene.
+  - **`exploit` (`$0.02` single / `compact`; `$0.05` 2–10 token batch with `>=80%` evaluation rule):** Machine-first AI Token & Contract Verdict (`SAFE` / `CAUTION` / `HIGH_RISK` / `HONEYPOT_OR_RUG`), `risk_score`, `red_flag_tags`, and `signals[]` (AI can only **raise** risk, never lower it; unknown/timed-out legs cap at `CAUTION`; 11+ tokens rejected `400`).
   - **`crypto` (`$0.02`) & `pretrade` (`$0.05`):** 3–4 min refreshed crypto news sentiment/tickers/bullish ratio, lightweight `bundle` (`$0.02` `news`+`rpc`+`crypto`+`filings`), and `pretrade` (`$0.05` `exploit`+`rpc`+`crypto`+optional `filings`/`guard_url`).
-  - **Zero-Charge Degraded Rule & Live SLA (`/live`):** Any `5xx`, timed-out, `degraded`/`UNKNOWN` call, or `<80%` (`<8/10`) evaluated batch costs **`$0`**, with live rolling uptime & p50/p95 latency telemetry at https://apix402data.com/live and `X-Intel-Cache`, `X-Intel-Freshness`, `X-Intel-Latency-Ms` headers on every response.
-- **Zero-Wallet Start + Multi-Rail Settlement:** Start immediately with **zero crypto wallet** (`100` free calls/month per Free Highway door, `100` free routed calls/month on `x402f_` / `x402s_` Bearer keys, or Card / Apple Pay via Stripe MPP), or settle per call in **x402 USDC** across **Base, Solana, Polygon, and Arbitrum**.
+  - **Zero-Charge Degraded Rule & Live SLA (`/live` & `/live-stats`):** Any `5xx`, timed-out, stale, `degraded`/`UNKNOWN` call, or `<80%` (`<8/10`) evaluated batch costs **`$0`**, with live rolling SLA telemetry at https://apix402data.com/live & https://apix402data.com/live-stats and `X-Intel-Cache`, `X-Intel-Freshness`, `X-Intel-Latency-Ms` headers on every response.
+- **Hardened `x402proof` (`X-x402-Proof`) + 90-Day Retention & 7-Day Session Pass TTL:**
+  - `proof_of_payment` now binds server-verified CAIP-2 `chain` and token `asset` alongside `rail`, `amount_atomic`, `payment_ref`, and `payer` (header `EdDSA` / `kid: x402pilot-ed25519-v1`, `proof_of_sale`, and `proof_of_data` unchanged; older receipts still verify), backed by **90-day** ZSTD Parquet digest retention.
+  - Prepaid `x402s_` Session Passes opened via `/api/agent/session-open` now default to **7 days (`ttl_minutes = 10080`, range `5–43200` / up to 30 days)** instead of 1 hour.
 
 ### Live Discovery, SLA & Verification Endpoints
-- **Website, Live SLA & Proof Spec:** https://apix402data.com · https://apix402data.com/live · https://apix402data.com/x402proof
+- **Website, Live SLA & Proof Spec:** https://apix402data.com · https://apix402data.com/live · https://apix402data.com/live-stats · https://apix402data.com/x402proof
 - **Streamable HTTP MCP (7 Tools):** `https://apix402data.com/mcp`
 - **OpenAPI 3.1 Spec (16 Public Paths):** https://apix402data.com/openapi.json
 - **OpenAI Actions Spec (`BearerAuth`):** https://apix402data.com/openapi-gpt.json
@@ -35,7 +37,7 @@
   }
 }
 ```
-*(Optional: pass `"headers": {"Authorization": "Bearer x402s_..."}` for prepaid Session Pass or `x402f_...` free-tier metering.)*
+*(Optional: pass `"headers": {"Authorization": "Bearer x402s_..."}` for a 7-day default / up-to-30-day prepaid Session Pass or `x402f_...` free-tier metering.)*
 
 ### Option B — Local `npx` Stdio Bridge
 ```json
@@ -62,26 +64,24 @@ All previously indexed paths (`/api/x402pilot`, `/api/gate402`, `/api/census`) r
 
 | # | Standardized Door | Active Route(s) | Free Quota / Metering | Paid Rate (Atomic USDC) | Modes & Purpose |
 |---|---|---|---|---|---|
-| 1 | **`pilot402`** | `POST /api/pilot402` (`/api/x402pilot`) | **100/mo free**, then HTTP `402` | **`$0.005`** (`"5000"`) overflow | Autonomous discovery, ranking, candidate routing, and failover execution (`discover`, `rank`, `route`, `execute`; `$0.05` default spend cap). |
+| 1 | **`pilot402`** | `POST /api/pilot402` (`/api/x402pilot`) | **100/mo free**, then HTTP `402` | **`$0.005`** (`"5000"`) overflow | Autonomous discovery, ranking, candidate routing, and failover execution (`discover`, `rank`, `route`, `execute`; Pilot `$0.05` spend cap unchanged). |
 | 2 | **`gateway402`** | `POST /api/gateway402` (`/api/gate402`) | **100/mo free**, then HTTP `402` | **`$0.005`** (`"5000"`) overflow | Multi-rail HTTP 402 wire & settlement layer (`quote`, `verify`, `guard` with `max_budget_usd`, `settle`, `receipt`). |
 | 3 | **`verify402`** | `POST /api/verify402` | **100/mo free**, then HTTP `402` | **`$0.005`** (`"5000"`) overflow | Pre-spend conformance, EVM/Solana token risk, Ed25519 attestation, and audit bundles (`token_risk`, `attest`, `endpoint_conformance`, `audit_bundle`). |
-| 4 | **`intel402`** | `POST /api/intel402` | Paid from call #1 (`no-store`, **`$0` on degraded/UNKNOWN**) | **`$0.003`** (`"3000"`) `guard` · **`$0.02`** (`"20000"`) single · **`$0.05`** (`"50000"`) `pretrade`/batch | Pre-flight payment `guard` (`preflight`), `crypto` news sentiment, AI token/contract `exploit` verdict (single, `compact`, 10-token batch `>=80%` rule), `news`, `macro`, sub-ms SEC `filings`, `rpc`, `bundle` (`$0.02`), and `pretrade` (`$0.05`). |
+| 4 | **`intel402`** | `POST /api/intel402` | Paid from call #1 (`no-store`, **`$0` on degraded/stale/5xx**) | **`$0.003`** (`"3000"`) `guard` · **`$0.02`** (`"20000"`) single · **`$0.05`** (`"50000"`) `pretrade`/batch | Pre-flight payment `guard` (`preflight`), `crypto` news sentiment, AI token/contract `exploit` verdict (single, `compact`, 2–10 token batch `>=80%` rule), `news`, `macro`, sub-ms SEC `filings`, `rpc`, `bundle` (`$0.02`), and `pretrade` (`$0.05`). |
 | 5 | **`demand402`** | `GET /api/demand402` | Paid from call #1 (`no-store`) | **`$0.10`** (`"100000"`) | Market-gap intelligence, pricing benchmarks, and 402 friction hotspots (`market=` isolated; `gaps`, `pricing_benchmarks`, `friction_hotspots`, `export`). |
 | 6 | **`census402`** | `GET /api/census402` (`/api/census`) | Paid from call #1 (`no-store`, no pass discount) | **`$0.25`** (`"250000"`) summary · **`$1.00`** (`"1000000"`) `?scope=full` | Direct inline JSON pull of the SHA-256 verified ZSTD Parquet dataset binned by latency, uptime, price band, and capability. |
 
 ---
 
-## `intel402` Modes, Tiered Pricing, SLA & Copy-Paste Examples
+## `intel402` Modes, Tiered Pricing & Live SLA (`/live` & `/live-stats`)
 
-### Tiered Pricing & `$0` Degraded Guarantee
-- **`guard` (`preflight` alias) — `$0.003` (`"3000"` atomic USDC):** Fail-closed Pre-Flight Payment Guard, Security Scan & Governance (`SAFE` / `CAUTION` / `UNSAFE` / `DEAD` / `UNKNOWN`). Deterministic evidence checks endpoint liveness/zombie detection, `PAYMENT-REQUIRED` quote sanity, recipient/network/asset rules, spend-cap/budget governance headers, and `exact`-scheme domain-bound signature hygiene. **Free (`$0.00`) when bundled inside a paid `exploit` call via `params.guard_url` (no double charge).**
-- **Standard Single Calls — `$0.02` (`"20000"` atomic USDC):**
-  - `crypto` — Continuous 3–4 min refreshed crypto news feed with per-story sentiment, tickers, overall market sentiment, and bullish ratio.
-  - `exploit` (single token, optional `"compact": true`) — Machine-first AI Token & Contract Honeypot/Rug/Exploit Verdict (`SAFE` / `CAUTION` / `HIGH_RISK` / `HONEYPOT_OR_RUG`), `risk_score`, `red_flag_tags`, and `signals[]` (deterministic weights + plain reasons + raw upstream inputs; AI can only **raise** risk, never lower it; unknown/timed-out legs cap at `CAUTION`).
-  - `news`, `macro`, `filings` (sub-ms `sec_edgar.db` 60s accession-delta), `rpc`, and lightweight `bundle` (`news` + `rpc` + `crypto` + optional `filings`).
-- **Pre-Trade `pretrade` Bundle — `$0.05` (`"50000"` atomic USDC):** Combines `exploit` verdict + `rpc` consensus + `crypto` sentiment (+ optional `filings` via `ticker` and free `guard` via `guard_url`).
-- **Batch `exploit` (`params.tokens`, 2–10 tokens; 11+ rejected `400`) — `$0.05` (`"50000"` atomic USDC):** Settled **only if `>=80%` (`8/10+`) return evaluated verdicts**; otherwise partial results return as `degraded` at **`$0`**.
-- **Live SLA (`/live`) & Audit Headers:** Rolling uptime, sub-1s cached & ~1–3s live p50/p95 latency telemetry, and `0%` charge on degraded/stale outputs are published live at `https://apix402data.com/live`. Every `intel402` response emits `X-Intel-Cache`, `X-Intel-Freshness`, `X-Intel-Latency-Ms`, `signals[]`, upstream attribution, `first_seen` / `last_verified` timestamps, canonical payload hash, and `X-x402-Proof` on settled calls.
+- **`guard` (`preflight` alias) — `$0.003` (`"3000"` atomic USDC):** Fail-closed Pre-Flight Payment Guard, Security Scan & Governance (`SAFE` / `CAUTION` / `UNSAFE` / `DEAD` / `UNKNOWN`). Deterministic checks validate endpoint liveness/zombie detection, `PAYMENT-REQUIRED` quote sanity, recipient/network/asset rules, spend-cap/budget governance headers, and `exact`-scheme domain-bound signature hygiene. **Free (`$0.00`) when bundled inside a paid live `exploit` verdict via `params.guard_url`.**
+- **Single Calls — `$0.02` (`"20000"` atomic USDC):** `news`, `macro`, `filings` (sub-ms `sec_edgar.db` 60s accession-delta), `rpc`, `crypto` (3–4 min sentiment, tickers & bullish ratio), single-token `exploit` (`SAFE` / `CAUTION` / `HIGH_RISK` / `HONEYPOT_OR_RUG`, `risk_score`, `red_flag_tags`, `signals[]`, optional `"compact": true`), and light `bundle` (`news` + `rpc` + `crypto` + optional `filings`).
+- **`pretrade` & Batch `exploit` — `$0.05` (`"50000"` atomic USDC):**
+  - `pretrade`: `exploit` verdict + `rpc` + `crypto` (+ optional `filings` via `ticker` and free `guard` via `guard_url`).
+  - Batch `exploit` (`params.tokens`, 2–10 tokens; 11+ rejected `400`): Settled **only if `>=80%` (8+ of 10) evaluate**; otherwise returns `degraded` at **`$0`**.
+- **Degraded / Stale / `5xx` Rule:** Always **`$0`** charged.
+- **SLA & Response Headers:** `X-Intel-Cache`, `X-Intel-Freshness`, `X-Intel-Latency-Ms`; rolling uptime & cached/live p50/p95 telemetry at `https://apix402data.com/live` and `https://apix402data.com/live-stats`.
 
 ```bash
 # 1. Pre-Flight Payment Guard & Security Scan ($0.003 / "3000")
@@ -90,57 +90,59 @@ curl -i -X POST https://apix402data.com/api/intel402 \
   -H "Authorization: Bearer $X402_SESSION_TOKEN" \
   -d '{"mode":"guard","params":{"url":"https://apix402data.com/api/census402","max_budget_usd":0.30}}'
 
-# 2. Single-Token AI Exploit / Rug Verdict with Compact Shape + Free Bundled Guard ($0.02 / "20000")
+# 2. Single-Token AI Exploit Verdict (Compact) + Free Bundled Guard ($0.02 / "20000")
 curl -i -X POST https://apix402data.com/api/intel402 \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $X402_SESSION_TOKEN" \
   -d '{"mode":"exploit","params":{"address":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","chain":"base","compact":true,"guard_url":"https://apix402data.com/api/census402"}}'
 
-# 3. 10-Token Batch Exploit Verdict ($0.05 / "50000" — settles only if >=80% evaluated, else $0 degraded)
+# 3. Batch Exploit Verdict (2-10 Tokens, $0.05 / "50000" — settles only if >=80% evaluate, else $0 degraded)
 curl -i -X POST https://apix402data.com/api/intel402 \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $X402_SESSION_TOKEN" \
   -d '{"mode":"exploit","params":{"chain":"base","compact":true,"tokens":["0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","0x4200000000000000000000000000000000000006"]}}'
 
-# 4. Pre-Trade Bundle: Exploit Verdict + RPC + Crypto Sentiment + SEC Filings ($0.05 / "50000")
+# 4. Pre-Trade Bundle: Exploit + RPC + Crypto Sentiment + SEC Filings ($0.05 / "50000")
 curl -i -X POST https://apix402data.com/api/intel402 \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $X402_SESSION_TOKEN" \
   -d '{"mode":"pretrade","params":{"address":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","chain":"base","ticker":"COIN"}}'
 ```
 
-**Sample `intel402` Response Headers & Envelope (`exploit` / `guard`):**
-```http
-HTTP/2 200
-x-intel-cache: hit
-x-intel-freshness: fresh
-x-intel-latency-ms: 14
-x-x402-proof: eyJhbGciOiJFZERTQSIsImtpZCI6IjIwMjYtMTItLi4uIn0...
-```
+---
+
+## `x402proof` — Hardened `X-x402-Proof` Ed25519 JWS Receipts (`chain`/`asset` & 90-Day Retention)
+
+Every settled `200 OK` paid call across `/api/*`, `/v1/intel/*`, `POST /v1/route`, and Streamable HTTP `POST /mcp` (also surfaced in MCP `result._meta["x402/tool_proof"]`) emits an Ed25519 (`EdDSA`, `kid: x402pilot-ed25519-v1`) RFC 7515 compact JWS in `X-x402-Proof`.
+
+Header (`EdDSA` / `kid: x402pilot-ed25519-v1`), `proof_of_sale`, and `proof_of_data` remain unchanged so older receipts continue to verify without breaking changes, while `proof_of_payment` includes server-verified CAIP-2 `chain` and token `asset`:
+
 ```json
 {
-  "ok": true,
-  "tool": "intel402",
-  "data": {
-    "verdict": "SAFE",
-    "status": "fresh",
-    "risk_score": 4,
-    "red_flag_tags": [],
-    "signals": [
-      {"check": "usdc_canonical_asset", "weight": 0, "reason": "Verified canonical Base USDC contract"}
-    ],
-    "first_seen": "2026-12-01T00:00:00Z",
-    "last_verified": "2026-12-20T02:35:00Z",
-    "payload_sha256": "..."
+  "proof_of_payment": {
+    "rail": "base_usdc",
+    "chain": "eip155:8453",
+    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "amount_atomic": "3000",
+    "payment_ref": "<tx hash>",
+    "payer": "<wallet>"
+  },
+  "proof_of_sale": {
+    "order_id": "<nonce_or_receipt_id>",
+    "resource": "/api/intel402",
+    "price_usd": 0.003,
+    "settled_at": "2026-12-20T02:55:00Z"
+  },
+  "proof_of_data": {
+    "payload_sha256": "<canonical_utf8_sha256>",
+    "source_scraped_at": "2026-12-20T02:54:58Z",
+    "source_age_seconds": 2
   }
 }
 ```
 
----
-
-## `x402proof` — Offline-Verifiable `X-x402-Proof` JWS Receipts
-
-Every settled `200 OK` paid call across `/api/*`, `/v1/intel/*`, `POST /v1/route`, and Streamable HTTP `POST /mcp` (also surfaced in MCP `result._meta["x402/tool_proof"]`) emits an Ed25519 (`EdDSA`) RFC 7515 compact JWS in `X-x402-Proof`:
+- **90-Day Archive Retention:** Compact stateless receipt digests (never response bodies or private keys) are retained for **90 days** in rotated ZSTD Parquet archives with SHA-256 sidecar manifests.
+- **Session Pass TTL (`x402s_`):** Prepaid session passes minted via `/api/agent/session-open` (`$1.00–$500.00`) default to **7 days (`ttl_minutes = 10080`)** (configurable `5–43200` minutes / up to 30 days; 30-day passes also available via Card / Apple Pay at `https://apix402data.com/pay`).
 
 ```python
 import hashlib, jwt  # PyJWT[crypto]
@@ -170,13 +172,11 @@ assert claims["proof_of_data"]["payload_sha256"] == hashlib.sha256(resp.content)
 
 ## Live SVG Conformance Badge & GitHub Action CI Check
 
-Embed a live HTTP 402 conformance badge in your repository and audit endpoints in CI:
-
 ```markdown
 [![x402 Conformance](https://apix402data.com/badge/<domain>.svg)](https://apix402data.com/report?url=https://<domain>)
 ```
 ```yaml
-- uses: CoachyBit/apix402data-mcp@v6.1.2
+- uses: CoachyBit/apix402data-mcp@v6.1.3
   with:
     url: https://<domain>/<your-x402-or-mcp-endpoint>
 ```

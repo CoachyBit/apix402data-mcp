@@ -1,4 +1,4 @@
-# One-Click MCP Installation Guide (`apix402data-mcp` `v6.1.2`)
+# One-Click MCP Installation Guide (`apix402data-mcp` `v6.1.3`)
 
 `apix402data-mcp` requires **zero API keys**, **zero account signup**, and **zero environment variables** to install and run (includes **100 free calls/month** on the Free Highway across `pilot402`, `gateway402`, and `verify402`, plus free `get_catalog`, `subscribe`, and `unsubscribe`). Every settled paid call includes an offline-verifiable Ed25519 RFC 7515 JWS receipt in `X-x402-Proof` (`https://apix402data.com/x402proof`).
 
