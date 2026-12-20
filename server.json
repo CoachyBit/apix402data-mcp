@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.coachybit/apix402data-mcp",
+  "name": "io.github.CoachyBit/apix402data-mcp",
   "title": "apix402data: Autonomous x402 & MCP Auto-Discovery",
   "description": "245K+ x402 & MCP APIs. Tiered intel402, CAIP-2 X-x402-Proof JWS (90d) & 7d Session Passes.",
   "version": "6.1.3",
