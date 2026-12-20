@@ -23,8 +23,8 @@
   },
   {
     "name": "intel_benchmarks",
-    "title": "Clean Latency, Uptime and Atomic Price Benchmarks ($0.02)",
-    "description": "Fetch clean non-synthetic x402 endpoint latency, uptime, and integer atomic price percentiles across active supply and SHA-256 verified ZSTD Parquet partitions (`is_synthetic_probe = 0` only). Paid via HTTP 402 from call #1 ($0.02 USDC or prepaid `x402s_` Session Pass; excluded from free tier).",
+    "title": "Clean Latency, Uptime and Atomic Price Benchmarks ($0.10)",
+    "description": "Fetch clean non-synthetic x402 endpoint latency, uptime, and integer atomic price percentiles across active supply and SHA-256 verified ZSTD Parquet partitions (`is_synthetic_probe = 0` only). Paid via HTTP 402 from call #1 ($0.10 USDC or prepaid `x402s_` Session Pass; excluded from free tier).",
     "inputSchema": {
       "type": "object",
       "additionalProperties": false,
@@ -36,7 +36,7 @@
       }
     },
     "annotations": {
-      "title": "Latency and price benchmarks ($0.10)",
+      "title": "Latency and price benchmarks ($0.02)",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -99,7 +99,7 @@
   {
     "name": "route_x402",
     "title": "Consolidated Capability Gateway Router (100 Free Calls per Month)",
-    "description": "Single consolidated gateway (`POST /v1/route`) routing to active commodity and plumbing capabilities via explicit `capability` enum with fail-closed circuit-breaker checks and QA floor enforcement. Includes 100 free calls per month on Bearer `x402f_` or `x402s_` keys, rolling over to $0.01-$0.02 atomic micro-USD pricing on call #101. Retired targets return HTTP 410 Gone ($0.00 charged).",
+    "description": "Single consolidated gateway (`POST /v1/route`) routing 47 active capabilities via explicit `capability` enum \u2014 including pre-flight payment guard & security scan (`payment_guard`, `preflight_402`: endpoint liveness, PAYMENT-REQUIRED quote sanity, recipient, network, asset & spend-cap policy verdict), token verdict, honeypot, rug & exploit detection (`token_risk`, `rug_radar`, `solana_token_risk`), verify & wallet attestation (`wallet_attest`), `crypto_news`, `company_filings`, and `web_search` (also available directly on `POST /api/intel402` tiered $0.003 guard / $0.02 single / $0.05 pretrade & 10-token exploit batch; $0 on degraded). Includes 100 free calls per month on Bearer `x402f_` or `x402s_` keys, rolling over to $0.01-$0.02 atomic micro-USD pricing on call #101. Retired targets return HTTP 410 Gone ($0.00 charged).",
     "inputSchema": {
       "type": "object",
       "additionalProperties": false,

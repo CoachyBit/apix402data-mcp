@@ -2,7 +2,7 @@
   "schema_version": "v2",
   "name": "x402-data-api",
   "description": "apix402data.com Backbone: x402 API for autonomous AI agents. 9 paid routes (3 /v1 market intelligence routes plus the 6 /api doors: pilot, gate and verify with 100 free calls per month then $0.005; intel402, demand402 and census paid-only) and 7 MCP tools (3 paid + 4 free) at https://apix402data.com/mcp. Consolidated capability routing via POST /v1/route includes 100 free calls per month on Bearer x402f_ or x402s_ keys.",
-  "version": "6.1.1",
+  "version": "6.1.2",
   "generated_from": "route_manifest.py",
   "base_url": "https://apix402data.com",
   "mcp_endpoint": "https://apix402data.com/mcp",
@@ -74,7 +74,7 @@
     {
       "name": "intel_benchmarks",
       "title": "Latency and price benchmarks ($0.10)",
-      "description": "Fetch clean non-synthetic x402 endpoint latency, uptime, and integer atomic price percentiles across active supply and SHA-256 verified ZSTD Parquet partitions (`is_synthetic_probe = 0` only). Paid via HTTP 402 from call #1 ($0.02 USDC or prepaid `x402s_` Session Pass; excluded from free tier).",
+      "description": "Fetch clean non-synthetic x402 endpoint latency, uptime, and integer atomic price percentiles across active supply and SHA-256 verified ZSTD Parquet partitions (`is_synthetic_probe = 0` only). Paid via HTTP 402 from call #1 ($0.10 USDC or prepaid `x402s_` Session Pass; excluded from free tier).",
       "endpoint": "/v1/intel/benchmarks",
       "price": "$0.10",
       "paid": true,
@@ -137,7 +137,7 @@
     {
       "name": "route_x402",
       "title": "Consolidated capability gateway router",
-      "description": "Single consolidated gateway (`POST /v1/route`) routing to active commodity and plumbing capabilities via explicit `capability` enum with fail-closed circuit-breaker checks and QA floor enforcement. Includes 100 free calls per month on Bearer `x402f_` or `x402s_` keys, rolling over to $0.01-$0.02 atomic micro-USD pricing on call #101. Retired targets return HTTP 410 Gone ($0.00 charged).",
+      "description": "Single consolidated gateway (`POST /v1/route`) routing 47 active capabilities via explicit `capability` enum — including pre-flight payment guard & security scan (`payment_guard`, `preflight_402`: endpoint liveness, PAYMENT-REQUIRED quote sanity, recipient, network, asset & spend-cap policy verdict), token verdict, honeypot, rug & exploit detection (`token_risk`, `rug_radar`, `solana_token_risk`), verify & wallet attestation (`wallet_attest`), `crypto_news`, `company_filings`, and `web_search` (also available directly on `POST /api/intel402` tiered $0.003 guard / $0.02 single / $0.05 pretrade & 10-token exploit batch; $0 on degraded). Includes 100 free calls per month on Bearer `x402f_` or `x402s_` keys, rolling over to $0.01-$0.02 atomic micro-USD pricing on call #101. Retired targets return HTTP 410 Gone ($0.00 charged).",
       "endpoint": "/v1/route",
       "price": "free",
       "paid": false,
@@ -478,8 +478,8 @@
         "x402",
         "stripe_mpp"
       ],
-      "title": "Intel402 news, macro, filings and RPC intelligence",
-      "description": "Paid from call 1 ($0.02/call, no free quota): news, macro (news-derived), SEC filings, RPC consensus and bundles with is_paid_call telemetry.",
+      "title": "Intel402 news, crypto, exploit verdicts, guard pre-flight and RPC intelligence",
+      "description": "Paid from call 1, no free quota. $0.02/call: news, macro, filings, RPC, crypto sentiment, exploit verdict. Guard pre-flight $0.003. Pretrade or 10-token exploit batch $0.05.",
       "mcp_tools": [],
       "parameters": {
         "mode": {

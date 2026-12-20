@@ -19,9 +19,29 @@
   },
   "/api/intel402": {
     "ok": true,
-    "mode": "news",
-    "price_usd": "0.02",
-    "amount_atomic": "20000"
+    "tiers": {
+      "guard_or_preflight": {
+        "price_usd": "0.003",
+        "amount_atomic": "3000",
+        "bundled_in_exploit": "0.00"
+      },
+      "single_news_macro_filings_rpc_crypto_exploit_bundle": {
+        "price_usd": "0.02",
+        "amount_atomic": "20000"
+      },
+      "pretrade_or_exploit_batch_up_to_10": {
+        "price_usd": "0.05",
+        "amount_atomic": "50000",
+        "min_evaluated_ratio": 0.8
+      }
+    },
+    "degraded_or_unknown_charge_usd": "0.00",
+    "headers": [
+      "X-Intel-Cache",
+      "X-Intel-Freshness",
+      "X-Intel-Latency-Ms",
+      "X-x402-Proof"
+    ]
   },
   "/api/demand402": {
     "ok": true,
