@@ -2,7 +2,7 @@
 
 [![x402 Conformance](https://apix402data.com/badge/apix402data.com.svg)](https://apix402data.com/report?url=https://apix402data.com)
 
-**Multi-Ecosystem Autonomous HTTP 402 & Streamable HTTP MCP Backbone for Claude, OpenAI, Google Gemini, AWS, Cursor, Windsurf, and Cline** — connecting directly to **`https://apix402data.com`** (`245,000+` auto-indexed endpoints, `142,000+` dead/threat routes evicted, `9` public paid HTTP 402 resources inside the **6 locked `*402` doors** & `/v1/intel/*`, `47` routed capabilities via `POST /v1/route`, `7` MCP tools, and hardened **`X-x402-Proof`** Ed25519 RFC 7515 JWS receipts with **90-day Parquet retention**).
+**Multi-Ecosystem Autonomous HTTP 402 & Streamable HTTP MCP Backbone for Claude, OpenAI, Google Gemini, AWS, Cursor, Windsurf, and Cline** — connecting directly to **`https://apix402data.com`** (`245,000+` auto-indexed endpoints, `142,000+` dead/threat routes evicted, `9` public paid HTTP 402 resources inside the **6 locked `*402` doors** & `/v1/intel/*`, `47` routed capabilities via `POST /v1/route`, `7` MCP tools, and hardened **`X-x402-Proof`** Ed25519 RFC 7515 JWS receipts with **full signed receipts retained for 90 days**).
 
 - **Tiered `intel402` Pre-Trade, Security Guard & Crypto Sentiment Engine (`$0.003` / `$0.02` / `$0.05`, `$0` Degraded SLA, No Free Tier):**
   - **`guard` (`preflight` alias — `$0.003`, free inside paid live `exploit`):** Fail-closed Pre-Flight Payment Guard, Security Scan & Governance (`SAFE` / `CAUTION` / `UNSAFE` / `DEAD` / `UNKNOWN`) covering endpoint liveness/zombie detection, `PAYMENT-REQUIRED` quote sanity, recipient/network/asset rules, spend-cap governance headers, and `exact`-scheme domain-bound signature hygiene.
@@ -10,7 +10,7 @@
   - **`crypto` (`$0.02`) & `pretrade` (`$0.05`):** 3–4 min refreshed crypto news sentiment/tickers/bullish ratio, lightweight `bundle` (`$0.02` `news`+`rpc`+`crypto`+`filings`), and `pretrade` (`$0.05` `exploit`+`rpc`+`crypto`+optional `filings`/`guard_url`).
   - **Zero-Charge Degraded Rule & Live SLA (`/live` & `/live-stats`):** Any `5xx`, timed-out, stale, `degraded`/`UNKNOWN` call, or `<80%` (`<8/10`) evaluated batch costs **`$0`**, with live rolling SLA telemetry at https://apix402data.com/live & https://apix402data.com/live-stats and `X-Intel-Cache`, `X-Intel-Freshness`, `X-Intel-Latency-Ms` headers on every response.
 - **Hardened `x402proof` (`X-x402-Proof`) + 90-Day Retention & 7-Day Session Pass TTL:**
-  - `proof_of_payment` now binds server-verified CAIP-2 `chain` and token `asset` alongside `rail`, `amount_atomic`, `payment_ref`, and `payer` (header `EdDSA` / `kid: x402pilot-ed25519-v1`, `proof_of_sale`, and `proof_of_data` unchanged; older receipts still verify), backed by **90-day** ZSTD Parquet digest retention.
+  - `proof_of_payment` now binds server-verified CAIP-2 `chain` and token `asset` alongside `rail`, `amount_atomic`, `payment_ref`, and `payer` (header `EdDSA` / `kid: x402pilot-ed25519-v1`, `proof_of_sale`, and `proof_of_data` unchanged; older receipts still verify); **full signed receipts are retained for 90 days**.
   - Prepaid `x402s_` Session Passes opened via `/api/agent/session-open` now default to **7 days (`ttl_minutes = 10080`, range `5–43200` / up to 30 days)** instead of 1 hour.
 
 ### Live Discovery, SLA & Verification Endpoints
@@ -141,7 +141,7 @@ Header (`EdDSA` / `kid: x402pilot-ed25519-v1`), `proof_of_sale`, and `proof_of_d
 }
 ```
 
-- **90-Day Archive Retention:** Compact stateless receipt digests (never response bodies or private keys) are retained for **90 days** in rotated ZSTD Parquet archives with SHA-256 sidecar manifests.
+- **90-Day Receipt Retention:** Full signed receipts are retained for **90 days**.
 - **Session Pass TTL (`x402s_`):** Prepaid session passes minted via `/api/agent/session-open` (`$1.00–$500.00`) default to **7 days (`ttl_minutes = 10080`)** (configurable `5–43200` minutes / up to 30 days; 30-day passes also available via Card / Apple Pay at `https://apix402data.com/pay`).
 
 ```python

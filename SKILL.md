@@ -32,5 +32,5 @@ Connect via Streamable HTTP MCP at `https://apix402data.com/mcp` (`npx -y apix40
     "payer": "<wallet>"
   }
   ```
-- **90-Day Digest Retention:** Compact stateless receipt digests are archived for **90 days** in rotated ZSTD Parquet + SHA-256 sidecar manifests.
+- **90-Day Receipt Retention:** Full signed receipts are retained for **90 days**.
 - **Session Pass TTL (`x402s_`):** `/api/agent/session-open` defaults to **7 days (`ttl_minutes = 10080`)** (range `5–43200` minutes / up to 30 days, updated from 1 hour).
