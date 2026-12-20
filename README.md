@@ -1,4 +1,4 @@
-# apix402data-mcp (`v6.1.4`)
+# apix402data-mcp (`v6.1.5`)
 
 [![x402 Conformance](https://apix402data.com/badge/apix402data.com.svg)](https://apix402data.com/report?url=https://apix402data.com)
 
@@ -15,6 +15,7 @@
 
 ### Live Discovery, SLA & Verification Endpoints
 - **Website, Live SLA & Proof Spec:** https://apix402data.com · https://apix402data.com/live · https://apix402data.com/live-stats · https://apix402data.com/x402proof
+- **Open Standard Specification (`X-x402-Proof`, `Assure402` Zero-Burn & Split-Latency RFC):** [`specs/x402-proof-of-data-and-assurance.md`](./specs/x402-proof-of-data-and-assurance.md)
 - **Streamable HTTP MCP (7 Tools):** `https://apix402data.com/mcp`
 - **OpenAPI 3.1 Spec (16 Public Paths):** https://apix402data.com/openapi.json
 - **OpenAI Actions Spec (`BearerAuth`):** https://apix402data.com/openapi-gpt.json
@@ -176,7 +177,7 @@ assert claims["proof_of_data"]["payload_sha256"] == hashlib.sha256(resp.content)
 [![x402 Conformance](https://apix402data.com/badge/<domain>.svg)](https://apix402data.com/report?url=https://<domain>)
 ```
 ```yaml
-- uses: CoachyBit/apix402data-mcp@v6.1.4
+- uses: CoachyBit/apix402data-mcp@v6.1.5
   with:
     url: https://<domain>/<your-x402-or-mcp-endpoint>
 ```
