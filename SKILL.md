@@ -1,6 +1,6 @@
 ---
 name: apix402data
-description: Connect to apix402data.com (v6.1.3) over Streamable HTTP MCP (https://apix402data.com/mcp, 7 MCP tools) or HTTP 402 REST (6 locked *402 doors including tiered intel402 guard/preflight $0.003, crypto/exploit/news/filings/rpc $0.02, pretrade & 2-10 token exploit batch $0.05 with >=80%/$0 degraded SLA + 47 routed capabilities via POST /v1/route + CAIP-2 chain/asset X-x402-Proof Ed25519 JWS receipts with 90-day retention & 7-day Session Pass TTL).
+description: Connect to apix402data.com (v6.1.4) over Streamable HTTP MCP (https://apix402data.com/mcp, 7 MCP tools) or HTTP 402 REST (6 locked *402 doors including tiered intel402 guard/preflight $0.003, crypto/exploit/news/filings/rpc $0.02, pretrade & 2-10 token exploit batch $0.05 with >=80%/$0 degraded SLA + 47 routed capabilities via POST /v1/route + CAIP-2 chain/asset X-x402-Proof Ed25519 JWS receipts with 90-day retention & 7-day Session Pass TTL).
 ---
 
 # apix402data.com — Multi-Ecosystem HTTP 402 & MCP Skill Guide (`v6.1.3`)
@@ -16,7 +16,7 @@ Connect via Streamable HTTP MCP at `https://apix402data.com/mcp` (`npx -y apix40
    - **Single calls — `$0.02` (`"20000"`):** `news`, `macro`, `filings` (sub-ms 60s SEC accession-delta), `rpc`, `crypto` (3–4 min crypto news sentiment, tickers & bullish ratio), single-token `exploit` (`SAFE` / `CAUTION` / `HIGH_RISK` / `HONEYPOT_OR_RUG`, `risk_score`, `red_flag_tags`, `signals[]`, optional `compact: true`), and light `bundle` (`news`+`rpc`+`crypto`+`filings`).
    - **`pretrade` (`exploit` + `rpc` + `crypto`, optional `filings` & `guard_url`) & Batch `exploit` (`params.tokens`, 2–10 tokens; 11+ rejected `400`) — `$0.05` (`"50000"`):** Batch settles **only if `>=80%` (8+ of 10) evaluate**; otherwise returns `degraded` at **`$0`**.
    - **SLA & Telemetry:** Response headers `X-Intel-Cache`, `X-Intel-Freshness`, `X-Intel-Latency-Ms`; live SLA telemetry at `https://apix402data.com/live` & `https://apix402data.com/live-stats`.
-5. **`demand402`** (`GET /api/demand402`) — **`$0.10` paid-only** (`"100000"`). Market gaps, pricing benchmarks, and 402 friction hotspots (`market=` isolated).
+5. **`demand402`** (`GET /api/demand402`) — **`$0.10` paid-only** (`"100000"`). Market gaps, pricing benchmarks, and 402 friction hotspots (`market=` isolated). **Empty `demand402` result sets are `$0`** under `Assure402` zero-burn protection (extending `$0` coverage beyond upstream failures and degraded responses).
 6. **`census402`** (`GET /api/census402`, alias `GET /api/census`) — **`$0.25` summary** (`"250000"`); `?scope=full` **`$1.00`** (`"1000000"`, `Cache-Control: no-store`, no pass discount).
 
 ## 2. `x402proof` Hardened Receipts (`chain`/`asset` + 90-Day Retention) & Session Pass TTL

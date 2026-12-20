@@ -1,6 +1,6 @@
 {
   "name": "apix402data",
-  "version": "6.1.3",
+  "version": "6.1.4",
   "description": "Autonomous auto-discovery across 245,000+ x402 & MCP APIs. Tiered intel402 ($0.003 guard, $0.02 crypto/exploit, $0.05 batch/pretrade; $0 degraded), CAIP-2 chain/asset X-x402-Proof Ed25519 JWS (90d retention) & 7-day Session Passes.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {

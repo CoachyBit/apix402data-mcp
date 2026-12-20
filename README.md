@@ -1,4 +1,4 @@
-# apix402data-mcp (`v6.1.3`)
+# apix402data-mcp (`v6.1.4`)
 
 [![x402 Conformance](https://apix402data.com/badge/apix402data.com.svg)](https://apix402data.com/report?url=https://apix402data.com)
 
@@ -8,7 +8,7 @@
   - **`guard` (`preflight` alias — `$0.003`, free inside paid live `exploit`):** Fail-closed Pre-Flight Payment Guard, Security Scan & Governance (`SAFE` / `CAUTION` / `UNSAFE` / `DEAD` / `UNKNOWN`) covering endpoint liveness/zombie detection, `PAYMENT-REQUIRED` quote sanity, recipient/network/asset rules, spend-cap governance headers, and `exact`-scheme domain-bound signature hygiene.
   - **`exploit` (`$0.02` single / `compact`; `$0.05` 2–10 token batch with `>=80%` evaluation rule):** Machine-first AI Token & Contract Verdict (`SAFE` / `CAUTION` / `HIGH_RISK` / `HONEYPOT_OR_RUG`), `risk_score`, `red_flag_tags`, and `signals[]` (AI can only **raise** risk, never lower it; unknown/timed-out legs cap at `CAUTION`; 11+ tokens rejected `400`).
   - **`crypto` (`$0.02`) & `pretrade` (`$0.05`):** 3–4 min refreshed crypto news sentiment/tickers/bullish ratio, lightweight `bundle` (`$0.02` `news`+`rpc`+`crypto`+`filings`), and `pretrade` (`$0.05` `exploit`+`rpc`+`crypto`+optional `filings`/`guard_url`).
-  - **Zero-Charge Degraded Rule & Live SLA (`/live` & `/live-stats`):** Any `5xx`, timed-out, stale, `degraded`/`UNKNOWN` call, or `<80%` (`<8/10`) evaluated batch costs **`$0`**, with live rolling SLA telemetry at https://apix402data.com/live & https://apix402data.com/live-stats and `X-Intel-Cache`, `X-Intel-Freshness`, `X-Intel-Latency-Ms` headers on every response.
+  - **`Assure402` Zero-Burn Rule (`$0` Degraded & `$0` Empty `demand402`) + Live SLA (`/live` & `/live-stats`):** Under `Assure402` zero-burn protection, **empty `demand402` result sets are `$0`**, alongside any upstream `5xx` failure, timeout, stale, `degraded`/`UNKNOWN` response, or `<80%` (`<8/10`) evaluated `exploit` batch — with live rolling SLA & split-latency telemetry at https://apix402data.com/live & https://apix402data.com/live-stats and `X-Intel-Cache`, `X-Intel-Freshness`, `X-Intel-Latency-Ms` headers.
 - **Hardened `x402proof` (`X-x402-Proof`) + 90-Day Retention & 7-Day Session Pass TTL:**
   - `proof_of_payment` now binds server-verified CAIP-2 `chain` and token `asset` alongside `rail`, `amount_atomic`, `payment_ref`, and `payer` (header `EdDSA` / `kid: x402pilot-ed25519-v1`, `proof_of_sale`, and `proof_of_data` unchanged; older receipts still verify); **full signed receipts are retained for 90 days**.
   - Prepaid `x402s_` Session Passes opened via `/api/agent/session-open` now default to **7 days (`ttl_minutes = 10080`, range `5–43200` / up to 30 days)** instead of 1 hour.
@@ -68,7 +68,7 @@ All previously indexed paths (`/api/x402pilot`, `/api/gate402`, `/api/census`) r
 | 2 | **`gateway402`** | `POST /api/gateway402` (`/api/gate402`) | **100/mo free**, then HTTP `402` | **`$0.005`** (`"5000"`) overflow | Multi-rail HTTP 402 wire & settlement layer (`quote`, `verify`, `guard` with `max_budget_usd`, `settle`, `receipt`). |
 | 3 | **`verify402`** | `POST /api/verify402` | **100/mo free**, then HTTP `402` | **`$0.005`** (`"5000"`) overflow | Pre-spend conformance, EVM/Solana token risk, Ed25519 attestation, and audit bundles (`token_risk`, `attest`, `endpoint_conformance`, `audit_bundle`). |
 | 4 | **`intel402`** | `POST /api/intel402` | Paid from call #1 (`no-store`, **`$0` on degraded/stale/5xx**) | **`$0.003`** (`"3000"`) `guard` · **`$0.02`** (`"20000"`) single · **`$0.05`** (`"50000"`) `pretrade`/batch | Pre-flight payment `guard` (`preflight`), `crypto` news sentiment, AI token/contract `exploit` verdict (single, `compact`, 2–10 token batch `>=80%` rule), `news`, `macro`, sub-ms SEC `filings`, `rpc`, `bundle` (`$0.02`), and `pretrade` (`$0.05`). |
-| 5 | **`demand402`** | `GET /api/demand402` | Paid from call #1 (`no-store`) | **`$0.10`** (`"100000"`) | Market-gap intelligence, pricing benchmarks, and 402 friction hotspots (`market=` isolated; `gaps`, `pricing_benchmarks`, `friction_hotspots`, `export`). |
+| 5 | **`demand402`** | `GET /api/demand402` | Paid from call #1 (`no-store`, **`$0` on empty result sets**) | **`$0.10`** (`"100000"`) | Market-gap intelligence, pricing benchmarks, and 402 friction hotspots (`market=` isolated; `gaps`, `pricing_benchmarks`, `friction_hotspots`, `export`). **Empty `demand402` result sets are `$0`** under `Assure402` zero-burn protection. |
 | 6 | **`census402`** | `GET /api/census402` (`/api/census`) | Paid from call #1 (`no-store`, no pass discount) | **`$0.25`** (`"250000"`) summary · **`$1.00`** (`"1000000"`) `?scope=full` | Direct inline JSON pull of the SHA-256 verified ZSTD Parquet dataset binned by latency, uptime, price band, and capability. |
 
 ---
@@ -80,7 +80,7 @@ All previously indexed paths (`/api/x402pilot`, `/api/gate402`, `/api/census`) r
 - **`pretrade` & Batch `exploit` — `$0.05` (`"50000"` atomic USDC):**
   - `pretrade`: `exploit` verdict + `rpc` + `crypto` (+ optional `filings` via `ticker` and free `guard` via `guard_url`).
   - Batch `exploit` (`params.tokens`, 2–10 tokens; 11+ rejected `400`): Settled **only if `>=80%` (8+ of 10) evaluate**; otherwise returns `degraded` at **`$0`**.
-- **Degraded / Stale / `5xx` Rule:** Always **`$0`** charged.
+- **`Assure402` Zero-Burn Rule (`$0` Degraded / `5xx` & `$0` Empty `demand402`):** Upstream `5xx` failures, timeouts, stale/`degraded`/`UNKNOWN` responses, and **empty `demand402` result sets** are always **`$0`** charged.
 - **SLA & Response Headers:** `X-Intel-Cache`, `X-Intel-Freshness`, `X-Intel-Latency-Ms`; rolling uptime & cached/live p50/p95 telemetry at `https://apix402data.com/live` and `https://apix402data.com/live-stats`.
 
 ```bash
@@ -176,7 +176,7 @@ assert claims["proof_of_data"]["payload_sha256"] == hashlib.sha256(resp.content)
 [![x402 Conformance](https://apix402data.com/badge/<domain>.svg)](https://apix402data.com/report?url=https://<domain>)
 ```
 ```yaml
-- uses: CoachyBit/apix402data-mcp@v6.1.3
+- uses: CoachyBit/apix402data-mcp@v6.1.4
   with:
     url: https://<domain>/<your-x402-or-mcp-endpoint>
 ```
