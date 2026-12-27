@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Claims of X-x402-Proof (JWS typ x402-receipt+jwt)",
+  "type": "object",
+  "required": ["iss", "iat", "proof_of_payment", "proof_of_sale", "proof_of_data"],
+  "properties": {
+    "iss": {"type": "string", "format": "uri"},
+    "iat": {"type": "integer"},
+    "proof_of_payment": {
+      "type": "object",
+      "required": ["rail", "amount_atomic", "payment_ref"],
+      "properties": {
+        "rail": {"type": "string"},
+        "chain": {"type": ["string", "null"], "description": "CAIP-2, or offchain:<ledger>"},
+        "asset": {"type": ["string", "null"]},
+        "amount_atomic": {"type": "string", "pattern": "^(0|[1-9][0-9]*)$"},
+        "payment_ref": {"type": "string"},
+        "payer": {"type": ["string", "null"], "description": "Only in receipts from before 2026-12-25"}
+      }
+    },
+    "proof_of_sale": {
+      "type": "object",
+      "required": ["order_id", "resource", "price_usd", "settled_at"],
+      "properties": {
+        "order_id": {"type": "string"},
+        "resource": {"type": "string"},
+        "scope": {"type": ["string", "null"]},
+        "price_usd": {"type": "number", "minimum": 0},
+        "settled_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "proof_of_data": {
+      "type": "object",
+      "required": ["payload_sha256"],
+      "properties": {
+        "payload_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Checked by the buyer against the answer it got"},
+        "source_scraped_at": {"type": ["string", "null"], "description": "Said by the issuer; no buyer can check it"},
+        "source_age_seconds": {"type": ["integer", "null"], "description": "Said by the issuer; no buyer can check it"},
+        "latest_accession": {"type": ["string", "null"]},
+        "snapshot_sha256": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

@@ -2,8 +2,7 @@
   "schema_version": "v2",
   "name": "x402-data-api",
   "description": "apix402data.com Backbone: x402 API for autonomous AI agents. 9 paid routes (3 /v1 market intelligence routes plus the 6 /api doors: pilot, gate and verify with 100 free calls per month then $0.005; intel402, demand402 and census paid-only) and 7 MCP tools (3 paid + 4 free) at https://apix402data.com/mcp. Consolidated capability routing via POST /v1/route includes 100 free calls per month on Bearer x402f_ or x402s_ keys.",
-  "version": "6.1.3",
-  "generated_from": "route_manifest.py",
+  "version": "6.1.6",
   "base_url": "https://apix402data.com",
   "mcp_endpoint": "https://apix402data.com/mcp",
   "payment": {
@@ -50,7 +49,7 @@
     "mcp_paid": 3,
     "mcp_free": 4,
     "free_check": 0,
-    "gone_410": 63
+    "gone_410": 66
   },
   "tools": [
     {
@@ -130,6 +129,15 @@
             "type": "integer",
             "default": 100,
             "description": "Maximum catalog items to return (1-500)."
+          },
+          "view": {
+            "type": "string",
+            "enum": [
+              "catalog",
+              "reliability"
+            ],
+            "default": "catalog",
+            "description": "'reliability' returns totals with sample sizes instead of endpoints: response times, calls not charged, seller uptime, wallet changes."
           }
         }
       }
@@ -137,7 +145,7 @@
     {
       "name": "route_x402",
       "title": "Consolidated capability gateway router",
-      "description": "Single consolidated gateway (`POST /v1/route`) routing 47 active capabilities via explicit `capability` enum \u2014 including pre-flight payment guard & security scan (`payment_guard`, `preflight_402`: endpoint liveness, PAYMENT-REQUIRED quote sanity, recipient, network, asset & spend-cap policy verdict), token verdict, honeypot, rug & exploit detection (`token_risk`, `rug_radar`, `solana_token_risk`), verify & wallet attestation (`wallet_attest`), `crypto_news`, `company_filings`, and `web_search` (also available directly on `POST /api/intel402` tiered $0.003 guard / $0.02 single / $0.05 pretrade & 10-token exploit batch; $0 on degraded). Includes 100 free calls per month on Bearer `x402f_` or `x402s_` keys, rolling over to $0.01-$0.02 atomic micro-USD pricing on call #101. Retired targets return HTTP 410 Gone ($0.00 charged).",
+      "description": "Single consolidated gateway (`POST /v1/route`) routing 47 active capabilities via explicit `capability` enum — including pre-flight payment guard & security scan (`payment_guard`, `preflight_402`: endpoint liveness, PAYMENT-REQUIRED quote sanity, recipient, network, asset & spend-cap policy verdict), token verdict, honeypot, rug & exploit detection (`token_risk`, `rug_radar`, `solana_token_risk`), verify & wallet attestation (`wallet_attest`), `crypto_news`, `company_filings`, and `web_search` (also available directly on `POST /api/intel402`, and the guard on `POST /api/x402pilot` mode `intel`, tiered $0.003 guard / $0.02 single / $0.05 pretrade & 10-token exploit batch; $0 on degraded). Includes 100 free calls per month on Bearer `x402f_` or `x402s_` keys, rolling over to $0.01-$0.02 (a large or batched request up to $0.40; on a prepaid pass flow_dag and execute_clearinghouse cost what they run) atomic micro-USD pricing on call #101 (not for company_filings, news_feed, rpc_consensus and solana_priority_fee: paid from call #1). Retired targets return HTTP 410 Gone ($0.00 charged).",
       "endpoint": "/v1/route",
       "price": "free",
       "paid": false,
@@ -175,6 +183,7 @@
               "solana_tx_decode",
               "solana_wallet_holdings",
               "solana_token_risk",
+              "polymarket_markets",
               "whale_flows",
               "package_audit",
               "domain_health",
@@ -203,8 +212,7 @@
           },
           "max_price_usd": {
             "type": "number",
-            "default": 0.05,
-            "description": "Maximum acceptable USD price ceiling."
+            "description": "The most this call may cost, in USD. When you send it, a dearer call is refused and costs $0. Left out, 0.05 only picks a tool where no capability is named."
           },
           "min_qa_score": {
             "type": "integer",
@@ -225,7 +233,7 @@
     {
       "name": "subscribe",
       "title": "Subscribe to webhook events (Free)",
-      "description": "Create or reactivate an idempotent webhook subscription (`status = 'active'`) for endpoint health alerts, grade drops, or real-time topic events. Calling `subscribe` twice with the same webhook_url and topic safely returns your existing active subscription without duplicating rows.",
+      "description": "Create or reactivate an idempotent webhook subscription (`status = 'active'`) for endpoint health alerts, grade drops, or topic events. Delivery is not active yet: we store the subscription and send no events at this time. Calling `subscribe` twice with the same webhook_url and topic safely returns your existing active subscription without duplicating rows.",
       "endpoint": "/v1/subscribe",
       "price": "free",
       "paid": false,
@@ -235,7 +243,7 @@
         "properties": {
           "webhook_url": {
             "type": "string",
-            "description": "HTTPS webhook URL to receive HMAC-SHA256 signed event notifications."
+            "description": "HTTPS webhook URL for HMAC-SHA256 signed event notifications."
           },
           "topic": {
             "type": "string",
@@ -290,7 +298,11 @@
           },
           "webhook_url": {
             "type": "string",
-            "description": "Alternative: unsubscribe all active subscriptions matching this HTTPS webhook URL."
+            "description": "Alternative: unsubscribe all your active subscriptions with this HTTPS webhook URL; send webhook_secret with it."
+          },
+          "webhook_secret": {
+            "type": "string",
+            "description": "With webhook_url: the webhook_hmac_secret (`whsec_...`) you got when you subscribed."
           },
           "topic": {
             "type": "string",
@@ -314,11 +326,17 @@
         "stripe_mpp"
       ],
       "title": "Clean buyer demand heatmap and unmet demand board",
-      "description": "Clean non-synthetic x402 buyer demand heatmap, category revenue share, top settled endpoints, and unmet builder demand board ($0.10/call; excluded from free tier).",
+      "description": "What x402 buyers use and pay for on apix402data.com: calls, revenue and latency by category, top 25 endpoints, searches nobody serves yet. Real calls only, no probes or bots. Useful for deciding what to build or sell. $0.10/call from call 1, no free calls.",
       "mcp_tools": [
         "intel_demand"
       ],
-      "parameters": {},
+      "parameters": {
+        "max_age_seconds": {
+          "type": "integer",
+          "description": "Optional freshness limit in seconds. If the data is older, the call costs $0 (refund_reason stale_data; counts toward the daily free cap). Never raises the price.",
+          "required": false
+        }
+      },
       "example_request": {},
       "output_keys": []
     },
@@ -335,11 +353,17 @@
         "stripe_mpp"
       ],
       "title": "Clean latency, uptime and atomic price benchmarks",
-      "description": "Clean non-synthetic x402 endpoint latency, uptime, and integer atomic price benchmarks across active supply and verified ZSTD Parquet partitions ($0.10/call; excluded from free tier).",
+      "description": "Latency (average, lowest, highest), list price and call count of the 40 most used x402 endpoints on apix402data.com. Real calls only, no probes or bots. Useful for comparing speed and setting prices. $0.10/call from call 1, no free calls.",
       "mcp_tools": [
         "intel_benchmarks"
       ],
-      "parameters": {},
+      "parameters": {
+        "max_age_seconds": {
+          "type": "integer",
+          "description": "Optional freshness limit in seconds. If the data is older, the call costs $0 (refund_reason stale_data; counts toward the daily free cap). Never raises the price.",
+          "required": false
+        }
+      },
       "example_request": {},
       "output_keys": []
     },
@@ -360,7 +384,13 @@
       "mcp_tools": [
         "intel_sellers"
       ],
-      "parameters": {},
+      "parameters": {
+        "max_age_seconds": {
+          "type": "integer",
+          "description": "Optional freshness limit in seconds. If the data is older, the call costs $0 (refund_reason stale_data; counts toward the daily free cap). Never raises the price.",
+          "required": false
+        }
+      },
       "example_request": {},
       "output_keys": []
     },
@@ -376,9 +406,14 @@
         "x402"
       ],
       "title": "x402 Pilot discover, rank, route and execute",
-      "description": "Free Highway (100 calls/month): discover, rank, route and execute across x402 rails; $0.005/call USDC overflow from call 101.",
+      "description": "Free Highway (100 calls/month): discover, rank, route and execute across x402 rails; $0.005/call USDC overflow from call 101. Mode intel (payment pre-flight guard): $0.003, paid from call 1.",
       "mcp_tools": [],
       "parameters": {
+        "simulate": {
+          "type": "boolean",
+          "description": "Dry run of mode route or execute (also as params.simulate): the seller Pilot would choose, its live price, wallet check, expected input and reliability history; of mode intel: what the check costs and whether your pass allows it. Nothing is paid, run or sent on. 20 a day per caller at $0, apart from the free calls.",
+          "required": false
+        },
         "mode": {
           "type": "string",
           "description": "",
@@ -472,14 +507,14 @@
         "POST"
       ],
       "layer": "api_surface",
-      "price": "$0.02",
-      "price_atomic_usdc": "20000",
+      "price": "$0.05",
+      "price_atomic_usdc": "50000",
       "payment_rails": [
         "x402",
         "stripe_mpp"
       ],
       "title": "Intel402 news, crypto, exploit verdicts, guard pre-flight and RPC intelligence",
-      "description": "Paid from call 1, no free quota. $0.02/call: news, macro, filings, RPC, crypto sentiment, exploit verdict. Guard pre-flight $0.003. Pretrade or 10-token exploit batch $0.05.",
+      "description": "Paid from call 1, no free quota. Tiered by mode: guard/preflight $0.003; news, macro, filings, rpc, crypto, exploit or bundle $0.02; pretrade or 10-token exploit batch $0.05. $0 if degraded, UNKNOWN or empty.",
       "mcp_tools": [],
       "parameters": {
         "mode": {
@@ -491,6 +526,11 @@
           "type": "object",
           "description": "",
           "required": false
+        },
+        "max_age_seconds": {
+          "type": "integer",
+          "description": "Optional freshness limit in seconds. If the data is older, the call costs $0 (refund_reason stale_data; counts toward the daily free cap). Never raises the price.",
+          "required": false
         }
       },
       "example_request": {
@@ -500,7 +540,57 @@
           "limit": 5
         }
       },
-      "output_keys": []
+      "output_keys": [],
+      "pricing": "dynamic",
+      "price_min": "$0.003",
+      "price_max": "$0.05",
+      "price_tiers": [
+        {
+          "tier": "guard",
+          "modes": [
+            "guard",
+            "preflight"
+          ],
+          "price_usd": "$0.003",
+          "amount_atomic": "3000"
+        },
+        {
+          "tier": "single",
+          "modes": [
+            "news",
+            "macro",
+            "filings",
+            "rpc",
+            "crypto",
+            "exploit",
+            "bundle"
+          ],
+          "price_usd": "$0.02",
+          "amount_atomic": "20000"
+        },
+        {
+          "tier": "pretrade",
+          "modes": [
+            "pretrade"
+          ],
+          "price_usd": "$0.05",
+          "amount_atomic": "50000"
+        },
+        {
+          "tier": "batch",
+          "modes": [
+            "exploit with params.tokens (2-10)"
+          ],
+          "price_usd": "$0.05",
+          "amount_atomic": "50000"
+        },
+        {
+          "tier": "zero",
+          "when": "empty, degraded/UNKNOWN, stale or off-schema result, or a guard that says UNSAFE or DEAD (refund_reason, see /refund-policy)",
+          "price_usd": "$0.00",
+          "amount_atomic": "0"
+        }
+      ]
     },
     {
       "endpoint": "/api/demand402",
@@ -515,7 +605,7 @@
         "stripe_mpp"
       ],
       "title": "Demand402 gaps, pricing benchmarks and 402 friction hotspots",
-      "description": "Paid from call 1 ($0.10/call): unmet demand clusters, clean paid pricing benchmarks and 402 abandonment bins isolated by market (unclassified fallback).",
+      "description": "x402 market data from apix402data.com. mode gaps (default): searches nobody serves yet; pricing_benchmarks: average price paid and latency; friction_hotspots: where callers leave after a 402; export: all, JSON or CSV. $0.10/call from call 1, $0 if empty.",
       "mcp_tools": [],
       "parameters": {
         "mode": {
@@ -537,11 +627,15 @@
           "type": "integer",
           "description": "",
           "required": false
+        },
+        "max_age_seconds": {
+          "type": "integer",
+          "description": "Optional freshness limit in seconds. If the data is older, the call costs $0 (refund_reason stale_data; counts toward the daily free cap). Never raises the price.",
+          "required": false
         }
       },
       "example_request": {
-        "mode": "gaps",
-        "market": "data"
+        "mode": "pricing_benchmarks"
       },
       "output_keys": []
     },
@@ -551,14 +645,14 @@
         "GET"
       ],
       "layer": "api_surface",
-      "price": "$0.25",
-      "price_atomic_usdc": "250000",
+      "price": "$1.00",
+      "price_atomic_usdc": "1000000",
       "payment_rails": [
         "x402",
         "stripe_mpp"
       ],
       "title": "Census summary ($0.25) or full snapshot ($1.00), direct 402 pull",
-      "description": "Paid direct HTTP 402 pull, inline JSON, no-store. Summary (default) $0.25: counts, market breakdown, top 5 binned rows and schema. Full snapshot (scope=full) $1.00.",
+      "description": "Daily census of the x402 endpoints that apix402data.com indexes. Summary (default) $0.25: endpoint totals per market and the top 5 groups. Full snapshot (scope=full) $1.00: every latency, uptime, price and market group. $0 if empty.",
       "mcp_tools": [],
       "parameters": {
         "scope": {
@@ -585,12 +679,40 @@
           "type": "integer",
           "description": "",
           "required": false
+        },
+        "max_age_seconds": {
+          "type": "integer",
+          "description": "Optional freshness limit in seconds. If the data is older, the call costs $0 (refund_reason stale_data; counts toward the daily free cap). Never raises the price.",
+          "required": false
         }
       },
       "example_request": {
-        "market": "data"
+        "scope": "summary"
       },
-      "output_keys": []
+      "output_keys": [],
+      "pricing": "dynamic",
+      "price_min": "$0.25",
+      "price_max": "$1.00",
+      "price_tiers": [
+        {
+          "tier": "summary",
+          "when": "default or scope=summary",
+          "price_usd": "$0.25",
+          "amount_atomic": "250000"
+        },
+        {
+          "tier": "full",
+          "when": "scope=full or full=1",
+          "price_usd": "$1.00",
+          "amount_atomic": "1000000"
+        },
+        {
+          "tier": "zero",
+          "when": "empty, degraded, stale or off-schema result (refund_reason, see /refund-policy)",
+          "price_usd": "$0.00",
+          "amount_atomic": "0"
+        }
+      ]
     }
   ],
   "paid_aliases": [],

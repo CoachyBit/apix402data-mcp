@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fields of an answer that was not charged",
+  "type": "object",
+  "required": ["refund_reason"],
+  "properties": {
+    "refund_reason": {
+      "type": "string",
+      "description": "empty_result: nothing found. degraded_upstream: a source failed or timed out. stale_data: older than the limit of the door or of the buyer. schema_mismatch: the answer does not fit the published schema. unsafe_quote: a check before payment says do not pay. Treat a value that you do not know as: not charged, reason unknown.",
+      "examples": ["empty_result", "degraded_upstream", "stale_data", "schema_mismatch", "unsafe_quote"]
+    }
+  }
+}

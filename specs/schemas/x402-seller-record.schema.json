@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Claims of a statement about a seller (JWS typ x402-seller-record+jwt)",
+  "type": "object",
+  "required": [
+    "iss",
+    "iat",
+    "at",
+    "seller",
+    "seq",
+    "prev_sha256",
+    "window_days",
+    "standing",
+    "blocked_now",
+    "our_checks",
+    "paid_calls_through_us"
+  ],
+  "properties": {
+    "iss": {
+      "type": "string",
+      "format": "uri"
+    },
+    "iat": {
+      "type": "integer"
+    },
+    "at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "seller": {
+      "type": "string",
+      "description": "Scheme, host and path as we list it. Never the query"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Goes up by one for each statement about this seller"
+    },
+    "prev_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "SHA-256 of the compact JWS before it; null in the first"
+    },
+    "window_days": {
+      "type": "integer"
+    },
+    "standing": {
+      "enum": [
+        "no_pattern",
+        "some_failures",
+        "recurring_failures",
+        "blocked",
+        "repeat_bad_actor",
+        "too_little_data",
+        "not_known"
+      ]
+    },
+    "blocked_now": {
+      "type": "boolean"
+    },
+    "our_checks": {
+      "type": "object",
+      "properties": {
+        "days_observed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "days_not_answering": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Time-out, failed connection, server error or not found, at our last check of the day"
+        },
+        "days_other_answer": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "It answered, but not with a quote that we can use"
+        },
+        "days_blocked": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "longest_run_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "first_not_answering": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "last_not_answering": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      }
+    },
+    "paid_calls_through_us": {
+      "type": "object",
+      "description": "In steps, so that no number points to one buyer",
+      "properties": {
+        "failed": {
+          "enum": [
+            0,
+            "from fewer than 5 buyers",
+            "5 to 19",
+            "20 to 99",
+            "100 or more"
+          ],
+          "description": "A signed payment that the wallet covered was passed on, and the answer was an error or unusable"
+        },
+        "payments_found_on_chain": {
+          "enum": [
+            0,
+            "from fewer than 5 buyers",
+            "5 to 19",
+            "20 to 99",
+            "100 or more"
+          ]
+        }
+      }
+    }
+  }
+}

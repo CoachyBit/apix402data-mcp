@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+import { realpathSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+
 const BASE_URL = "https://apix402data.com";
 
 export async function routeCapability(capability, params = {}, token = process.env.X402_SESSION_TOKEN || "") {
@@ -24,7 +27,7 @@ export async function getCatalog(query = {}) {
   return res.json();
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) { // npm starts it through a link
   const cap = process.argv[2];
   if (!cap || cap === "--catalog") {
     getCatalog({ limit: 25 }).then((d) => console.log(JSON.stringify(d, null, 2)));

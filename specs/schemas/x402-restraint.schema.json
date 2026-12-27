@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Claims of a refusal log record (JWS typ x402-restraint+jwt)",
+  "type": "object",
+  "required": ["iss", "iat", "at", "buyer", "seq", "prev_sha256", "kind"],
+  "properties": {
+    "iss": {"type": "string", "format": "uri"},
+    "iat": {"type": "integer"},
+    "at": {"type": "string", "format": "date-time"},
+    "buyer": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "A hash, the same in all records of one buyer"},
+    "seq": {"type": "integer", "minimum": 1, "description": "Goes up by one for each record of this buyer"},
+    "prev_sha256": {"type": ["string", "null"], "description": "SHA-256 of the compact JWS before it; null in the first"},
+    "kind": {"enum": ["refusal", "settled", "refunded", "paused"], "description": "refunded: a call that an earlier settled record names was paid back; paused: the rest of the UTC day is not in the log"},
+    "door": {"type": "string"},
+    "target": {"type": ["string", "null"], "description": "Scheme, host and path. Never the query"},
+    "reasons": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9_]{2,48}$"}},
+    "quoted_price_usd": {"type": ["number", "null"]},
+    "limit_usd": {"type": ["number", "null"]},
+    "network": {"type": ["string", "null"]},
+    "pay_to": {"type": ["string", "null"]},
+    "charged_usd": {"type": ["number", "null"]},
+    "refunded_usd": {"type": ["number", "null"], "description": "kind refunded: what went back to the pass"},
+    "receipt_sha256": {"type": "string", "description": "kinds settled and refunded: SHA-256 of the X-x402-Proof of that call"}
+  }
+}

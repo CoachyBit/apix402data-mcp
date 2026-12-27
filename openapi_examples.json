@@ -55,8 +55,7 @@
         "chain": "eip155:8453",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "amount_atomic": "3000",
-        "payment_ref": "<tx hash>",
-        "payer": "<wallet>"
+        "payment_ref": "<tx hash>"
       }
     },
     "session_pass_ttl": {

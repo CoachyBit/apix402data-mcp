@@ -1,22 +1,27 @@
 {
   "name": "apix402data-mcp",
-  "version": "6.1.5",
-  "description": "apix402data.com Multi-Ecosystem HTTP 402 & MCP Server (v6.1.5): 245K+ auto-discovered APIs, 9 public HTTP 402 resources (*402 doors pilot402, gateway402, verify402 100/mo free -> $0.005; tiered intel402: $0.003 pre-flight guard, $0.02 crypto/exploit/news/filings/RPC, $0.05 pretrade & 10-token exploit batch with >=80%/$0 degraded SLA; demand402 $0.10; census402 $0.25/$1.00), X-x402-Proof Ed25519 JWS receipts with CAIP-2 chain/asset & 90-day full signed receipt retention, 7-day default (10080 min, up to 30d) Session Pass TTL, /live & /live-stats SLA, 47 routed capabilities, and 7 MCP tools.",
+  "version": "6.1.6",
+  "description": "apix402data.com Multi-Ecosystem HTTP 402 & MCP Server (v6.1.6): 270K+ auto-discovered APIs, 9 public HTTP 402 resources (*402 doors pilot402, gateway402, verify402 100/mo free -> $0.005; tiered intel402: $0.003 pre-flight guard, $0.02 crypto/exploit/news/filings/RPC, $0.05 pretrade & 10-token exploit batch with >=80%/$0 degraded SLA; demand402 $0.10; census402 $0.25/$1.00), X-x402-Proof Ed25519 JWS receipts with CAIP-2 chain/asset & 90-day full signed receipt retention, 7-day default (10080 min, up to 30d) Session Pass TTL, /live & /live-stats SLA, 47 routed capabilities, and 7 MCP tools.",
   "main": "./bin/cli.mjs",
   "exports": {
     ".": "./bin/cli.mjs",
     "./pay402": "./bin/pay402.mjs",
-    "./router": "./bin/router.mjs"
+    "./router": "./bin/router.mjs",
+    "./verify": "./bin/verify.mjs"
   },
   "bin": {
     "apix402data-mcp": "bin/cli.mjs",
-    "apix402data-router": "bin/router.mjs"
+    "apix402data-router": "bin/router.mjs",
+    "apix402data-proxy": "bin/proxy.mjs",
+    "apix402data-verify": "bin/verify.mjs"
   },
   "files": [
     "action.yml",
     "bin/",
     "assets/",
+    "specs/",
     "README.md",
+    "INTEGRATIONS.md",
     "LICENSE",
     "SKILL.md",
     "mcp_manifest.json",
@@ -28,7 +33,8 @@
     ".mcp.json"
   ],
   "scripts": {
-    "start": "node ./bin/cli.mjs"
+    "start": "node ./bin/cli.mjs",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=18"

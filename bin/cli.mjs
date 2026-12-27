@@ -1,9 +1,10 @@
 #!/usr/bin/env node
+import { readFileSync } from "node:fs";
 import readline from "node:readline";
 import { TOOLS } from "./tools_catalog.mjs";
 
 const MCP_URL = "https://apix402data.com/mcp";
-const PKG_VERSION = "6.1.3";
+const PKG_VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
 const ALLOWED_TOOLS = new Set(TOOLS.map((t) => t.name));
 
 const tokenFlagIdx = process.argv.indexOf("--token");

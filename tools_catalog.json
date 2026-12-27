@@ -36,7 +36,7 @@
       }
     },
     "annotations": {
-      "title": "Latency and price benchmarks ($0.02)",
+      "title": "Latency and price benchmarks ($0.10)",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -85,6 +85,15 @@
           "type": "integer",
           "default": 100,
           "description": "Maximum catalog items to return (1-500)."
+        },
+        "view": {
+          "type": "string",
+          "enum": [
+            "catalog",
+            "reliability"
+          ],
+          "default": "catalog",
+          "description": "'reliability' returns totals with sample sizes instead of endpoints: response times, calls not charged, seller uptime, wallet changes."
         }
       }
     },
@@ -99,7 +108,7 @@
   {
     "name": "route_x402",
     "title": "Consolidated Capability Gateway Router (100 Free Calls per Month)",
-    "description": "Single consolidated gateway (`POST /v1/route`) routing 47 active capabilities via explicit `capability` enum \u2014 including pre-flight payment guard & security scan (`payment_guard`, `preflight_402`: endpoint liveness, PAYMENT-REQUIRED quote sanity, recipient, network, asset & spend-cap policy verdict), token verdict, honeypot, rug & exploit detection (`token_risk`, `rug_radar`, `solana_token_risk`), verify & wallet attestation (`wallet_attest`), `crypto_news`, `company_filings`, and `web_search` (also available directly on `POST /api/intel402` tiered $0.003 guard / $0.02 single / $0.05 pretrade & 10-token exploit batch; $0 on degraded). Includes 100 free calls per month on Bearer `x402f_` or `x402s_` keys, rolling over to $0.01-$0.02 atomic micro-USD pricing on call #101. Retired targets return HTTP 410 Gone ($0.00 charged).",
+    "description": "Single consolidated gateway (`POST /v1/route`) routing 47 active capabilities via explicit `capability` enum — including pre-flight payment guard & security scan (`payment_guard`, `preflight_402`: endpoint liveness, PAYMENT-REQUIRED quote sanity, recipient, network, asset & spend-cap policy verdict), token verdict, honeypot, rug & exploit detection (`token_risk`, `rug_radar`, `solana_token_risk`), verify & wallet attestation (`wallet_attest`), `crypto_news`, `company_filings`, and `web_search` (also available directly on `POST /api/intel402`, and the guard on `POST /api/x402pilot` mode `intel`, tiered $0.003 guard / $0.02 single / $0.05 pretrade & 10-token exploit batch; $0 on degraded). Includes 100 free calls per month on Bearer `x402f_` or `x402s_` keys, rolling over to $0.01-$0.02 (a large or batched request up to $0.40; on a prepaid pass flow_dag and execute_clearinghouse cost what they run) atomic micro-USD pricing on call #101 (not for company_filings, news_feed, rpc_consensus and solana_priority_fee: paid from call #1). Retired targets return HTTP 410 Gone ($0.00 charged).",
     "inputSchema": {
       "type": "object",
       "additionalProperties": false,
@@ -134,6 +143,7 @@
             "solana_tx_decode",
             "solana_wallet_holdings",
             "solana_token_risk",
+            "polymarket_markets",
             "whale_flows",
             "package_audit",
             "domain_health",
@@ -162,8 +172,7 @@
         },
         "max_price_usd": {
           "type": "number",
-          "default": 0.05,
-          "description": "Maximum acceptable USD price ceiling."
+          "description": "The most this call may cost, in USD. When you send it, a dearer call is refused and costs $0. Left out, 0.05 only picks a tool where no capability is named."
         },
         "min_qa_score": {
           "type": "integer",
@@ -191,14 +200,14 @@
   {
     "name": "subscribe",
     "title": "Subscribe to Webhook Events and Health Alerts (Idempotent, Free)",
-    "description": "Create or reactivate an idempotent webhook subscription (`status = 'active'`) for endpoint health alerts, grade drops, or real-time topic events. Calling `subscribe` twice with the same webhook_url and topic safely returns your existing active subscription without duplicating rows.",
+    "description": "Create or reactivate an idempotent webhook subscription (`status = 'active'`) for endpoint health alerts, grade drops, or topic events. Delivery is not active yet: we store the subscription and send no events at this time. Calling `subscribe` twice with the same webhook_url and topic safely returns your existing active subscription without duplicating rows.",
     "inputSchema": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
         "webhook_url": {
           "type": "string",
-          "description": "HTTPS webhook URL to receive HMAC-SHA256 signed event notifications."
+          "description": "HTTPS webhook URL for HMAC-SHA256 signed event notifications."
         },
         "topic": {
           "type": "string",
@@ -257,7 +266,11 @@
         },
         "webhook_url": {
           "type": "string",
-          "description": "Alternative: unsubscribe all active subscriptions matching this HTTPS webhook URL."
+          "description": "Alternative: unsubscribe all your active subscriptions with this HTTPS webhook URL; send webhook_secret with it."
+        },
+        "webhook_secret": {
+          "type": "string",
+          "description": "With webhook_url: the webhook_hmac_secret (`whsec_...`) you got when you subscribed."
         },
         "topic": {
           "type": "string",
