@@ -1,5 +1,5 @@
 name: "apix402data.com x402 Endpoint Pre-Flight Audit"
-description: "Audit any HTTP 402 or Streamable HTTP MCP endpoint via the apix402data.com POST /v1/route preflight_402 capability."
+description: "Audit any endpoint that answers an unpaid request with HTTP 402, via the apix402data.com POST /v1/route preflight_402 capability. Fails unless the endpoint is safe to pay."
 author: "apix402data (https://apix402data.com)"
 branding:
   icon: "shield"
@@ -7,8 +7,19 @@ branding:
 
 inputs:
   url:
-    description: "Public HTTPS URL of the HTTP 402 or MCP endpoint to audit"
+    description: "Public HTTPS URL to audit. It has to answer an unpaid request with HTTP 402. A normal MCP server does not, so it fails"
     required: true
+  token:
+    description: "Your x402f_ or x402s_ key, from a secret. Without it nothing can be checked and the step fails. Free pass: https://apix402data.com/trial"
+    required: true
+  method:
+    description: "HTTP method that the endpoint is sold with: POST or GET"
+    required: false
+    default: "POST"
+  max_price_usd:
+    description: "Highest price that passes, in USD. Empty: $0.10"
+    required: false
+    default: ""
 
 runs:
   using: "composite"
@@ -18,4 +29,7 @@ runs:
       shell: bash
       env:
         INPUT_URL: ${{ inputs.url }}
+        INPUT_TOKEN: ${{ inputs.token }}
+        INPUT_METHOD: ${{ inputs.method }}
+        INPUT_MAX_PRICE_USD: ${{ inputs.max_price_usd }}
       run: node "${{ github.action_path }}/bin/ci_audit.mjs"

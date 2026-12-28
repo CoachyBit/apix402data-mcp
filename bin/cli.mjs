@@ -18,7 +18,17 @@ function send(msg) {
   process.stdout.write(JSON.stringify(msg) + "\n");
 }
 
-async function callRemoteMcpTool(name, rawArgs) {
+/** The JSON object that the gateway sends as base64 in a header, or null. */
+function fromHeader(res, name) {
+  try {
+    const got = JSON.parse(Buffer.from(res.headers.get(name) || "", "base64").toString("utf8"));
+    return got && typeof got === "object" && !Array.isArray(got) ? got : null;
+  } catch {
+    return null;
+  }
+}
+
+async function callRemoteMcpTool(name, rawArgs, meta) {
   if (!ALLOWED_TOOLS.has(name)) {
     return {
       isError: true,
@@ -48,14 +58,22 @@ async function callRemoteMcpTool(name, rawArgs) {
       jsonrpc: "2.0",
       id: Date.now(),
       method: "tools/call",
-      params: { name, arguments: args },
+      // _meta carries the payment ("x402/payment") and the claim on a paid order ("x402/order-claim")
+      params: { name, arguments: args, ...(meta && typeof meta === "object" && !Array.isArray(meta) ? { _meta: meta } : {}) },
     }),
   });
   const data = await res.json().catch(() => null);
   if (data && data.result) {
+    // An MCP client never sees HTTP headers, so the settlement ("x402/payment-response", as x402 for MCP names it)
+    // and the outer receipt go into _meta. What the gateway has put there itself stays as it is.
+    const settled = fromHeader(res, "payment-response");
     const httpProof = res.headers.get("x-x402-proof");
-    if (httpProof) {
-      data.result._meta = { ...(data.result._meta || {}), "x402/http_proof": httpProof };
+    if ((settled || httpProof) && typeof data.result === "object") {
+      data.result._meta = {
+        ...(settled ? { "x402/payment-response": settled } : {}),
+        ...(httpProof ? { "x402/http_proof": httpProof } : {}),
+        ...data.result._meta,
+      };
     }
     return data.result;
   }
@@ -105,7 +123,7 @@ rl.on("line", async (line) => {
     } else if (method === "tools/list") {
       send({ jsonrpc: "2.0", id, result: { tools: TOOLS } });
     } else if (method === "tools/call") {
-      const result = await callRemoteMcpTool(params?.name, params?.arguments);
+      const result = await callRemoteMcpTool(params?.name, params?.arguments, params?._meta);
       send({ jsonrpc: "2.0", id, result });
     } else {
       send({ jsonrpc: "2.0", id, error: { code: -32601, message: `Method not found: ${method}` } });

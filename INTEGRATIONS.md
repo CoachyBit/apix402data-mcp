@@ -1,6 +1,6 @@
 # Integrations
 
-Everything here uses the same 16 public paths and 7 MCP tools. `X402_SESSION_TOKEN` is a prepaid pass (`x402s_...`) or a free key (`x402f_...`); leave the header out for the free tools.
+Everything here uses the same 16 public paths and 7 MCP tools. `X402_SESSION_TOKEN` is a pass (`x402s_...`) or a free key (`x402f_...`). Leave the header out for the free tools `get_catalog`, `subscribe` and `unsubscribe`. A free 14-day pass is at https://apix402data.com/trial; `POST https://apix402data.com/v1/free-key` with `{"email": "..."}` gives a free key.
 
 ## MCP in one line
 
@@ -9,9 +9,19 @@ Everything here uses the same 16 public paths and 7 MCP tools. `X402_SESSION_TOK
 claude mcp add --transport http apix402data https://apix402data.com/mcp --header "Authorization: Bearer $X402_SESSION_TOKEN"
 ```
 
-**Any MCP client** (Cursor, Windsurf, Cline, Gemini CLI)
+**Claude Code, as a plugin** (the 7 tools and the skill)
+```
+/plugin install apix402data --marketplace CoachyBit/apix402data-mcp
+```
+
+**Any MCP client** (Cursor, Windsurf, Gemini CLI; not Cline)
 ```json
 {"mcpServers": {"apix402data": {"type": "http", "url": "https://apix402data.com/mcp", "headers": {"Authorization": "Bearer x402s_..."}}}}
+```
+
+**Cline** (`type` has to be `streamableHttp`: with `http` Cline refuses the whole file and loads none of your servers)
+```json
+{"mcpServers": {"apix402data": {"type": "streamableHttp", "url": "https://apix402data.com/mcp", "headers": {"Authorization": "Bearer x402s_..."}}}}
 ```
 
 **LangChain** (`pip install langchain-mcp-adapters`)

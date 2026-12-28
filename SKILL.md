@@ -1,9 +1,9 @@
 ---
 name: apix402data
-description: Connect to apix402data.com (v6.1.6) over Streamable HTTP MCP (https://apix402data.com/mcp, 7 MCP tools) or HTTP 402 REST (6 locked *402 doors including tiered intel402 guard/preflight $0.003, crypto/exploit/news/filings/rpc $0.02, pretrade & 2-10 token exploit batch $0.05 with >=80%/$0 degraded SLA + 47 routed capabilities via POST /v1/route + CAIP-2 chain/asset X-x402-Proof Ed25519 JWS receipts with 90-day retention & 7-day Session Pass TTL).
+description: Connect to apix402data.com (skill v6.1.7) over Streamable HTTP MCP (https://apix402data.com/mcp, 7 MCP tools) or HTTP 402 REST (6 locked *402 doors including tiered intel402 guard/preflight $0.003, crypto/exploit/news/filings/rpc $0.02, pretrade & 2-10 token exploit batch $0.05 with >=80%/$0 degraded SLA + 47 routed capabilities via POST /v1/route + CAIP-2 chain/asset X-x402-Proof Ed25519 JWS receipts with 90-day retention & 7-day Session Pass TTL).
 ---
 
-# apix402data.com — Multi-Ecosystem HTTP 402 & MCP Skill Guide (`v6.1.6`)
+# apix402data.com — Multi-Ecosystem HTTP 402 & MCP Skill Guide (`v6.1.7`)
 
 Connect via Streamable HTTP MCP at `https://apix402data.com/mcp` (`npx -y apix402data-mcp@latest` for stdio; optional `Authorization: Bearer x402s_...` or `x402f_...`) or direct HTTP (`https://apix402data.com/openapi.json`, `https://apix402data.com/openapi-gpt.json`, and `https://apix402data.com/.well-known/x402.json`).
 

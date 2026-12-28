@@ -1,4 +1,4 @@
-# apix402data-mcp (`v6.1.6`)
+# apix402data-mcp (`v6.1.7`)
 
 [![x402 Conformance](https://apix402data.com/badge/apix402data.com.svg)](https://apix402data.com/report?url=https://apix402data.com)
 
@@ -28,6 +28,7 @@
 ## Multi-Ecosystem Quickstart (Claude, Cursor, Gemini CLI, OpenAI, AWS)
 
 ### Option A — Remote Streamable HTTP MCP (Zero Local Install)
+For Claude Code, Cursor and Windsurf (not Cline: its block is the next one):
 ```json
 {
   "mcpServers": {
@@ -39,6 +40,23 @@
 }
 ```
 *(Optional: pass `"headers": {"Authorization": "Bearer x402s_..."}` for a 7-day default / up-to-30-day prepaid Session Pass or `x402f_...` free-tier metering.)*
+
+**Cline needs another `type`.** With `"http"` Cline refuses the whole settings file and loads none of your MCP servers. Use this for Cline only, or Option B:
+```json
+{
+  "mcpServers": {
+    "apix402data": {
+      "type": "streamableHttp",
+      "url": "https://apix402data.com/mcp"
+    }
+  }
+}
+```
+
+**Claude Code plugin** (the 7 tools and the skill):
+```
+/plugin install apix402data --marketplace CoachyBit/apix402data-mcp
+```
 
 ### Option B — Local `npx` Stdio Bridge
 ```json
@@ -165,7 +183,7 @@ assert claims["proof_of_data"]["payload_sha256"] == hashlib.sha256(body.encode()
 | 1 | `GET /v1/intel/demand` | `intel_demand` | **`$0.10` / call** (`"100000"`) | Clean non-synthetic buyer demand heatmaps, category revenue share, and unmet demand queries. |
 | 2 | `GET /v1/intel/benchmarks` | `intel_benchmarks` | **`$0.10` / call** (`"100000"`) | Clean non-synthetic endpoint latency, uptime, and atomic price percentiles across active supply and ZSTD Parquet partitions. |
 | 3 | `GET /v1/intel/sellers` | `intel_sellers` | **`$0.05` / call** (`"50000"`) | Clean non-synthetic seller reliability rollups, active supply counts (excluding retired routes), and quarantine frequencies. |
-| 4 | `POST /v1/route` | `route_x402` | **100 free calls/month** on `x402f_` / `x402s_` keys (`X-Free-Tier-Remaining`), then **`$0.01–$0.02`** HTTP `402` (a large or batched request up to `$0.40`; the `402` asks the exact price). No free calls for `company_filings`, `news_feed`, `rpc_consensus` and `solana_priority_fee`: paid from call #1 | Consolidated capability gateway routing to all **47 active capabilities** (`payment_guard`, `preflight_402`, `token_risk`, `rug_radar`, `crypto_news`, `company_filings`, `web_search`, etc.). |
+| 4 | `POST /v1/route` | `route_x402` | **100 free calls/month** on `x402f_` / `x402s_` keys (`X-Free-Tier-Remaining`; free pass at https://apix402data.com/trial), then **`$0.01–$0.02`** HTTP `402` (a large or batched request up to `$0.40`; the `402` asks the exact price). No free calls for `company_filings`, `news_feed`, `rpc_consensus` and `solana_priority_fee`: paid from call #1 | Consolidated capability gateway routing to all **47 active capabilities** (`payment_guard`, `preflight_402`, `token_risk`, `rug_radar`, `crypto_news`, `company_filings`, `web_search`, etc.). |
 | 5 | `GET /v1/catalog` | `get_catalog` | **`$0.00` Free** | Active-only discovery catalog (`retired_excluded: true`) with QA scores, integer atomic pricing, and accepted networks. |
 | 6 | `POST /v1/subscribe` | `subscribe` | **`$0.00` Free** | Idempotent webhook subscription upsert (`status = 'active'`) for endpoint health and grade-drop alerts. Delivery is not active yet: the subscription is stored, no events are sent at this time. |
 | 7 | `POST /v1/unsubscribe` | `unsubscribe` | **Permanently `$0.00` Free** | Immediate, un-vetoed, non-deleting opt-out (`status = 'unsubscribed'`). |
@@ -211,10 +229,14 @@ Every call checks the buyer's `p402_live_...` key with apix402data.com and count
 [![x402 Conformance](https://apix402data.com/badge/<domain>.svg)](https://apix402data.com/report?url=https://<domain>)
 ```
 ```yaml
-- uses: CoachyBit/apix402data-mcp@v6.1.6
+- uses: CoachyBit/apix402data-mcp@v6.1.7
   with:
-    url: https://<domain>/<your-x402-or-mcp-endpoint>
+    url: https://<domain>/<your-x402-endpoint>
+    token: ${{ secrets.X402_SESSION_TOKEN }}
+    method: POST            # or GET, as your endpoint is sold
+    max_price_usd: "0.10"   # the highest price that passes
 ```
+The step passes only when the audit ran and says `safe_to_pay: true`. The address has to answer an unpaid request with HTTP 402; an MCP server whose tools ask for payment inside MCP does not, so it fails. It fails without a key, with a key that has no calls left, when the check cannot be made, and for every seller that fails a check. GitHub gives no secrets to pull requests from forks, so there it fails too. A free pass is at https://apix402data.com/trial.
 
 ## License
 

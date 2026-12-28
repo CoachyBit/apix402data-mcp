@@ -1,0 +1,16 @@
+{
+  "name": "apix402data",
+  "owner": {
+    "name": "CoachyBit",
+    "url": "https://apix402data.com"
+  },
+  "description": "x402 and MCP tools of apix402data.com",
+  "plugins": [
+    {
+      "name": "apix402data",
+      "source": "./",
+      "description": "The 7 MCP tools of apix402data.com and the skill that explains them",
+      "category": "development"
+    }
+  ]
+}
