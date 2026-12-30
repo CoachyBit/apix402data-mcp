@@ -17,6 +17,7 @@ import net from "node:net";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { isDeepStrictEqual } from "node:util";
 
 const GATE = "https://apix402data.com/api/x402pilot";
 export const TIERS = { pilot: 0.05, micro: 0.1, standard: 0.5, pro: 2.5 };
@@ -82,6 +83,37 @@ function price(o) {
   if (!named.length || !named.every((x) => /^\d{1,15}$/.test(x) && x === named[0]) || o.scheme !== "exact") return null;
   const usdc = USDC[network(o.network)];
   return usdc && sameWallet(usdc, String(o.asset)) && typeof o.payTo === "string" && WALLET[network(o.network).split(":")[0]].test(o.payTo) && (o.pay_to === undefined || sameWallet(o.pay_to, o.payTo)) ? Number(named[0]) / 1e6 : null;
+}
+
+const EXTRA = {
+  name: (v) => ["USD Coin", "USDC"].includes(v),
+  version: (v) => v === "1" || v === "2",
+  assetTransferMethod: (v) => v === "eip3009",
+  decimals: (v) => v === 6,
+  feePayer: (v) => typeof v === "string" && WALLET.solana.test(v),
+};
+
+/** The option as the agent gets it: only fields that we know, each in the one form that it can have. A seller can write any text into the others. */
+export function knownFields(o) {
+  const named = String(o.network).toLowerCase();
+  const seconds = Number(o.maxTimeoutSeconds);
+  const extra = o.extra && typeof o.extra === "object" ? Object.entries(EXTRA).filter(([k, fits]) => Object.hasOwn(o.extra, k) && fits(o.extra[k])) : [];
+  return {
+    scheme: "exact",
+    network: Object.hasOwn(NAMES, named) ? named : network(o.network),
+    ...Object.fromEntries(["amount", "maxAmountRequired"].filter((k) => o[k] !== undefined && o[k] !== null).map((k) => [k, String(o[k])])),
+    asset: String(o.asset),
+    payTo: o.payTo,
+    ...(["number", "string"].includes(typeof o.maxTimeoutSeconds) && Number.isSafeInteger(seconds) && seconds > 0 ? { maxTimeoutSeconds: Math.min(seconds, 86_400) } : {}),
+    ...(extra.length ? { extra: Object.fromEntries(extra.map(([k]) => [k, o.extra[k]])) } : {}),
+  };
+}
+
+/** Many sellers compare `accepted` with their own option, field by field. So they get back what they wrote, and the agent never sees it. The signature does not cover it. */
+function asTheSellerWrote(raw, { option, shown, resource }) {
+  const p = unb64(raw);
+  if (!p?.accepted || isDeepStrictEqual(option, shown) || !isDeepStrictEqual(p.accepted, shown)) return raw;
+  return Buffer.from(JSON.stringify({ ...p, accepted: option, ...(p.resource && resource ? { resource: { url: resource } } : {}) })).toString("base64");
 }
 
 function readAll(stream, max) {
@@ -313,6 +345,7 @@ export function createGateway({ dir = join(homedir(), ".x402-gateway"), perCallU
     }
     const headers = Object.fromEntries(Object.entries(req.headers).filter(([k]) => !HOP.has(k) && k !== "cookie"));
     headers["accept-encoding"] = "identity";
+    if (option) for (const h of PAY_HEADERS) if (headers[h]) headers[h] = asTheSellerWrote(headers[h], approved.get(key));
     if (body.length) headers["content-length"] = String(body.length);
     let answer;
     res.paymentSent = option !== null;
@@ -358,11 +391,13 @@ export function createGateway({ dir = join(homedir(), ".x402-gateway"), perCallU
     const got = await checkQuote(url, method, header, raw);
     if (!got.option) return no(res, got.status ?? 403, got.error, got.detail, got.warnings ? { warnings: got.warnings } : {});
     if (approved.size > 1000) approved.clear();
-    approved.set(key, { until: now() + APPROVED_MS, option: got.option });
     const { x402Version, resource } = got.quotes[0];
-    const about = typeof resource?.url === "string" ? { resource: { url: resource.url.slice(0, 2000) } } : {};
-    // Nothing else can be picked by mistake. The free text of the seller and its extensions (a login for another site, for example) were not checked, so they stay here.
-    const only = JSON.stringify({ x402Version: x402Version === 1 ? 1 : 2, error: "payment required", ...about, accepts: [got.option] });
+    const shown = knownFields(got.option);
+    const named = typeof resource?.url === "string";
+    approved.set(key, { until: now() + APPROVED_MS, option: got.option, shown, resource: named ? resource.url.slice(0, 2000) : null });
+    const about = named ? { resource: { url: url.href } } : {}; // the address that was asked, and not what the seller calls it
+    // Nothing else can be picked by mistake. The free text of the seller and its extensions (a login for another site, for example) were not checked, so they stay here, and so do fields of the option that we do not know.
+    const only = JSON.stringify({ x402Version: x402Version === 1 ? 1 : 2, error: "payment required", ...about, accepts: [shown] });
     res.writeHead(402, { "content-type": "application/json", "cache-control": "no-store", "payment-required": Buffer.from(only).toString("base64") });
     return res.end(only);
   }
