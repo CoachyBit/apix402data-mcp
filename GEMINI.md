@@ -1,4 +1,4 @@
-# apix402data — Autonomous Multi-Ecosystem x402 & MCP Extension (`v6.1.7`)
+# apix402data — Autonomous Multi-Ecosystem x402 & MCP Extension (`v6.2.0`)
 
 Connected remote Streamable-HTTP MCP endpoint: `https://apix402data.com/mcp`
 

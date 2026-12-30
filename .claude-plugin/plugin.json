@@ -1,7 +1,7 @@
 {
   "name": "apix402data",
-  "version": "6.1.7",
-  "description": "apix402data.com HTTP 402 & MCP plugin (v6.1.7): x402 smart router for AI agents: 270K+ auto-discovered APIs, 100 free calls a month to find a seller, check its quote before you sign and fail over. Payment guard $0.003, $0 zero-burn, X-x402-Proof Ed25519 JWS receipts with chain/asset & 90-day retention, 3 capabilities, and 7 MCP tools.",
+  "version": "6.2.0",
+  "description": "apix402data.com HTTP 402 & MCP plugin (v6.2.0): x402 smart router for AI agents: 270K+ auto-discovered APIs, 100 free calls a month to find a seller, check its quote before you sign and fail over. Payment guard $0.003, $0 zero-burn, X-x402-Proof Ed25519 JWS receipts with chain/asset & 90-day retention, 3 capabilities, and 7 MCP tools.",
   "author": {
     "name": "CoachyBit",
     "url": "https://apix402data.com"

@@ -3,7 +3,7 @@
   "name": "io.github.CoachyBit/apix402data-mcp",
   "title": "apix402data: Autonomous x402 & MCP Auto-Discovery",
   "description": "x402 smart router: 270K+ APIs, 100 free calls/mo, $0.003 guard, $0 zero-burn, signed receipts.",
-  "version": "6.1.7",
+  "version": "6.2.0",
   "websiteUrl": "https://apix402data.com",
   "repository": {
     "url": "https://github.com/CoachyBit/apix402data-mcp",

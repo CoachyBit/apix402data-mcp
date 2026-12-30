@@ -1,6 +1,6 @@
 # Specification Proposal: Proof of Data (`X-x402-Proof`), Zero-Burn Settlement Assurance, and Split-Latency Telemetry for HTTP 402 & MCP
 
-- **Status:** Live Production Reference Implementation (`v1.0`, live on `apix402data.com`; package `apix402data-mcp` `v6.1.7`)
+- **Status:** Live Production Reference Implementation (`v1.0`, live on `apix402data.com`; package `apix402data-mcp` `v6.2.0`)
 - **Authors:** apix402data (`https://apix402data.com`)
 - **Composes With:** [x402 Specification v2](https://github.com/x402-foundation/x402/blob/main/specs/x402-specification-v2.md), [Offer and Receipt Extension](https://github.com/x402-foundation/x402/blob/main/specs/extensions/extension-offer-and-receipt.md), and [Model Context Protocol (Streamable HTTP)](https://modelcontextprotocol.io)
 - **Live JWKS Verification Root:** `https://apix402data.com/.well-known/jwks.json`

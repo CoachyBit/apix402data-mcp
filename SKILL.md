@@ -1,9 +1,9 @@
 ---
 name: apix402data
-description: Connect to apix402data.com (skill v6.1.7) over Streamable HTTP MCP (https://apix402data.com/mcp, 7 MCP tools) or HTTP 402 REST. x402 smart router with 100 free calls a month (find a seller, check its quote before you sign, failover, signed receipt), payment guard $0.003, demand and census reports, 3 routed capabilities via POST /v1/route, and X-x402-Proof Ed25519 JWS receipts with 90-day retention.
+description: Connect to apix402data.com (skill v6.2.0) over Streamable HTTP MCP (https://apix402data.com/mcp, 7 MCP tools) or HTTP 402 REST. x402 smart router with 100 free calls a month (find a seller, check its quote before you sign, failover, signed receipt), payment guard $0.003, demand and census reports, 3 routed capabilities via POST /v1/route, and X-x402-Proof Ed25519 JWS receipts with 90-day retention.
 ---
 
-# apix402data.com — Multi-Ecosystem HTTP 402 & MCP Skill Guide (`v6.1.7`)
+# apix402data.com — Multi-Ecosystem HTTP 402 & MCP Skill Guide (`v6.2.0`)
 
 Connect via Streamable HTTP MCP at `https://apix402data.com/mcp` (`npx -y apix402data-mcp@latest` for stdio; optional `Authorization: Bearer x402s_...` or `x402f_...`) or direct HTTP (`https://apix402data.com/openapi.json`, `https://apix402data.com/openapi-gpt.json`, and `https://apix402data.com/.well-known/x402.json`).
 

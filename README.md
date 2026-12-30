@@ -1,4 +1,4 @@
-# apix402data-mcp (`v6.1.7`)
+# apix402data-mcp (`v6.2.0`)
 
 [![x402 Conformance](https://apix402data.com/badge/apix402data.com.svg)](https://apix402data.com/report?url=https://apix402data.com)
 
@@ -207,7 +207,7 @@ Every call checks the buyer's `p402_live_...` key with apix402data.com and count
 [![x402 Conformance](https://apix402data.com/badge/<domain>.svg)](https://apix402data.com/report?url=https://<domain>)
 ```
 ```yaml
-- uses: CoachyBit/apix402data-mcp@v6.1.7
+- uses: CoachyBit/apix402data-mcp@v6.2.0
   with:
     url: https://<domain>/<your-x402-endpoint>
     token: ${{ secrets.X402_SESSION_TOKEN }}

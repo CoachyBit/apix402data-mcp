@@ -139,3 +139,12 @@ test("the examples of the spec are made up", () => {
   for (const [hex] of spec.matchAll(/(?<![0-9a-zA-Z])(?:0x)?[0-9a-fA-F]{40,}/g)) assert.match(hex, /^(0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913|(0x)?([0-9a-f])\3+)$/);
   assert.doesNotMatch(spec, /\d{10}-\d{2}-(?!000000)\d{6}/);
 });
+
+test("the publish guard is whole or gone: private and a prepublishOnly that stops", () => {
+  const pkg = JSON.parse(read("package.json")), stop = pkg.scripts.prepublishOnly;
+  assert.equal(pkg.private === true, stop !== undefined, "the owner takes out both lines for one release, or none");
+  if (stop === undefined) return;
+  const run = spawnSync(stop, { shell: true, encoding: "utf8" });
+  assert.equal(run.status, 1);
+  assert.match(run.stderr, /STOP: not approved for publishing/);
+});

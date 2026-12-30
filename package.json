@@ -1,7 +1,8 @@
 {
   "name": "apix402data-mcp",
-  "version": "6.1.7",
-  "description": "apix402data.com HTTP 402 & MCP Server (v6.1.7): x402 smart router for AI agents: 270K+ auto-discovered APIs, 100 free calls a month to find a seller, check its quote before you sign and fail over. 7 public HTTP 402 resources (pilot402 100/mo free -> $0.005; intel402 payment guard $0.003; demand402 $0.10; census402 $0.25/$1.00), $0 zero-burn on empty, degraded, stale, malformed or unsafe answers, X-x402-Proof Ed25519 JWS receipts with chain/asset kept 90 days, 3 routed capabilities, 7 MCP tools, and a local payment proxy.",
+  "version": "6.2.0",
+  "private": true,
+  "description": "apix402data.com HTTP 402 & MCP Server (v6.2.0): x402 smart router for AI agents: 270K+ auto-discovered APIs, 100 free calls a month to find a seller, check its quote before you sign and fail over. 7 public HTTP 402 resources (pilot402 100/mo free -> $0.005; intel402 payment guard $0.003; demand402 $0.10; census402 $0.25/$1.00), $0 zero-burn on empty, degraded, stale, malformed or unsafe answers, X-x402-Proof Ed25519 JWS receipts with chain/asset kept 90 days, 3 routed capabilities, 7 MCP tools, and a local payment proxy.",
   "main": "./bin/cli.mjs",
   "exports": {
     ".": "./bin/cli.mjs",
@@ -33,7 +34,8 @@
   ],
   "scripts": {
     "start": "node ./bin/cli.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "prepublishOnly": "node -e \"console.error('STOP: not approved for publishing. The owner takes out this line and private for one release.'); process.exit(1)\""
   },
   "engines": {
     "node": ">=18"

@@ -1,6 +1,6 @@
 {
   "name": "apix402data",
-  "version": "6.1.7",
+  "version": "6.2.0",
   "description": "x402 smart router across 270,000+ x402 & MCP APIs: find a seller, check its quote before you sign, fail over. Payment guard $0.003, $0 zero-burn, X-x402-Proof Ed25519 JWS receipts (90d retention).",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
