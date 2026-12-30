@@ -2,7 +2,7 @@ export const TOOLS = [
   {
     "name": "intel_demand",
     "title": "Clean Buyer Demand Heatmap and Unmet Demand Board ($0.10)",
-    "description": "Fetch clean non-synthetic x402 buyer demand heatmaps (`is_synthetic_probe = 0` only), category revenue share, top settled endpoints (preserving historical retired telemetry), and unmet builder demand queries. Paid via HTTP 402 from call #1 ($0.10 USDC or prepaid `x402s_` Session Pass; excluded from free tier).",
+    "description": "Fetch clean non-synthetic x402 buyer demand heatmaps (no test calls), category revenue share, top settled endpoints (preserving historical retired telemetry), and unmet builder demand queries. Paid via HTTP 402 from call #1 ($0.10 USDC or prepaid `x402s_` Session Pass; excluded from free tier).",
     "inputSchema": {
       "type": "object",
       "additionalProperties": false,
@@ -24,7 +24,7 @@ export const TOOLS = [
   {
     "name": "intel_benchmarks",
     "title": "Clean Latency, Uptime and Atomic Price Benchmarks ($0.10)",
-    "description": "Fetch clean non-synthetic x402 endpoint latency, uptime, and integer atomic price percentiles across active supply and SHA-256 verified ZSTD Parquet partitions (`is_synthetic_probe = 0` only). Paid via HTTP 402 from call #1 ($0.10 USDC or prepaid `x402s_` Session Pass; excluded from free tier).",
+    "description": "Fetch clean non-synthetic x402 endpoint latency, uptime, and integer atomic price percentiles across active supply and SHA-256 verified ZSTD Parquet partitions (no test calls). Paid via HTTP 402 from call #1 ($0.10 USDC or prepaid `x402s_` Session Pass; excluded from free tier).",
     "inputSchema": {
       "type": "object",
       "additionalProperties": false,
@@ -46,7 +46,7 @@ export const TOOLS = [
   {
     "name": "intel_sellers",
     "title": "Clean Seller Reliability and Active Supply Rankings ($0.05)",
-    "description": "Fetch clean non-synthetic x402 seller reliability rollups, active supply counts (strictly excluding retired routes from active supply), and circuit-breaker quarantine frequencies (`is_synthetic_probe = 0` only). Paid via HTTP 402 from call #1 ($0.05 USDC or prepaid `x402s_` Session Pass; excluded from free tier).",
+    "description": "Fetch clean non-synthetic x402 seller reliability rollups, active supply counts (strictly excluding retired routes from active supply), and circuit-breaker quarantine frequencies (no test calls). Paid via HTTP 402 from call #1 ($0.05 USDC or prepaid `x402s_` Session Pass; excluded from free tier).",
     "inputSchema": {
       "type": "object",
       "additionalProperties": false,
@@ -108,7 +108,7 @@ export const TOOLS = [
   {
     "name": "route_x402",
     "title": "Consolidated Capability Gateway Router (100 Free Calls per Month)",
-    "description": "Single consolidated gateway (`POST /v1/route`) routing 47 active capabilities via explicit `capability` enum — including pre-flight payment guard & security scan (`payment_guard`, `preflight_402`: endpoint liveness, PAYMENT-REQUIRED quote sanity, recipient, network, asset & spend-cap policy verdict), token verdict, honeypot, rug & exploit detection (`token_risk`, `rug_radar`, `solana_token_risk`), verify & wallet attestation (`wallet_attest`), `crypto_news`, `company_filings`, and `web_search` (also available directly on `POST /api/intel402`, and the guard on `POST /api/x402pilot` mode `intel`, tiered $0.003 guard / $0.02 single / $0.05 pretrade & 10-token exploit batch; $0 on degraded). Includes 100 free calls per month on Bearer `x402f_` or `x402s_` keys, rolling over to $0.01-$0.02 (a large or batched request up to $0.40; on a prepaid pass flow_dag and execute_clearinghouse cost what they run) atomic micro-USD pricing on call #101 (not for company_filings, news_feed, rpc_consensus and solana_priority_fee: paid from call #1). Retired targets return HTTP 410 Gone ($0.00 charged).",
+    "description": "The 3 checks behind the smart router (`POST /v1/route`), by explicit `capability`: `preflight_402` (is this seller alive, is its quote sane, USDC, network and wallet), `payment_guard` (verdict before you sign: spend cap, token flags, wallet change) and `state_attestation` (signed proof of an on-chain state). To find, check and pay a seller in one step with failover use `POST /api/x402pilot` mode `route`. 100 free calls per month on Bearer `x402f_` or `x402s_` keys, then $0.02 (a large or batched request up to $0.40). Any other tool that used to be here is switched off and costs $0.",
     "inputSchema": {
       "type": "object",
       "additionalProperties": false,
@@ -116,53 +116,9 @@ export const TOOLS = [
         "capability": {
           "type": "string",
           "enum": [
-            "web_search",
-            "company_filings",
-            "news_feed",
-            "crypto_news",
-            "clean_url",
-            "evm_gas",
-            "rpc_consensus",
-            "rpc_proxy",
-            "token_prices",
-            "evm_wallet_holdings",
-            "evm_tx_decode",
-            "token_risk",
-            "token_snapshot",
-            "rug_radar",
             "preflight_402",
-            "execution_firewall",
-            "approval_purge",
             "payment_guard",
-            "wallet_attest",
-            "agent_preflight",
-            "reputation_mesh",
-            "gas_sponsor_check",
-            "solana_priority_fee",
-            "solana_jupiter_quote",
-            "solana_tx_decode",
-            "solana_wallet_holdings",
-            "solana_token_risk",
-            "polymarket_markets",
-            "whale_flows",
-            "package_audit",
-            "domain_health",
-            "state_gate",
-            "nonce_unstick",
-            "state_attestation",
-            "zk_receipt_verify",
-            "discover_endpoints",
-            "execute_clearinghouse",
-            "flow_dag",
-            "chat_completions",
-            "route_select",
-            "vault_keys",
-            "vault_revoke",
-            "vault_ledger",
-            "assure_stats",
-            "mesh_contracts",
-            "gate_register",
-            "gate_catalog"
+            "state_attestation"
           ],
           "description": "Explicit consolidated capability slug to execute."
         },
@@ -212,7 +168,7 @@ export const TOOLS = [
         "topic": {
           "type": "string",
           "default": "endpoint_health",
-          "description": "Subscription topic (e.g. 'endpoint_health', 'crypto_news', 'rug_radar', 'grade_drop')."
+          "description": "Subscription topic (e.g. 'endpoint_health', 'grade_drop')."
         },
         "channel": {
           "type": "string",

@@ -1,7 +1,7 @@
 {
   "name": "apix402data-mcp",
   "version": "6.1.7",
-  "description": "apix402data.com Multi-Ecosystem HTTP 402 & MCP Server (v6.1.7): 270K+ auto-discovered APIs, 9 public HTTP 402 resources (*402 doors pilot402, gateway402, verify402 100/mo free -> $0.005; tiered intel402: $0.003 pre-flight guard, $0.02 crypto/exploit/news/filings/RPC, $0.05 pretrade & 10-token exploit batch with >=80%/$0 degraded SLA; demand402 $0.10; census402 $0.25/$1.00), X-x402-Proof Ed25519 JWS receipts with CAIP-2 chain/asset & 90-day full signed receipt retention, 7-day default (10080 min, up to 30d) Session Pass TTL, /live & /live-stats SLA, 47 routed capabilities, and 7 MCP tools.",
+  "description": "apix402data.com HTTP 402 & MCP Server (v6.1.7): x402 smart router for AI agents: 270K+ auto-discovered APIs, 100 free calls a month to find a seller, check its quote before you sign and fail over. 7 public HTTP 402 resources (pilot402 100/mo free -> $0.005; intel402 payment guard $0.003; demand402 $0.10; census402 $0.25/$1.00), $0 zero-burn on empty, degraded, stale, malformed or unsafe answers, X-x402-Proof Ed25519 JWS receipts with chain/asset kept 90 days, 3 routed capabilities, 7 MCP tools, and a local payment proxy.",
   "main": "./bin/cli.mjs",
   "exports": {
     ".": "./bin/cli.mjs",
@@ -83,11 +83,6 @@
     "guard",
     "pre-flight",
     "security-scan",
-    "token-verdict",
-    "honeypot",
-    "rug",
-    "exploit",
-    "verdict",
     "payment-guard",
     "intel402"
   ]

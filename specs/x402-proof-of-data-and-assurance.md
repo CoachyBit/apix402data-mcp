@@ -264,5 +264,5 @@ Schemas: `specs/schemas/x402-restraint.schema.json`, `specs/schemas/x402-seller-
 
 ## 7. Empirical Production Validation
 
-- **Reference Deployment:** `https://apix402data.com` (`9` public HTTP 402 resources, `47` routed capabilities via `POST /v1/route`, `7` Streamable HTTP MCP tools at `https://apix402data.com/mcp`).
+- **Reference Deployment:** `https://apix402data.com` (`7` public HTTP 402 resources, `3` routed capabilities via `POST /v1/route`, `7` Streamable HTTP MCP tools at `https://apix402data.com/mcp`).
 - **Independent Buyer Audit (Dec 2026):** `137 / 137` consecutive live paid calls across direct HTTP 402 REST, `/v1/route` gateway, and remote Streamable HTTP MCP passed offline `Ed25519` signature verification, canonical wire `payload_sha256` matching, and exact balance reconciliation (`251 ms` median session latency; `< 0.1 ms` `Ed25519` signing cost).

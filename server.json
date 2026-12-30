@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.CoachyBit/apix402data-mcp",
   "title": "apix402data: Autonomous x402 & MCP Auto-Discovery",
-  "description": "270K+ x402 & MCP APIs. Tiered intel402 ($0.003 guard), $0 zero-burn, X-x402-Proof (90d) & 7d Pass.",
+  "description": "x402 smart router: 270K+ APIs, 100 free calls/mo, $0.003 guard, $0 zero-burn, signed receipts.",
   "version": "6.1.7",
   "websiteUrl": "https://apix402data.com",
   "repository": {

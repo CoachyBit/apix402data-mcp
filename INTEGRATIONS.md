@@ -1,6 +1,6 @@
 # Integrations
 
-Everything here uses the same 16 public paths and 7 MCP tools. `X402_SESSION_TOKEN` is a pass (`x402s_...`) or a free key (`x402f_...`). Leave the header out for the free tools `get_catalog`, `subscribe` and `unsubscribe`. A free 14-day pass is at https://apix402data.com/trial; `POST https://apix402data.com/v1/free-key` with `{"email": "..."}` gives a free key.
+Everything here uses the same 15 public paths and 7 MCP tools. `X402_SESSION_TOKEN` is a pass (`x402s_...`) or a free key (`x402f_...`). Leave the header out for the free tools `get_catalog`, `subscribe` and `unsubscribe`. A free 14-day pass is at https://apix402data.com/trial; `POST https://apix402data.com/v1/free-key` with `{"email": "..."}` gives a free key.
 
 ## MCP in one line
 
@@ -50,7 +50,7 @@ npx -y -p apix402data-mcp apix402data-proxy     # X402_GATEWAY=http://127.0.0.1:
 client = httpx.AsyncClient(base_url="http://127.0.0.1:8403/https://seller.example")   # the x402 client around it stays the same
 ```
 
-- The 402 of a seller is checked first (`POST /api/gate402`, mode `guard`: 100 free checks a month, then a prepaid pass). An unsafe HTTP 402 never reaches your agent: it gets HTTP 403 and the reason. If the check cannot be made, nothing is paid.
+- The 402 of a seller is checked first (`POST /api/x402pilot`, mode `gate`: 100 free checks a month, then a prepaid pass). An unsafe HTTP 402 never reaches your agent: it gets HTTP 403 and the reason. If the check cannot be made, nothing is paid.
 - A signed payment is let through only if it pays the checked wallet the checked amount, within your limits.
 - A redirect of a seller is followed within that seller only. Cookies are not passed on, and neither is a quote that was not checked.
 - A seller that suddenly names another wallet is stopped until you say `apix402data-proxy approve-wallet <host> <network> <wallet>`.
@@ -83,5 +83,5 @@ Exit code 0 means valid. With `--jwks` as a file nothing goes over the network. 
 | x402 v1, v2 | supported | direct, or through `X402_GATEWAY` |
 | Stripe MPP | supported on the tools whose 402 offers it | answer the `WWW-Authenticate: Payment` challenge |
 | Google AP2 | not a payment rail here (HTTP 400, $0) | turn the limit of the mandate into `max_acceptable_usd` or a spending tier, and keep the signed receipt with the mandate |
-| OpenAI and Stripe ACP | not a payment rail here (HTTP 400, $0) | as for AP2; check a seller with mode `guard` before checkout |
+| OpenAI and Stripe ACP | not a payment rail here (HTTP 400, $0) | as for AP2; check a seller with `POST /api/x402pilot` mode `gate` before checkout |
 | AWS Marketplace, Cloudflare, Circle Gateway | not a payment rail here (HTTP 400, $0) | none yet |

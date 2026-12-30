@@ -76,7 +76,7 @@ test("the documents say what the tool list and the manifest say", () => {
     for (const [, n, k] of text.matchAll(/\b(\d{3})(,000|K)\+(?! dead)/g)) indexed.add(n);
     for (const line of text.split("\n")) {
       if (/\$0\.01[-–]\$0\.02/.test(line)) assert.ok(line.includes(largest), `${f}: the largest price is missing: ${line.slice(0, 120)}`);
-      for (const [path, alias] of [["/api/x402pilot", "/api/pilot402"], ["/api/gate402", "/api/gateway402"], ["/api/census", "/api/census402"]]) {
+      for (const [path, alias] of [["/api/x402pilot", "/api/pilot402"], ["/api/census", "/api/census402"]]) {
         const old = line.search(new RegExp(`${alias}\\b`));
         if (old >= 0) assert.ok(line.slice(0, old).search(new RegExp(`${path}(?!\\w)`)) >= 0, `${f}: ${alias} comes before ${path}`);
       }
@@ -84,6 +84,21 @@ test("the documents say what the tool list and the manifest say", () => {
     }
   }
   assert.equal(indexed.size, 1, `one number of endpoints: ${[...indexed]}`);
+});
+
+test("nothing here calls or offers what the gateway does not serve any more", () => {
+  const gone = `/api/gate402 /api/verify402 gate402 verify402 gateway402 exploit pretrade
+    agent_preflight approval_purge assure_stats chat_completions clean_url company_filings crypto_news discover_endpoints domain_health evm_gas evm_tx_decode evm_wallet_holdings
+    execute_clearinghouse execution_firewall flow_dag gas_sponsor_check gate_catalog gate_register mesh_contracts news_feed nonce_unstick package_audit polymarket_markets reputation_mesh
+    route_select rpc_consensus rpc_proxy rug_radar solana_jupiter_quote solana_priority_fee solana_token_risk solana_tx_decode solana_wallet_holdings state_gate token_prices     token_snapshot vault_keys vault_ledger vault_revoke wallet_attest web_search whale_flows zk_receipt_verify`.split(/\s+/);
+  assert.equal(gone.length, 7 + 43); // token_risk is not in it: it is still an action of Pilot mode verify
+  const shipped = Object.values(JSON.parse(spawnSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { cwd: new URL("..", import.meta.url), encoding: "utf8" }).stdout))[0].files.map((f) => f.path);
+  for (const f of new Set([...shipped, "GEMINI.md", "llms-install.md", "gemini-extension.json", ".claude-plugin/plugin.json", "action.yml"])) {
+    if (!/\.(md|mjs|json|yml|yaml)$/.test(f)) continue;
+    const text = read(f);
+    assert.deepEqual(gone.filter((name) => new RegExp(`(?<![\\w/])${name}(?!\\w)`).test(text)), [], f);
+  }
+  assert.deepEqual(TOOLS.find((t) => t.name === "route_x402").inputSchema.properties.capability.enum, ["preflight_402", "payment_guard", "state_attestation"]);
 });
 
 test("the documents ship, their schemas parse, and nothing internal is in them", () => {

@@ -18,13 +18,13 @@ const b64 = (d) => Buffer.from(JSON.stringify(d)).toString("base64");
 const pay = (o = opt(), auth = {}) => b64({ x402Version: 2, accepted: o, payload: { signature: "0xsig", authorization: { from: "0x1", to: o.payTo, value: o.amount, nonce: crypto.randomUUID(), ...auth } } });
 const URL_ = "/https://seller.example/data?key=SECRET";
 
-async function start(t, { accepts = [opt()], verdict = {}, gate, body, paidStatus = 200, reply, ...more } = {}) {
+async function start(t, { accepts = [opt()], verdict = {}, gate, realGate, body, paidStatus = 200, reply, ...more } = {}) {
   const log = { seller: [], gate: [] };
   const dir = more.dir ?? mkdtempSync(join(tmpdir(), "gw-"));
   const g = createGateway({
     dir,
     ...more,
-    gate: async (params, token) => {
+    gate: realGate ? undefined : async (params, token) => {
       log.gate.push({ params, token });
       return gate ? gate(params) : { status: 200, doc: { data: { safe_to_pay: true, network: "eip155:8453", pay_to: GOOD, ...verdict } } };
     },
@@ -377,4 +377,24 @@ test("a forged receipt cannot write our answer", () => {
   assert.notEqual(r.status, 0);
   assert.equal(r.stdout, "");
   assert.doesNotMatch(r.stderr, /^VALID|\u001b|\r/m);
+});
+
+test("the check goes to the smart router, mode gate, and a door that is gone lets nothing through", async (t) => {
+  const asked = [];
+  const real = globalThis.fetch;
+  t.after(() => { globalThis.fetch = real; });
+  for (const [status, doc, want] of [[200, { data: { safe_to_pay: true, network: "eip155:8453", pay_to: GOOD } }, 402], [200, { data: { safe_to_pay: false, warnings: ["TOKEN_2022: x"] } }, 403], [410, { error: "Gone" }, 503]]) {
+    globalThis.fetch = async (url, init) => {
+      asked.push([url, init.method, JSON.parse(init.body)]);
+      return new Response(JSON.stringify(doc), { status });
+    };
+    const { ask } = await start(t, { realGate: true });
+    const r = await ask("/https://seller.example/data?secret=1");
+    assert.equal(r.status, want);
+  }
+  assert.equal(asked.length, 3);
+  for (const [url, method, body] of asked) {
+    assert.deepEqual([url, method], ["https://apix402data.com/api/x402pilot", "POST"]);
+    assert.deepEqual(body, { mode: "gate", params: { action: "guard", url: "https://seller.example/data", method: "GET", max_acceptable_usd: 0.05, expected_pay_to: GOOD } });
+  }
 });

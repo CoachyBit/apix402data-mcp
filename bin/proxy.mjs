@@ -4,7 +4,7 @@
 //   npx -p apix402data-mcp apix402data-proxy
 //   X402_GATEWAY=http://127.0.0.1:8403   ->   fetch(`${X402_GATEWAY}/https://seller.example/paid`)
 //
-// 1. A seller's 402 is checked with apix402data.com (POST /api/gate402, mode guard) and against your limits. Your agent sees a safe quote
+// 1. A seller's 402 is checked with apix402data.com (POST /api/x402pilot, mode gate) and against your limits. Your agent sees a safe quote
 //    only, with the checked option in it, or HTTP 403 and the reason.
 // 2. A signed payment is let through only if it pays the checked wallet the checked amount, and the budget of the day has room for it.
 // 3. Receipts of sellers are kept in ~/.x402-gateway. What leaves for apix402data.com: address of the seller without its query, method, limit, wallets.
@@ -18,7 +18,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const GATE = "https://apix402data.com/api/gate402";
+const GATE = "https://apix402data.com/api/x402pilot";
 export const TIERS = { pilot: 0.05, micro: 0.1, standard: 0.5, pro: 2.5 };
 const QUOTE_MAX = 262_144;
 const BODY_MAX = 10_485_760;
@@ -135,7 +135,7 @@ export function sendToSeller(url, { method, headers, body }, via = https, allowe
 
 async function askGate(params, token) {
   const res = await fetch(GATE, {
-    method: "POST", redirect: "error", signal: AbortSignal.timeout(30_000), body: JSON.stringify({ mode: "guard", params }),
+    method: "POST", redirect: "error", signal: AbortSignal.timeout(30_000), body: JSON.stringify({ mode: "gate", params: { action: "guard", ...params } }),
     headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token.replace(/^bearer\s+/i, "")}` } : {}) },
   });
   return { status: res.status, doc: await res.json().catch(() => null) };
